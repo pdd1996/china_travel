@@ -1,82 +1,173 @@
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
-import { Compass, ShieldAlert, Smartphone, Map, TrainFront, HeartPulse } from "lucide-react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import PlaceholderPage from "./components/PlaceholderPage";
+import RuleCard from "./components/RuleCard";
+import { TripContextProvider, useTrip } from "./context/TripContext";
+import { CITY_LABELS, GROUP_TYPE_LABELS, MONTH_LABELS } from "./data/labels";
+import { COMPLIANCE_ALERTS_SEED } from "./data/seed";
+import type { CityId, TravelGroupType } from "./types/china-travel";
+
+const ALL_CITIES = Object.keys(CITY_LABELS) as CityId[];
+const ALL_GROUPS = Object.keys(GROUP_TYPE_LABELS) as TravelGroupType[];
 
 /**
- * Application Shell & Route Contract.
- * TODO(deepseek):
- * 1. Wrap <Routes> in TripContextProvider (src/context/TripContext.tsx).
- * 2. Replace PlaceholderPage usages with dedicated pages under src/pages/.
- * 3. Add a global Bilingual Emergency Card drawer accessible from the header.
+ * Batch 1 home stub: proves that the shared TripContext is wired (edit anything below,
+ * then navigate to another page and back — the state survives via localStorage).
+ * Batch 4 replaces this with `src/pages/HomePage.tsx`.
  */
+function HomeStub() {
+  const { trip, updateTrip, toggleCity, resetTrip } = useTrip();
+  const demoAlert = COMPLIANCE_ALERTS_SEED[0];
 
-interface PlaceholderProps {
-  title: string;
-  prdSection: string;
-  targetFile: string;
-  description: string;
-}
-
-function PlaceholderPage({ title, prdSection, targetFile, description }: PlaceholderProps) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 shadow-sm">
-      <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-        {prdSection} · Architecture Skeleton
-      </div>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
-      <div className="mt-4 rounded-lg bg-slate-100 px-4 py-3 font-mono text-xs text-slate-700">
-        Implement component at: <strong>{targetFile}</strong>
-      </div>
+    <div className="space-y-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+          PRD §5.2 Home · Batch 1 wired
+        </div>
+        <h1 className="mt-2 text-2xl font-bold text-slate-900">
+          Pre-Flight &amp; On-Ground Cockpit
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Trip context is live and shared across every page (persisted to localStorage). The six
+          business pages are still placeholders — Batch 3/4 replace them with dedicated
+          implementations.
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+            Global trip context
+          </h2>
+          <button
+            type="button"
+            onClick={resetTrip}
+            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block text-sm">
+            <span className="font-medium text-slate-700">Passport country</span>
+            <input
+              value={trip.passportCountry}
+              onChange={(event) =>
+                updateTrip({
+                  passportCountry: event.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 2),
+                })
+              }
+              maxLength={2}
+              placeholder="US"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase tracking-wide focus:border-indigo-500 focus:outline-none"
+            />
+          </label>
+
+          <label className="block text-sm">
+            <span className="font-medium text-slate-700">Length of stay (days)</span>
+            <input
+              type="number"
+              min={1}
+              max={90}
+              value={trip.days}
+              onChange={(event) => updateTrip({ days: Number(event.target.value) || 1 })}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            />
+          </label>
+
+          <label className="block text-sm">
+            <span className="font-medium text-slate-700">Travel month</span>
+            <select
+              value={trip.travelMonth}
+              onChange={(event) => updateTrip({ travelMonth: Number(event.target.value) })}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            >
+              {MONTH_LABELS.map((label, index) => (
+                <option key={label} value={index + 1}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="block text-sm">
+            <span className="font-medium text-slate-700">Travel group</span>
+            <select
+              value={trip.groupType}
+              onChange={(event) =>
+                updateTrip({ groupType: event.target.value as TravelGroupType })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            >
+              {ALL_GROUPS.map((group) => (
+                <option key={group} value={group}>
+                  {GROUP_TYPE_LABELS[group]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-4">
+          <div className="text-sm font-medium text-slate-700">Cities on the itinerary</div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {ALL_CITIES.map((city) => {
+              const active = trip.cities.includes(city);
+              return (
+                <button
+                  key={city}
+                  type="button"
+                  onClick={() => toggleCity(city)}
+                  aria-pressed={active}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                    active
+                      ? "border-indigo-200 bg-indigo-50 text-indigo-700"
+                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  {CITY_LABELS[city]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <p className="mt-4 text-xs text-slate-500">
+          Shared state: {trip.days} days · {MONTH_LABELS[trip.travelMonth - 1]} ·{" "}
+          {GROUP_TYPE_LABELS[trip.groupType]} · {trip.cities.length} cities · passport{" "}
+          {trip.passportCountry}
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          Base component smoke check · RuleCard
+        </h2>
+        <div className="mt-3">
+          <RuleCard
+            title={demoAlert.title}
+            severity={demoAlert.severity}
+            summary={demoAlert.summary}
+            actionRequired={demoAlert.actionRequired}
+            lastVerified={demoAlert.lastVerified}
+            redditRef={demoAlert.redditRef}
+            officialSourceUrl={demoAlert.officialSourceUrl}
+          />
+        </div>
+      </section>
     </div>
   );
 }
 
-const NAV_ITEMS = [
-  { to: "/", label: "Cockpit", icon: Compass },
-  { to: "/rules", label: "Rules & Packing", icon: ShieldAlert },
-  { to: "/survival", label: "Apps & eSIM", icon: Smartphone },
-  { to: "/itinerary", label: "Itinerary Check", icon: Map },
-  { to: "/transit", label: "Transit SOP", icon: TrainFront },
-  { to: "/emergency", label: "Medical & Tax", icon: HeartPulse },
-];
-
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
-        <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
-            <Link to="/" className="text-lg font-bold tracking-tight text-slate-900">
-              China Travel Copilot
-            </Link>
-            <nav className="flex flex-wrap gap-2">
-              {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </header>
-
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <PlaceholderPage
-                  title="Pre-Flight & On-Ground Cockpit"
-                  prdSection="PRD §5.2 Home"
-                  targetFile="src/pages/HomePage.tsx"
-                  description="Three main entry cards (Itinerary / Rules / Survival Kit) + global trip context selector + quick Bilingual Emergency Card."
-                />
-              }
-            />
+      <TripContextProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomeStub />} />
             <Route
               path="/rules"
               element={
@@ -132,13 +223,9 @@ export default function App() {
                 />
               }
             />
-          </Routes>
-        </main>
-
-        <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-          Planning guidance only. Verify official rules with NIA China, airlines, and venues before travel. Emergency: 110 (Police) / 120 (Ambulance).
-        </footer>
-      </div>
+          </Route>
+        </Routes>
+      </TripContextProvider>
     </BrowserRouter>
   );
 }
