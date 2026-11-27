@@ -14,13 +14,14 @@
 - [x] **Batch 5**：i18n 基座与界面 chrome（EN / 简体中文切换、`<html lang>` 同步、语言包 key parity 测试）
 - [x] **Batch 6**：离线 PWA（Web App Manifest + Workbox 预缓存 6 条路由与双语语言包 + 离线/更新提示）
 - [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
+- [x] **Batch 8**：PWA 安装引导（Chromium `beforeinstallprompt` / iOS 手动提示）+ 质量门禁（离线 E2E 入库并接入 CI、Lighthouse 审计与 a11y/CLS/SEO 修复）
 - [ ] P2 文化语言轻工具与长尾 FAQ（PRD §5.3 P2，可选增量）
 
 ## 技术栈
 
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
-离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker  
-测试：vitest · jsdom · Testing Library（60 cases）  
+离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker · 安装引导 + 离线 E2E  
+测试：vitest · jsdom · Testing Library（68 cases）+ puppeteer-core 离线 E2E（31 checks）  
 界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步；内容层目前以英文知识库 + 中文出示卡为主）
 
 ## 本地开发
@@ -29,10 +30,11 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173，SW 关闭）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + pulse，60 cases）
+npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，68 cases）
 npm run build      # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
 npm run preview    # 预览生产构建；离线/安装行为需在此模式下验证
 npm run verify:pwa # 校验 dist/：manifest、预缓存的 7 条路由与双语语言包、SW 注册
+npm run e2e:offline # headless Chrome 离线 E2E：SW 接管 + 7 条路由断网渲染（约 30s）
 ```
 
 > Service Worker 只在生产构建生效（`npm run build && npm run preview`）；`npm run dev` 下自动跳过注册，避免缓存开发模块。
@@ -40,9 +42,9 @@ npm run verify:pwa # 校验 dist/：manifest、预缓存的 7 条路由与双语
 ## 部署
 
 推送到 `main` 会自动触发 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)：`typecheck` → `test` → `build` → `verify:pwa` → 部署到 GitHub Pages。
-PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)（同样校验 + 构建，不部署）。
+PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)：校验 + 构建 + `verify:pwa` + **离线 E2E**（不部署）。
 
-**首次启用**：仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**。
+**首次启用**：仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**（本项目已启用，`build_type=workflow`）。
 
 - 线上地址：`https://<user>.github.io/<repo>/`（本项目为 `https://pdd1996.github.io/china_travel/`）
 - `vite.config.ts` 会从 `GITHUB_REPOSITORY` 自动推断 `base`：项目页用 `/<repo>/`，用户/组织页用 `/`，本地开发始终为 `/`
@@ -61,6 +63,14 @@ PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)（同样校验 + 
   - 首次缓存完成 → 绿色“已可离线使用”提示（8s 自动消失，可手动关闭）；
   - 部署新版本 → 蓝色“有新版本”横幅，点击刷新切换到新 Service Worker（`registerType: "prompt"`，不打断阅读）。
 - **构建期校验**：`npm run verify:pwa` 在 CI 中校验 manifest 字段、预缓存条目（含两个语言包）、7 条路由回退与 SW 注册地址；任何一项缺失都会让构建/部署失败。
+- **安装引导（Batch 8）**（`src/components/InstallPrompt.tsx` + `src/pwa/installPrompt.ts`）：
+  - Chromium / Edge：捕获 `beforeinstallprompt` → 右上角固定卡片“安装后可离线使用”，点击回放浏览器安装提示；
+  - iOS Safari：无安装 API → 显示“分享 → 添加到主屏幕”手动指引；
+  - 已安装（`display-mode: standalone`）/ 已关闭（localStorage 记忆）/ 离线时自动隐藏；固定定位，不引起布局偏移（CLS）。
+- **质量门禁（Batch 8）**：
+  - `npm run e2e:offline`：自动启动 `vite preview` + headless Chrome，校验 SW 接管、manifest/预缓存、安装引导回放、断网后 7 条路由 + pulse + 医院/双语卡、恢复在线，共 **31 项断言**；已接入 PR CI。
+  - Lighthouse 基线（移动端预设、本地生产构建）：**Performance 92 · Accessibility 100 · Best Practices 81\* · SEO 100**，CLS 0、对比度通过；\*本地唯一失败项 `is-on-https` 来自本机安全软件注入的 http 脚本，线上 Pages 为强制 HTTPS（`https_enforced=true`）。
+  - 本轮已修复：语言切换按钮 accessible name、快照标签对比度、延迟横幅导致的 CLS（改为固定 toast）、缺失的 `robots.txt` / `sitemap.xml`。
 
 **已知边界**：首次访问必须联网；离线时外部链接（官方来源、地图等）仍需网络；iOS 需“添加到主屏幕”后才获得完整独立窗口体验。
 
@@ -81,8 +91,8 @@ PRD Phase 3 第 1 项「“最近踩坑”实时规则短讯」以零后端方�
 | `docs/` | 产品需求文档、技术架构与框架设计、规则复核流程、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
 | `.github/ISSUE_TEMPLATE/` | 社区规则纠错表单（`rule-report.yml`），对应 `/pulse` 的投稿入口 |
 | `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
-| `public/` | PWA 图标（192/512/maskable）与 iOS `apple-touch-icon` |
-| `scripts/` | 构建期校验脚本（`verify-pwa.mjs`，CI 与本地通用） |
+| `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
+| `public/` | PWA 图标（192/512/maskable）、iOS `apple-touch-icon`、`robots.txt`、`sitemap.xml` |
 
 ## 数据来源与版权
 
