@@ -2,6 +2,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
+// Side-effect import: initialise react-i18next so components using useTranslation
+// (e.g. BilingualCard inside EmergencyPage) render real strings, not raw keys.
+import "../i18n";
 import { MemoryRouter } from "react-router-dom";
 import { TripContextProvider, useTrip } from "../context/TripContext";
 import EmergencyPage from "./EmergencyPage";

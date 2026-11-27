@@ -16,8 +16,9 @@
 
 ## 技术栈
 
-Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react  
-测试：vitest · jsdom · Testing Library（35 cases）
+Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
+测试：vitest · jsdom · Testing Library（39 cases）  
+界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）
 
 ## 本地开发
 
@@ -25,7 +26,7 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎单测 + 页面交互测试，35 cases）
+npm test           # vitest（引擎单测 + 页面交互测试 + i18n 测试，39 cases）
 npm run build      # 生产构建到 dist/
 ```
 

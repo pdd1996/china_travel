@@ -1,6 +1,7 @@
 import {
   Compass,
   HeartPulse,
+  Languages,
   Map,
   ShieldAlert,
   Smartphone,
@@ -8,25 +9,34 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { BILINGUAL_CARDS } from "../data/emergency";
+import { SUPPORTED_LOCALES, normalizeLocale, setAppLocale } from "../i18n";
 import BilingualCard from "./BilingualCard";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Cockpit", icon: Compass, end: true },
-  { to: "/rules", label: "Rules", icon: ShieldAlert, end: false },
-  { to: "/survival", label: "Apps", icon: Smartphone, end: false },
-  { to: "/itinerary", label: "Plans", icon: Map, end: false },
-  { to: "/transit", label: "Transit", icon: TrainFront, end: false },
-  { to: "/emergency", label: "Medical", icon: HeartPulse, end: false },
+  { to: "/", key: "cockpit" as const, icon: Compass, end: true },
+  { to: "/rules", key: "rules" as const, icon: ShieldAlert, end: false },
+  { to: "/survival", key: "survival" as const, icon: Smartphone, end: false },
+  { to: "/itinerary", key: "itinerary" as const, icon: Map, end: false },
+  { to: "/transit", key: "transit" as const, icon: TrainFront, end: false },
+  { to: "/emergency", key: "emergency" as const, icon: HeartPulse, end: false },
 ];
 
 /**
- * App shell: sticky header (desktop nav), mobile bottom tab bar (keeps 375px usable),
- * disclaimer footer and the global bilingual emergency drawer (Batch 1).
+ * App shell: sticky header (desktop nav + locale switcher), mobile bottom tab bar
+ * (keeps 375px usable), disclaimer footer and the global bilingual emergency drawer.
  */
 export default function Layout() {
+  const { t, i18n } = useTranslation();
+  const currentLocale = normalizeLocale(i18n.language);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
+
+  // Sync document.title whenever the locale changes
+  useEffect(() => {
+    document.title = t("meta.title");
+  }, [t]);
 
   useEffect(() => {
     if (!emergencyOpen) return;
@@ -40,16 +50,17 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3">
           <Link to="/" className="shrink-0 text-base font-bold tracking-tight text-slate-900">
-            China Travel <span className="text-indigo-600">Copilot</span>
+            {t("brand.namePrefix")}{" "}
+            <span className="text-indigo-600">{t("brand.nameAccent")}</span>
           </Link>
 
           <nav
             className="hidden flex-1 items-center justify-center gap-1 md:flex"
-            aria-label="Primary"
+            aria-label={t("nav.primary")}
           >
-            {NAV_ITEMS.map(({ to, label, end }) => (
+            {NAV_ITEMS.map(({ to, key, end }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -62,21 +73,50 @@ export default function Layout() {
                   }`
                 }
               >
-                {label}
+                {t(`nav.${key}`)}
               </NavLink>
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setEmergencyOpen(true)}
-            aria-haspopup="dialog"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700"
-          >
-            <HeartPulse className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Emergency cards</span>
-            <span className="sm:hidden">SOS</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <div
+              className="inline-flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+              role="group"
+              aria-label={t("layout.language")}
+            >
+              <Languages className="ml-1.5 h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              {SUPPORTED_LOCALES.map(({ code, label, ariaLabel }) => {
+                const active = currentLocale === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setAppLocale(code)}
+                    aria-pressed={active}
+                    aria-label={ariaLabel}
+                    className={`rounded-md px-2 py-1 text-xs font-medium transition ${
+                      active
+                        ? "bg-white text-slate-900 shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setEmergencyOpen(true)}
+              aria-haspopup="dialog"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700"
+            >
+              <HeartPulse className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("layout.emergencyCards")}</span>
+              <span className="sm:hidden">{t("layout.sosShort")}</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -85,16 +125,15 @@ export default function Layout() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 pb-24 text-center text-xs text-slate-500 md:pb-4">
-        Planning guidance only. Verify with NIA China, airlines and venues before travel.
-        Emergency: 110 (police) / 120 (ambulance).
+        {t("layout.footerDisclaimer")}
       </footer>
 
       <nav
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
-        aria-label="Primary mobile"
+        aria-label={t("nav.primaryMobile")}
       >
         <div className="mx-auto grid max-w-lg grid-cols-6">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          {NAV_ITEMS.map(({ to, key, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -106,7 +145,7 @@ export default function Layout() {
               }
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
-              <span className="truncate">{label}</span>
+              <span className="truncate">{t(`nav.${key}`)}</span>
             </NavLink>
           ))}
         </div>
@@ -118,12 +157,14 @@ export default function Layout() {
 }
 
 function EmergencyDrawer({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation();
+
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/40"
       role="dialog"
       aria-modal="true"
-      aria-label="Bilingual emergency cards"
+      aria-label={t("layout.drawerTitle")}
       onClick={onClose}
     >
       <div
@@ -132,18 +173,14 @@ function EmergencyDrawer({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Bilingual emergency cards
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Show the large Chinese line to hospital staff, taxi drivers or shop assistants.
-            </p>
+            <h2 className="text-base font-semibold text-slate-900">{t("layout.drawerTitle")}</h2>
+            <p className="mt-0.5 text-xs text-slate-500">{t("layout.drawerSubtitle")}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
-            aria-label="Close emergency cards"
+            aria-label={t("layout.closeDrawer")}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -151,14 +188,9 @@ function EmergencyDrawer({ onClose }: { onClose: () => void }) {
 
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
           <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
-            <div className="font-semibold">Emergency numbers</div>
-            <p className="mt-1">
-              Police <strong>110</strong> · Ambulance <strong>120</strong> · Fire{" "}
-              <strong>119</strong>
-            </p>
-            <p className="mt-1 text-xs">
-              If you do not speak Chinese, ask hotel front desk staff to place the call.
-            </p>
+            <div className="font-semibold">{t("layout.emergencyNumbersTitle")}</div>
+            <p className="mt-1">{t("layout.emergencyNumbersLine")}</p>
+            <p className="mt-1 text-xs">{t("layout.emergencyNumbersTip")}</p>
           </div>
 
           {BILINGUAL_CARDS.map((card) => (

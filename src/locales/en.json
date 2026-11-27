@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "China Travel Copilot — Pre-Flight & On-Ground Survival Guide"
+  },
+  "brand": {
+    "namePrefix": "China Travel",
+    "nameAccent": "Copilot"
+  },
+  "nav": {
+    "cockpit": "Cockpit",
+    "rules": "Rules",
+    "survival": "Apps",
+    "itinerary": "Plans",
+    "transit": "Transit",
+    "emergency": "Medical",
+    "primary": "Primary navigation",
+    "primaryMobile": "Primary mobile navigation"
+  },
+  "layout": {
+    "emergencyCards": "Emergency cards",
+    "sosShort": "SOS",
+    "language": "Language",
+    "footerDisclaimer": "Planning guidance only. Verify with NIA China, airlines and venues before travel. Emergency: 110 (police) / 120 (ambulance).",
+    "drawerTitle": "Bilingual emergency cards",
+    "drawerSubtitle": "Show the large Chinese line to hospital staff, taxi drivers or shop assistants.",
+    "closeDrawer": "Close emergency cards",
+    "emergencyNumbersTitle": "Emergency numbers",
+    "emergencyNumbersLine": "Police 110 · Ambulance 120 · Fire 119",
+    "emergencyNumbersTip": "If you do not speak Chinese, ask hotel front desk staff to place the call."
+  },
+  "card": {
+    "copyChinese": "Copy 中文",
+    "copied": "Copied"
+  }
+}

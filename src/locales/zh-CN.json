@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "China Travel Copilot — 来华行前决策与落地生存指南"
+  },
+  "brand": {
+    "namePrefix": "China Travel",
+    "nameAccent": "Copilot"
+  },
+  "nav": {
+    "cockpit": "驾驶舱",
+    "rules": "规则",
+    "survival": "应用",
+    "itinerary": "行程",
+    "transit": "交通",
+    "emergency": "医疗",
+    "primary": "主导航",
+    "primaryMobile": "移动端主导航"
+  },
+  "layout": {
+    "emergencyCards": "急救双语卡",
+    "sosShort": "急救",
+    "language": "界面语言",
+    "footerDisclaimer": "仅供旅行规划参考，出行前请以中国国家移民管理局（NIA）、航司及景区最新公告为准。紧急电话：报警 110 / 急救 120。",
+    "drawerTitle": "双语急救沟通卡",
+    "drawerSubtitle": "请将下方大字简体中文直接出示给医护人员、出租车司机或店员。",
+    "closeDrawer": "关闭急救双语卡",
+    "emergencyNumbersTitle": "中国紧急电话",
+    "emergencyNumbersLine": "报警 110 · 急救 120 · 火警 119",
+    "emergencyNumbersTip": "如无法用中文沟通，请优先请酒店前台或身边路人协助拨打。"
+  },
+  "card": {
+    "copyChinese": "复制中文",
+    "copied": "已复制"
+  }
+}

@@ -1,5 +1,6 @@
 import { Check, Copy, Languages } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface BilingualCardProps {
   englishTitle: string;
@@ -17,6 +18,7 @@ export default function BilingualCard({
   englishExplain,
   chineseText,
 }: BilingualCardProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -44,18 +46,18 @@ export default function BilingualCard({
           type="button"
           onClick={copyChineseText}
           className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
-          aria-label="Copy the Chinese text"
+          aria-label={t("card.copyChinese")}
         >
           {copied ? (
             <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
           ) : (
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
           )}
-          {copied ? "Copied" : "Copy 中文"}
+          {copied ? t("card.copied") : t("card.copyChinese")}
         </button>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{englishExplain}</p>
-      <p className="mt-3 break-words rounded-lg bg-slate-50 p-3 text-xl font-semibold leading-snug text-slate-900">
+      <p lang="en" className="mt-2 text-sm leading-relaxed text-slate-600">{englishExplain}</p>
+      <p lang="zh-CN" className="mt-3 break-words rounded-lg bg-slate-50 p-3 text-xl font-semibold leading-snug text-slate-900">
         {chineseText}
       </p>
     </article>
