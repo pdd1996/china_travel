@@ -15,13 +15,14 @@
 - [x] **Batch 6**：离线 PWA（Web App Manifest + Workbox 预缓存 6 条路由与双语语言包 + 离线/更新提示）
 - [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
 - [x] **Batch 8**：PWA 安装引导（Chromium `beforeinstallprompt` / iOS 手动提示）+ 质量门禁（离线 E2E 入库并接入 CI、Lighthouse 审计与 a11y/CLS/SEO 修复）
-- [ ] P2 文化语言轻工具与长尾 FAQ（PRD §5.3 P2，可选增量）
+- [x] **Batch 9**：P2 长尾内容——`/faq` 文化轻工具与长尾 FAQ（购物/电子、语言、小众目的地、夜生活、实用问答）+ 2 张双语卡 + 离线契约 7→8 路由
+- [x] PRD 全部阶段完成（P0/P1、Phase 2、Phase 3、P2 可选增量）
 
 ## 技术栈
 
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
 离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker · 安装引导 + 离线 E2E  
-测试：vitest · jsdom · Testing Library（68 cases）+ puppeteer-core 离线 E2E（31 checks）  
+测试：vitest · jsdom · Testing Library（73 cases）+ puppeteer-core 离线 E2E（32 checks）  
 界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步；内容层目前以英文知识库 + 中文出示卡为主）
 
 ## 本地开发
@@ -30,11 +31,11 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173，SW 关闭）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，68 cases）
+npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，73 cases）
 npm run build      # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
 npm run preview    # 预览生产构建；离线/安装行为需在此模式下验证
-npm run verify:pwa # 校验 dist/：manifest、预缓存的 7 条路由与双语语言包、SW 注册
-npm run e2e:offline # headless Chrome 离线 E2E：SW 接管 + 7 条路由断网渲染（约 30s）
+npm run verify:pwa # 校验 dist/：manifest、预缓存的 8 条路由与双语语言包、SW 注册
+npm run e2e:offline # headless Chrome 离线 E2E：SW 接管 + 8 条路由断网渲染（约 30s）
 ```
 
 > Service Worker 只在生产构建生效（`npm run build && npm run preview`）；`npm run dev` 下自动跳过注册，避免缓存开发模块。
@@ -57,18 +58,18 @@ PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)：校验 + 构建
 
 - **Web App Manifest**：`standalone` 安装模式、indigo 主题色、192/512 图标与 maskable 图标（`public/`），`start_url`/`scope` 随部署 base 自动切换（根路径或 `/<repo>/`）。
 - **预缓存范围**（`vite.config.ts` 中 `VitePWA.workbox`）：应用外壳 `index.html`、全部 JS/CSS、字体/图标、`manifest.webmanifest`，以及 **EN / zh-CN 两个语言包 chunk**（由 `manualChunks` 单独拆出，见 `src/pwa/offline.ts` 的契约）。
-- **7 条路由离线可用**：`/`、`/pulse`、`/rules`、`/survival`、`/itinerary`、`/transit`、`/emergency`。Workbox `navigateFallback` 指向预缓存的 `index.html`，并用 `navigateFallbackAllowlist` 把回退限定在这 7 条路径（含 base 与 query string）。
+- **8 条路由离线可用**：`/`、`/pulse`、`/rules`、`/survival`、`/itinerary`、`/transit`、`/emergency`、`/faq`。Workbox `navigateFallback` 指向预缓存的 `index.html`，并用 `navigateFallbackAllowlist` 把回退限定在这 8 条路径（含 base 与 query string）。
 - **离线 / 更新提示**（`src/components/OfflineBanner.tsx`）：
   - 断网 → 黄色横幅提示“已缓存页面仍可用”，并列出 7 个页面与两种语言；
   - 首次缓存完成 → 绿色“已可离线使用”提示（8s 自动消失，可手动关闭）；
   - 部署新版本 → 蓝色“有新版本”横幅，点击刷新切换到新 Service Worker（`registerType: "prompt"`，不打断阅读）。
-- **构建期校验**：`npm run verify:pwa` 在 CI 中校验 manifest 字段、预缓存条目（含两个语言包）、7 条路由回退与 SW 注册地址；任何一项缺失都会让构建/部署失败。
+- **构建期校验**：`npm run verify:pwa` 在 CI 中校验 manifest 字段、预缓存条目（含两个语言包）、8 条路由回退与 SW 注册地址；任何一项缺失都会让构建/部署失败。
 - **安装引导（Batch 8）**（`src/components/InstallPrompt.tsx` + `src/pwa/installPrompt.ts`）：
   - Chromium / Edge：捕获 `beforeinstallprompt` → 右上角固定卡片“安装后可离线使用”，点击回放浏览器安装提示；
   - iOS Safari：无安装 API → 显示“分享 → 添加到主屏幕”手动指引；
   - 已安装（`display-mode: standalone`）/ 已关闭（localStorage 记忆）/ 离线时自动隐藏；固定定位，不引起布局偏移（CLS）。
 - **质量门禁（Batch 8）**：
-  - `npm run e2e:offline`：自动启动 `vite preview` + headless Chrome，校验 SW 接管、manifest/预缓存、安装引导回放、断网后 7 条路由 + pulse + 医院/双语卡、恢复在线，共 **31 项断言**；已接入 PR CI。
+  - `npm run e2e:offline`：自动启动 `vite preview` + headless Chrome，校验 SW 接管、manifest/预缓存、安装引导回放、断网后 8 条路由 + pulse + 医院/双语卡、恢复在线，共 **32 项断言**；已接入 PR CI。
   - Lighthouse（移动端预设）：线上 HTTPS **Performance 84 · Accessibility 100 · Best Practices 100 · SEO 100**；本地生产构建 Performance 92 / A11y 100 / SEO 100（Best Practices 81\*，\*本机安全软件注入 http 脚本导致 `is-on-https` 失败）；CLS 0、对比度与标签名称全部通过。
   - 本轮已修复：语言切换按钮 accessible name、快照标签对比度、延迟横幅导致的 CLS（改为固定 toast）、缺失的 `robots.txt` / `sitemap.xml`。
 
@@ -84,13 +85,22 @@ PRD Phase 3 第 1 项「“最近踩坑”实时规则短讯」以零后端方�
 - **社区回馈闭环（零后端）**：投稿走 [.github/ISSUE_TEMPLATE/rule-report.yml](.github/ISSUE_TEMPLATE/rule-report.yml) GitHub Issue 表单；维护者按 [docs/规则复核与踩坑收录流程.md](docs/规则复核与踩坑收录流程.md) 在 48 小时内判定、核对官方来源、更新 `src/data/pulse.ts` 与复核日期；部署后已安装用户通过 PWA 新版本提示获得更新。
 - **数据扩展**：新增更新只需编辑 `src/data/pulse.ts`（数据结构 `PulseUpdate`，见 `src/types/china-travel.ts`），无需改页面逻辑。
 
+## 长尾 FAQ 与文化轻工具（PRD §5.3 P2）
+
+PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
+
+- **`/faq` 页面**（`src/pages/FaqPage.tsx`）：10 条长尾问答，按 5 类筛选——购物与电子（小米机型频段/Google 服务、电子产品离境退税）、语言与本地表达（英语普及度、川渝方言礼貌用语与拼音）、小众目的地（松阳乡村建筑、青海玉树）、夜生活与社交（北京夜店、认识旅伴）、实用问答（自来水、外籍护照买火车票）。每条含直接回答、要点列表、“怎么做”、验证日期与来源（官方页面 / r/chinatravel 原帖）。
+- **入口**：首页驾驶舱新增「Long-tail FAQ」卡片；`/faq` 不在底部 7 项主导航中，避免移动端第 8 个 Tab 拥挤；离线横幅仍会列出全部 8 个可离线页面。
+- **双语卡补充**：新增「送到车站/机场进站口」与「食物过敏（花生/海鲜/牛奶）」两张可出示卡片（全局急救抽屉可用）。
+- **离线**：`/faq` 纳入 PWA 离线契约（第 8 条路由），断网后可读；正文中的外链（官方来源/Reddit）需要网络。
+
 ## 目录
 
 | 路径 | 说明 |
 | --- | --- |
 | `docs/` | 产品需求文档、技术架构与框架设计、规则复核流程、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
 | `.github/ISSUE_TEMPLATE/` | 社区规则纠错表单（`rule-report.yml`），对应 `/pulse` 的投稿入口 |
-| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
+| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`、`faq.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
 | `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
 | `public/` | PWA 图标（192/512/maskable）、iOS `apple-touch-icon`、`robots.txt`、`sitemap.xml` |
 
