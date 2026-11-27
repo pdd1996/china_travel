@@ -14,6 +14,7 @@ import { Link, NavLink, Outlet } from "react-router-dom";
 import { BILINGUAL_CARDS } from "../data/emergency";
 import { SUPPORTED_LOCALES, normalizeLocale, setAppLocale } from "../i18n";
 import BilingualCard from "./BilingualCard";
+import OfflineBanner from "./OfflineBanner";
 
 const NAV_ITEMS = [
   { to: "/", key: "cockpit" as const, icon: Compass, end: true },
@@ -119,6 +120,8 @@ export default function Layout() {
           </div>
         </div>
       </header>
+
+      <OfflineBanner />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:pb-10">
         <Outlet />

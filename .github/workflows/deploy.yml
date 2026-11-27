@@ -40,6 +40,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Fails the deploy if the offline PWA artifacts are incomplete (manifest,
+      # precached locale packs / six routes, base-aware Service Worker).
+      - name: Verify PWA offline build
+        run: npm run verify:pwa
+
       # GitHub Pages serves 404.html for unknown paths; reusing the SPA shell keeps
       # deep links such as /<repo>/rules working on refresh.
       - name: SPA fallback for deep links

@@ -28,6 +28,17 @@
     "emergencyNumbersLine": "Police 110 · Ambulance 120 · Fire 119",
     "emergencyNumbersTip": "If you do not speak Chinese, ask hotel front desk staff to place the call."
   },
+  "offline": {
+    "offlineTitle": "You're offline",
+    "offlineBody": "Pages you already opened still work: international hospitals, bilingual help cards, rules and transit SOPs. Maps and live prices will not update until you reconnect.",
+    "availableLabel": "Available offline:",
+    "readyTitle": "Ready for offline use.",
+    "readyBody": "All six pages and both language packs are now saved on this device — open them even with no signal or VPN.",
+    "updateTitle": "New version available.",
+    "updateBody": "Reload to get the latest rules, prices and hospital details.",
+    "reload": "Reload",
+    "dismiss": "Dismiss offline notice"
+  },
   "card": {
     "copyChinese": "Copy 中文",
     "copied": "Copied"

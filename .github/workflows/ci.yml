@@ -34,3 +34,7 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      # Asserts the offline PWA artifacts: manifest, precached locales/routes, SW registration.
+      - name: Verify PWA offline build
+        run: npm run verify:pwa
