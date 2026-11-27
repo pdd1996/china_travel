@@ -61,6 +61,19 @@ describe("i18n Layout switcher", () => {
     await waitFor(() => expect(document.documentElement.lang).toBe("en"));
   });
 
+  it("updates document.title when the locale changes", async () => {
+    renderLayout();
+
+    // Layout's effect sets the title from meta.title
+    await waitFor(() => expect(document.title).toContain("Pre-Flight"));
+
+    fireEvent.click(screen.getByRole("button", { name: "简体中文" }));
+    await waitFor(() => expect(document.title).toContain("来华行前"));
+
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    await waitFor(() => expect(document.title).toContain("Pre-Flight"));
+  });
+
   it("getInitialLocale reads back the persisted locale (simulates page refresh)", () => {
     // Write to localStorage as setAppLocale would
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "zh-CN");
