@@ -9,13 +9,14 @@
 - [x] 需求与架构文档（[docs/](docs/)）
 - [x] **Batch 1**：TripContext、Layout（移动端底部导航 + 全局急救抽屉）、SeverityBadge / BilingualCard / RuleCard
 - [x] **Batch 2**：4 个确定性规则引擎 + `src/data/` 完整数据集拆分 + 23 条 vitest 单测
-- [ ] **Batch 3**：P0 页面（`/rules`、`/survival`、`/itinerary`、`/transit`）
+- [x] **Batch 3**：四个 P0 页面（`/rules`、`/survival`、`/itinerary`、`/transit`）+ 跨页上下文联动
 - [ ] **Batch 4**：`/` 驾驶舱与 `/emergency`（P1 医疗 / 退税 / 住宿）
 - [ ] 离线 PWA（Phase 3）
 
 ## 技术栈
 
-Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react
+Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react  
+测试：vitest · jsdom · Testing Library（31 cases）
 
 ## 本地开发
 
@@ -23,7 +24,7 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest 引擎单测（23 cases）
+npm test           # vitest（引擎单测 + 页面交互测试，31 cases）
 npm run build      # 生产构建到 dist/
 ```
 
