@@ -1,5 +1,7 @@
 import type { EsimOption } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.esim;
 
 /**
  * P0-2 eSIM comparison matrix.

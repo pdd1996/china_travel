@@ -4,6 +4,27 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-11-27
+
+First rule-review cycle: per-dataset freshness, official-source verification and corrected policy facts.
+
+### Added
+
+- **Per-dataset review dates** (`src/data/verified.ts`): each of the 9 datasets now carries its own `lastVerified`; the UI shows the oldest date (conservative) plus a “Re-checked since …” list. `FAQ_LAST_VERIFIED` follows the latest cycle.
+- **Pulse updates** (2026-11-27): Beijing drone regulation (effective 2026-11-15), 240-hour TWOV list (57 countries / 65 ports), 30-day visa-free windows ending 2026-12-31, tax-refund threshold lowered to 200 RMB with 28-day instant-refund window.
+- **10 more passport rules**: Brunei, Saudi Arabia, Oman, Kuwait, Bahrain, UAE, Qatar, Indonesia, Vietnam and Kyrgyzstan.
+
+### Changed
+
+- **Visa data corrected against NIA (2026-08-20 / 2026-02-17 pages)**: UK, Canada, Australia, New Zealand, Japan, South Korea and Brazil now show 30-day unilateral visa-free entry (was 0 or 15 days); Malaysia and Thailand are no longer marked as 240-hour TWOV-eligible (mutual 30-day exemption only).
+- **Tax refund** (`src/data/taxRefund.ts`): minimum spend 500 → **200 RMB**, instant-refund departure window 20 → **28 days**, official source switched to the revised 2025 measures; engine wording softened to “a card that can hold the pre-authorisation”.
+- **Power-bank rule**: 3C requirement dated 2025-06-28, capacity limits (100/160 Wh, max 2) and domestic-flight scope added; source links to the CAAC notice.
+- **Beijing drone rule**: “possession/storage/transit ban” wording, effective 2026-11-15, penalties and all transport modes; source links to the Beijing regulation + police notice.
+
+### Fixed
+
+- Stale visa-free durations and the outdated 500 RMB / 20-day tax-refund figures that appeared in FAQ, engine and pulse copy.
+
 ## [1.0.0] — 2026-11-27
 
 First complete release: every roadmap phase from the PRD is implemented, tested and deployed to GitHub Pages.

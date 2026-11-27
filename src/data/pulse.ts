@@ -77,14 +77,14 @@ export const PULSE_UPDATES: PulseUpdate[] = [
     date: "2026-11-16",
     category: "tax_refund",
     severity: "warning",
-    title: "Instant tax refund refused without a physical credit card",
+    title: "Instant tax refund failed without a card that can hold the pre-authorisation",
     summary:
-      "A shopper who only had a foreign card bound to Alipay/WeChat could not complete the instant-refund pre-authorisation. The physical card is what customs/stores pre-authorise against.",
+      "A shopper who only had a foreign card bound to Alipay/WeChat could not complete the instant-refund pre-authorisation. Official rules require a credit-card pre-authorisation hold; cards that exist only inside a wallet often cannot act as the guarantee — confirm with the store before relying on instant refund.",
     action:
-      "Carry the physical Visa/Mastercard used for the purchase, or use the standard departure refund route at the airport instead of instant refund.",
+      "Carry a physical Visa/Mastercard that can be pre-authorised, or use the standard departure refund route at the airport instead of instant refund.",
     redditRef: "1xd00xf",
     lastVerified: "2026-11-16",
-    officialSourceUrl: "https://www.chinatax.gov.cn/",
+    officialSourceUrl: "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
   },
   {
     id: "sanya-hospital-restrooms",
@@ -142,6 +142,62 @@ export const PULSE_UPDATES: PulseUpdate[] = [
     redditRef: "1xdki5q",
     lastVerified: "2026-11-02",
     officialSourceUrl: "https://www.nomadesim.com/",
+  },
+  {
+    id: "beijing-drone-regulation-2026",
+    date: "2026-11-27",
+    city: "beijing",
+    category: "packing",
+    severity: "blocker",
+    title: "Beijing drone rules tightened: possession, storage and transit are now banned",
+    summary:
+      "The revised Beijing drone regulation took effect on 2026-11-15: the whole municipality is a controlled area, and holding/storing drones or their core parts — as well as transporting or carrying them into Beijing — is prohibited, not just flying. Police confirmed it also applies to transit passengers passing through Beijing and to all transport modes. Penalty: confiscation plus 500–5,000 RMB for individuals.",
+    action:
+      "Do not bring a drone into or through Beijing. Store it in another city, ship it around Beijing, or leave it at home if Beijing is anywhere on the route.",
+    redditRef: "1xf3qf7 / 1xc0xzk",
+    lastVerified: "2026-11-27",
+    officialSourceUrl:
+      "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261127_4959180.html",
+  },
+  {
+    id: "twov-57-countries",
+    date: "2026-11-27",
+    category: "visa",
+    severity: "tip",
+    title: "240-hour transit list is now 57 countries / 65 ports — Malaysia and Thailand are not on it",
+    summary:
+      "NIA's updated policy page (2026-08-20) confirms the 240-hour transit visa-free programme now covers 57 countries via 65 open ports in 24 provinces. Notable gaps: Malaysia and Thailand have mutual visa-exemption for 30 days but are NOT on the TWOV list, so a long China transit cannot rely on TWOV.",
+    action:
+      "Check your passport on the official 57-country list before planning a TWOV itinerary, and confirm the arrival port is one of the 65 designated ports.",
+    lastVerified: "2026-11-27",
+    officialSourceUrl: "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+  },
+  {
+    id: "visa-free-window-2026",
+    date: "2026-11-27",
+    category: "visa",
+    severity: "warning",
+    title: "30-day visa-free entry for most countries runs only to 2026-12-31",
+    summary:
+      "The 50-country unilateral visa-free list gives ordinary-passport holders 30 days, but most windows currently expire on 2026-12-31 (Russia is covered to 2027-12-31 and Brunei has no end date). No extension had been published as of 2026-11-27.",
+    action:
+      "If you are travelling after 2026-12-31, check MFA/NIA for an extension before booking flights — otherwise plan for a visa or a TWOV route.",
+    lastVerified: "2026-11-27",
+    officialSourceUrl:
+      "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+  },
+  {
+    id: "tax-refund-threshold-200",
+    date: "2026-11-27",
+    category: "tax_refund",
+    severity: "tip",
+    title: "Tax-refund threshold cut to 200 RMB; instant refunds now allow 28 days",
+    summary:
+      "The 2025 refund rules lowered the minimum spend to 200 RMB per store per day (from 500 RMB) while keeping the 11% refund rate, a 90-day departure window and credit-card pre-authorisation for instant refunds. The 2026 instant-refund 2.0 rules unify the on-the-spot refund window at 28 days and widen port/online recognition.",
+    action:
+      "Ask the shop for the tax-free form before paying, keep the physical passport and fapiao, and if you use instant refund, leave mainland China within 28 days through a designated refund port.",
+    lastVerified: "2026-11-27",
+    officialSourceUrl: "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
   },
 ];
 

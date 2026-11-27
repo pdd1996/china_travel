@@ -1,6 +1,10 @@
 import { ArrowRight, CalendarClock } from "lucide-react";
 import { Link } from "react-router-dom";
-import { RULE_LIBRARY_LAST_VERIFIED } from "../data/verified";
+import {
+  DATASET_ORDER,
+  listRefreshedDatasets,
+  RULE_LIBRARY_LAST_VERIFIED,
+} from "../data/verified";
 import {
   formatDaysAgo,
   getFreshness,
@@ -59,6 +63,13 @@ export default function RuleFreshnessNotice({
 }: RuleFreshnessNoticeProps) {
   const freshness = getFreshness(RULE_LIBRARY_LAST_VERIFIED, now);
   const tone = TONES[freshness.level];
+  const refreshed = listRefreshedDatasets();
+  const refreshedNote =
+    refreshed.length > 0
+      ? `Re-checked since: ${refreshed
+          .map((item) => `${item.label} (${item.date})`)
+          .join(" · ")}.`
+      : `All ${DATASET_ORDER.length} datasets share this review date.`;
 
   return (
     <div className={`rounded-xl border p-4 ${tone.wrap} ${className}`}>
@@ -73,6 +84,7 @@ export default function RuleFreshnessNotice({
             </span>
           </p>
           <p className={`mt-1 text-xs leading-relaxed ${tone.body}`}>{BODY_COPY[freshness.level]}</p>
+          <p className={`mt-1 text-[11px] ${tone.body}`}>{refreshedNote}</p>
         </div>
         <Link
           to="/pulse"

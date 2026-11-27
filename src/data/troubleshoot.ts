@@ -1,5 +1,7 @@
 import type { TroubleshootNode } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.troubleshoot;
 
 /**
  * P0-2 decision-tree nodes (architecture §4.2).

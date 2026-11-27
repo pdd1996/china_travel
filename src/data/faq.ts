@@ -1,5 +1,5 @@
 import type { FaqCategory, FaqEntry } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { FAQ_LAST_VERIFIED } from "./verified";
 
 /**
  * P2 long-tail FAQ (PRD §5.3 P2): edge cases that are too niche for a decision
@@ -35,7 +35,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Find the model number on mi.com, check its supported bands against your carrier's list, and confirm whether the global edition is sold where you live.",
     communitySource: "r/chinatravel field reports (Xiaomi purchase thread)",
     redditRef: "1xf7agq",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
     officialSourceUrl: "https://www.mi.com/",
   },
   {
@@ -45,13 +45,13 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     answer:
       "Yes, if you buy from a tax-refund participating store, meet the minimum spend, keep the fapiao and leave with the goods within the refund window.",
     details: [
-      "The threshold is per store per day (about 500 RMB) and the refund is roughly 11% minus handling fee.",
+      "The threshold is 200 RMB per store per day (lowered from 500 RMB by the 2025 rules); the refund is 11% minus a handling fee.",
       "You need the physical passport and the official invoice (发票); goods may be inspected at customs before departure.",
-      "Instant refund (即买即退) requires a physical credit card for pre-authorisation — a card only linked inside Alipay/WeChat does not work.",
+      "Instant refund (即买即退) requires a credit-card pre-authorisation hold — confirm at the store whether your card qualifies; you must leave within 28 days under the 2026 rules.",
     ],
     action:
       "Ask the shop for the tax-free form before paying, keep the items in carry-on, and budget customs time at the airport.",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
     officialSourceUrl: "https://www.chinatax.gov.cn/",
   },
   {
@@ -68,7 +68,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     action:
       "Save the two or three Chinese lines you will need most (hotel address, hospital, food restrictions) and keep a translation app with an offline Chinese pack.",
     communitySource: "r/chinatravel field reports",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "sichuan-phrases",
@@ -86,7 +86,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Use “要得” when confirming an order in a teahouse or noodle shop, and “巴适” after a good meal — it is the local equivalent of “spot on”.",
     communitySource: "r/chinatravel Sichuan phrases thread",
     redditRef: "1xcffr2",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "songyang-architecture",
@@ -103,7 +103,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Pick one village as a base, book a local driver for the project-hopping day, and keep a day for tea terraces and wandering.",
     communitySource: "r/chinatravel architecture thread",
     redditRef: "1xfzo0k",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "qinghai-yushu",
@@ -120,7 +120,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Ask your Xining hotel or a licensed local operator about current access and altitude plans before booking onward transport.",
     communitySource: "r/chinatravel Qinghai/Yushu thread",
     redditRef: "1xg0o9t",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "beijing-clubbing",
@@ -137,7 +137,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Pick one venue near Gongti, arrive before midnight, and keep your passport + hotel address card with you for the taxi home.",
     communitySource: "r/chinatravel Beijing clubbing thread",
     redditRef: "1xbo7vj",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "meet-travel-friends",
@@ -154,7 +154,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       "Join the r/chinatravel WeChat group before you land, and book a hostel common-room night in your first city.",
     communitySource: "r/chinatravel WeChat group + meet-up thread",
     redditRef: "1o93jrk / 1xbt5ov",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
   },
   {
     id: "tap-water",
@@ -169,7 +169,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     ],
     action:
       "Buy a couple of bottles on day one, refill from the hotel kettle, and keep a small bottle in your day bag.",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
     officialSourceUrl: "https://www.nhc.gov.cn/",
   },
   {
@@ -185,7 +185,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     ],
     action:
       "Create and verify a 12306 account before departure, and keep your passport physically on you at the station.",
-    lastVerified: VERIFIED,
+    lastVerified: FAQ_LAST_VERIFIED,
     officialSourceUrl: "https://www.12306.cn/",
   },
 ];

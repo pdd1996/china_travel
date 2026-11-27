@@ -372,7 +372,7 @@ export function evaluateTaxRefund(input: TaxRefundInput): TaxRefundResult {
   if (input.wantsInstantRefund) {
     if (!instantCardOk) {
       blockers.push(
-        "Instant tax refund (即买即退) requires a physical credit card pre-authorisation guarantee. An Alipay/WeChat account bound to a foreign card is not accepted as the guarantee."
+        "Instant tax refund (即买即退) requires a physical credit card that can hold a pre-authorisation guarantee. Foreign cards that live only inside Alipay/WeChat often cannot act as that guarantee — confirm with the store before relying on it."
       );
     } else {
       steps.push(

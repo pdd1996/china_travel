@@ -1,19 +1,26 @@
 import type { ExitPortOption, TaxRefundPolicy } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
 
-const STA = "https://www.chinatax.gov.cn/";
+const VERIFIED = DATASET_LAST_VERIFIED.taxRefund;
+
+/** Revised refund measures (2025 No.11): 200 RMB threshold, 90-day departure window. */
+const STA = "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html";
 
 /**
- * P1-2 departure / instant tax-refund policy.
- * Rules are deliberately conservative; the engine always tells the traveller to confirm
- * thresholds at the store and with customs.
+ * P1-2 departure / instant tax-refund policy, reviewed 2026-11-27.
+ *  - minimum spend lowered to 200 RMB (per store, same day) by the 2025 rules;
+ *  - refund rate 11% minus handling fee; goods must leave within 90 days;
+ *  - instant refund ("即买即退") requires a credit-card pre-authorisation and the
+ *    unified 2026 rules give a 28-day departure window after the in-store refund.
+ * Rules stay conservative; the engine tells travellers to confirm thresholds at
+ * the store and with customs.
  */
 export const TAX_REFUND_POLICY: TaxRefundPolicy = {
-  minSpendPerStoreRmb: 500,
+  minSpendPerStoreRmb: 200,
   refundRatePct: 11,
   handlingFeePct: 2,
   departureRefundMaxDays: 90,
-  instantRefundMaxDays: 20,
+  instantRefundMaxDays: 28,
   instantRefundRequiresPhysicalCard: true,
   lastVerified: VERIFIED,
   officialSourceUrl: STA,

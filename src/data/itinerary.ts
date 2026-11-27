@@ -4,7 +4,9 @@ import type {
   ItineraryTemplate,
   Severity,
 } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.itinerary;
 
 /**
  * Chinese public-holiday windows (P0-3 reality check).

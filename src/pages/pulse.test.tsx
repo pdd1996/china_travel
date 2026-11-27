@@ -50,7 +50,10 @@ describe("PulsePage", () => {
       .map((update) => update.title);
 
     expect(titles).toEqual(expected);
-    expect(screen.getByText(/9 entries · newest 2026-11-25/)).toBeTruthy();
+    const newest = expected.length > 0 ? [...PULSE_UPDATES].sort((a, b) => b.date.localeCompare(a.date))[0].date : "";
+    expect(
+      screen.getByText(new RegExp(`${PULSE_UPDATES.length} entries · newest ${newest}`))
+    ).toBeTruthy();
   });
 
   it("filters the feed by category", () => {
@@ -85,7 +88,9 @@ describe("rule freshness", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Rule library last verified 2026-10-28/)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(`Rule library last verified ${RULE_LIBRARY_LAST_VERIFIED}`))
+    ).toBeTruthy();
     expect(screen.getByText(/30 days ago/)).toBeTruthy();
     expect(screen.getByText(/· Fresh/)).toBeTruthy();
   });

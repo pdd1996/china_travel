@@ -1,5 +1,7 @@
 import type { BilingualCard, InternationalHospital } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.emergency;
 
 /**
  * P1-1 international medical directory.

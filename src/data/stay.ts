@@ -1,5 +1,7 @@
 import type { NeighborhoodPick } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.stay;
 
 /**
  * P1-3 neighbourhood picker: 2–4 areas per city instead of an endless hotel list.

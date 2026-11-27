@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { FAQ_CATEGORIES, FAQ_CATEGORY_LABELS, FAQ_ENTRIES } from "../data/faq";
 import { PULSE_REPORT_URL } from "../data/pulse";
-import { RULE_LIBRARY_LAST_VERIFIED } from "../data/verified";
+import { FAQ_LAST_VERIFIED } from "../data/verified";
 import FaqPage from "./FaqPage";
 
 afterEach(cleanup);
@@ -47,7 +47,7 @@ describe("FaqPage", () => {
       expect(headings).toContain(entry.question);
     }
     expect(
-      screen.getAllByText(new RegExp(`Verified ${RULE_LIBRARY_LAST_VERIFIED}`))
+      screen.getAllByText(new RegExp(`Verified ${FAQ_LAST_VERIFIED}`))
     ).toHaveLength(FAQ_ENTRIES.length);
   });
 
@@ -76,9 +76,9 @@ describe("FaqPage", () => {
 
   it("ages verification dates for stale answers", () => {
     renderFaq(new Date("2027-05-15T12:00:00Z"));
-    expect(screen.getAllByText(/Verified 2026-10-28 · \d+ days ago/).length).toBe(
-      FAQ_ENTRIES.length
-    );
+    expect(
+      screen.getAllByText(new RegExp(`Verified ${FAQ_LAST_VERIFIED} · \\d+ days ago`)).length
+    ).toBe(FAQ_ENTRIES.length);
   });
 
   it("emits FAQPage structured data for crawlers", () => {

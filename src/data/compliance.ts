@@ -1,5 +1,7 @@
 import type { ComplianceAlert } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
+
+const VERIFIED = DATASET_LAST_VERIFIED.compliance;
 
 /**
  * P0-1 compliance / packing rules.
@@ -11,28 +13,29 @@ export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
     id: "beijing-drone-ban",
     category: "packing",
     severity: "blocker",
-    title: "Do NOT bring a drone into Beijing (even if you never plan to fly it)",
+    title: "Do NOT bring a drone into Beijing (possession, storage and transit are banned too)",
     summary:
-      "Beijing enforces strict no-drone rules that prohibit possessing or carrying drones into the city by plane, train or car — not just flying them. Airside and rail security in Beijing do check bags for drones.",
+      "Beijing's revised drone regulation, effective 2026-11-15, makes the whole city a controlled area: flying, holding/storing drones and their core parts, and transporting or carrying them into Beijing are all prohibited. Police confirm it applies to transit passengers passing through Beijing and to every mode (self-driving, rail, coach, courier). Individuals fined 500–5,000 RMB plus confiscation.",
     actionRequired:
-      "Leave the drone in storage at a hotel in another city (e.g. Shanghai) or ship it ahead before travelling to Beijing. Do not test your luck at security.",
-    lastVerified: VERIFIED,
+      "Leave the drone in storage at a hotel in another city (e.g. Shanghai), or ship it ahead avoiding Beijing entirely. A Beijing transit or layover is not a loophole — do not test your luck at security.",
+    lastVerified: "2026-11-27",
     redditRef: "1xf3qf7 / 1xc0xzk",
-    officialSourceUrl: "https://www.beijing.gov.cn/",
+    officialSourceUrl:
+      "https://www.bjrd.gov.cn/rdzl/dfxfgk/dfxfg/202609/t20260913_4861613.html",
     trigger: { citiesAny: ["beijing"], gearAny: ["drone"] },
   },
   {
     id: "powerbank-3c",
     category: "packing",
     severity: "warning",
-    title: "Domestic flights require a clear 3C mark on power banks",
+    title: "Domestic flights require a clear 3C mark on power banks (since 2025-06-28)",
     summary:
-      "Chinese airport security may confiscate power banks that lack a legible capacity label or the China Compulsory Certification (3C) mark on domestic legs. Cabin crew also enforce capacity limits.",
+      "Since 2025-06-28, passengers on domestic (境内) flights may not carry power banks without a 3C mark, with an unclear mark, or from a recalled batch. Capacity limits: ≤100Wh no approval, 100–160Wh with airline approval and max 2 units, >160Wh prohibited; carry-on only.",
     actionRequired:
-      "Check the printed label on your power bank before flying, or buy a 3C-certified unit after landing. Keep power banks in your cabin bag, never in checked luggage.",
-    lastVerified: VERIFIED,
+      "Check the printed 3C mark and capacity label before flying, or buy a 3C-certified unit after landing. Keep power banks in your cabin bag, never in checked luggage. The 3C rule is scoped to domestic flights — check your airline for international legs.",
+    lastVerified: "2026-11-27",
     redditRef: "1xcamb4",
-    officialSourceUrl: "https://www.caac.gov.cn/",
+    officialSourceUrl: "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
     trigger: {
       transportsAny: ["domestic_flight"],
       gearAny: ["powerbank_no_3c"],

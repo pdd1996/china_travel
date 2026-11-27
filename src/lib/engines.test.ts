@@ -218,7 +218,7 @@ describe("evaluateTaxRefund", () => {
       wantsInstantRefund: true,
     });
     expect(result.eligibleForInstantRefund).toBe(true);
-    expect(result.steps.join(" ")).toContain("20 days");
+    expect(result.steps.join(" ")).toContain("28 days");
   });
 
   it("rejects refund verification at unsupported land ports", () => {

@@ -179,7 +179,7 @@ describe("EmergencyPage", () => {
     fireEvent.click(screen.getByLabelText(/I want the/));
 
     expect(
-      screen.getByText(/requires a physical credit card pre-authorisation/i)
+      screen.getByText(/requires a physical credit card that can hold a pre-authorisation/i)
     ).toBeTruthy();
   });
 });

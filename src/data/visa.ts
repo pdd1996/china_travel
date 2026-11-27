@@ -1,10 +1,21 @@
 import type { NationalityVisaRule } from "../types/china-travel";
-import { VERIFIED } from "./verified";
+import { DATASET_LAST_VERIFIED } from "./verified";
 
-const NIA = "https://www.nia.gov.cn/";
+const VERIFIED = DATASET_LAST_VERIFIED.visa;
+
+/** 240-hour TWOV policy interpretation (57 countries / 65 ports / 24 provinces, 2026-08-20). */
+const NIA = "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html";
+/** Unilateral visa-free list (50 countries / 30 days, as of 2026-02-17). */
+const NIA_VISA_FREE = "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html";
 
 /**
  * Curated entry policy per passport country (P0-1).
+ *
+ * Reviewed 2026-11-27 against:
+ *  - NIA 240-hour TWOV policy page (2026-08-20): 57 countries, 65 ports in 24 provinces;
+ *  - NIA unilateral visa-free list (2026-02-17): 50 countries / 30 days; most windows
+ *    currently run to 2026-12-31 (Russia 2027-12-31, Brunei open-ended) — confirm any
+ *    extension before travelling after that date.
  *
  * Conservative by design: `visaFreeEntryDays: 0` means "not captured in this table",
  * never "you definitely need a visa". The engine always appends a "verify with NIA"
@@ -17,49 +28,49 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "US passports are on the 240-hour transit visa-free list but have no unilateral visa-free entry. A -> China -> A round trip does NOT qualify; you need a third country/region (Hong Kong or Macau count) on one leg.",
+      "US passports are on the 57-country 240-hour transit visa-free list but have no unilateral visa-free entry. A -> China -> A round trip does NOT qualify; you need a third country/region (Hong Kong and Macau count) on one leg.",
     lastVerified: VERIFIED,
     officialSourceUrl: NIA,
   },
   {
     passportCountry: "GB",
-    visaFreeEntryDays: 0,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "UK passports qualify for the 240-hour TWOV programme; onward travel must be to a third country/region, not back to the UK.",
+      "UK passports have 30-day unilateral visa-free entry and are also on the 240-hour TWOV list. The unilateral visa-free window currently runs to 2026-12-31 — confirm any extension before travel after that date.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "CA",
-    visaFreeEntryDays: 0,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Canadian passports are on the 240-hour TWOV list. Confirm the arrival port is one of the designated TWOV ports.",
+      "Canadian passports have 30-day unilateral visa-free entry (window currently to 2026-12-31) and are on the 240-hour TWOV list. For TWOV the onward travel must be to a third country/region.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "AU",
-    visaFreeEntryDays: 15,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Australia has been on China's unilateral visa-free list (15 days captured here). Recent policy extensions may raise the limit — verify the current window before booking a longer stay.",
+      "Australia is on China's unilateral 30-day visa-free list (window currently to 2026-12-31) and the 57-country TWOV list. Count the stay from the day after arrival.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "NZ",
-    visaFreeEntryDays: 15,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "New Zealand is on the unilateral visa-free list (15 days captured here). Confirm the latest limit with NIA.",
+      "New Zealand is on China's unilateral 30-day visa-free list (window currently to 2026-12-31) and the 57-country TWOV list.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "FR",
@@ -67,9 +78,9 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "France is covered by China's unilateral 30-day visa-free entry. Count the days carefully: overstaying is treated seriously.",
+      "France is covered by China's unilateral 30-day visa-free entry (window currently to 2026-12-31). The stay counter starts the day after arrival; overstaying is treated seriously.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "DE",
@@ -77,9 +88,9 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Germany is covered by China's unilateral 30-day visa-free entry. The stay counter starts on the day after arrival.",
+      "Germany is covered by China's unilateral 30-day visa-free entry (window currently to 2026-12-31). The stay counter starts the day after arrival.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "IT",
@@ -87,9 +98,9 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Italy is covered by China's unilateral 30-day visa-free entry (verify the current policy window).",
+      "Italy is covered by China's unilateral 30-day visa-free entry (window currently to 2026-12-31).",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "ES",
@@ -97,29 +108,29 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Spain is covered by China's unilateral 30-day visa-free entry (verify the current policy window).",
+      "Spain is covered by China's unilateral 30-day visa-free entry (window currently to 2026-12-31).",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "JP",
-    visaFreeEntryDays: 15,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Japan has visa-free entry arrangements (15 days captured here; recent extensions may allow longer). Verify the current limit before longer trips.",
+      "Japan is on China's unilateral 30-day visa-free list (window currently to 2026-12-31) and the 57-country TWOV list.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "KR",
-    visaFreeEntryDays: 15,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "South Korea has visa-free entry arrangements (15 days captured here). Verify the current limit with NIA.",
+      "South Korea is on China's unilateral 30-day visa-free list (window currently to 2026-12-31) and the 57-country TWOV list.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
   {
     passportCountry: "SG",
@@ -127,27 +138,127 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Singapore has a mutual visa-exemption agreement with China (30 days for ordinary passports).",
+      "Singapore has a mutual visa-exemption agreement with China (30 days for ordinary passports) and is on the 240-hour TWOV list. The mutual agreement is separate from the unilateral list that currently expires 2026-12-31.",
     lastVerified: VERIFIED,
     officialSourceUrl: NIA,
   },
   {
     passportCountry: "MY",
     visaFreeEntryDays: 30,
-    twovEligible: true,
+    twovEligible: false,
     twovMaxHours: 240,
     notes:
-      "Malaysia has a mutual visa-exemption arrangement with China — currently 30 days for ordinary passports.",
+      "Malaysia has a mutual visa-exemption arrangement (30 days for ordinary passports), but Malaysia is NOT on the 240-hour TWOV list — do not plan a long China transit on the TWOV assumption.",
     lastVerified: VERIFIED,
     officialSourceUrl: NIA,
   },
   {
     passportCountry: "TH",
     visaFreeEntryDays: 30,
+    twovEligible: false,
+    twovMaxHours: 240,
+    notes:
+      "Thailand has a mutual visa-exemption arrangement (30 days for ordinary passports), but Thailand is NOT on the 240-hour TWOV list — a China transit cannot rely on TWOV.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA,
+  },
+  {
+    passportCountry: "BN",
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Thailand has a mutual visa-exemption arrangement with China — currently 30 days for ordinary passports.",
+      "Brunei has unilateral visa-free entry with no expiry date (30 days) and is on the 240-hour TWOV list.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA_VISA_FREE,
+  },
+  {
+    passportCountry: "SA",
+    visaFreeEntryDays: 30,
+    twovEligible: false,
+    twovMaxHours: 240,
+    notes:
+      "Saudi Arabia is on China's unilateral 30-day visa-free list (window currently to 2026-12-31); it is not on the 240-hour TWOV list.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA_VISA_FREE,
+  },
+  {
+    passportCountry: "OM",
+    visaFreeEntryDays: 30,
+    twovEligible: false,
+    twovMaxHours: 240,
+    notes:
+      "Oman is on China's unilateral 30-day visa-free list (window currently to 2026-12-31); it is not on the 240-hour TWOV list.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA_VISA_FREE,
+  },
+  {
+    passportCountry: "KW",
+    visaFreeEntryDays: 30,
+    twovEligible: false,
+    twovMaxHours: 240,
+    notes:
+      "Kuwait is on China's unilateral 30-day visa-free list (window currently to 2026-12-31); it is not on the 240-hour TWOV list.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA_VISA_FREE,
+  },
+  {
+    passportCountry: "BH",
+    visaFreeEntryDays: 30,
+    twovEligible: false,
+    twovMaxHours: 240,
+    notes:
+      "Bahrain is on China's unilateral 30-day visa-free list (window currently to 2026-12-31); it is not on the 240-hour TWOV list.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA_VISA_FREE,
+  },
+  {
+    passportCountry: "AE",
+    visaFreeEntryDays: 0,
+    twovEligible: true,
+    twovMaxHours: 240,
+    notes:
+      "UAE passports are on the 57-country 240-hour TWOV list (no unilateral visa-free entry captured here). Onward travel must be to a third country/region.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA,
+  },
+  {
+    passportCountry: "QA",
+    visaFreeEntryDays: 0,
+    twovEligible: true,
+    twovMaxHours: 240,
+    notes:
+      "Qatar is on the 57-country 240-hour TWOV list. Onward travel must be to a third country/region.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA,
+  },
+  {
+    passportCountry: "ID",
+    visaFreeEntryDays: 0,
+    twovEligible: true,
+    twovMaxHours: 240,
+    notes:
+      "Indonesia is on the 57-country 240-hour TWOV list. Onward travel must be to a third country/region.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA,
+  },
+  {
+    passportCountry: "VN",
+    visaFreeEntryDays: 0,
+    twovEligible: true,
+    twovMaxHours: 240,
+    notes:
+      "Vietnam was added to the 240-hour TWOV list (announcement effective 2026). Onward travel must be to a third country/region.",
+    lastVerified: VERIFIED,
+    officialSourceUrl: NIA,
+  },
+  {
+    passportCountry: "KG",
+    visaFreeEntryDays: 0,
+    twovEligible: true,
+    twovMaxHours: 240,
+    notes:
+      "Kyrgyzstan was added to the 240-hour TWOV list (announcement effective 2026). Onward travel must be to a third country/region.",
     lastVerified: VERIFIED,
     officialSourceUrl: NIA,
   },
@@ -173,13 +284,13 @@ export const VISA_ENTRY_RULES: NationalityVisaRule[] = [
   },
   {
     passportCountry: "BR",
-    visaFreeEntryDays: 0,
+    visaFreeEntryDays: 30,
     twovEligible: true,
     twovMaxHours: 240,
     notes:
-      "Brazil is on the 240-hour TWOV list. Onward travel must be to a third country/region.",
+      "Brazil is on China's unilateral 30-day visa-free list (window currently to 2026-12-31) and the 57-country 240-hour TWOV list. For TWOV, onward travel must be to a third country/region.",
     lastVerified: VERIFIED,
-    officialSourceUrl: NIA,
+    officialSourceUrl: NIA_VISA_FREE,
   },
 ];
 
