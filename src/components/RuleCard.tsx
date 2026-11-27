@@ -1,5 +1,6 @@
 import { CalendarCheck, ExternalLink, MessageSquare } from "lucide-react";
-import { formatDaysAgo, getFreshness } from "../lib/freshness";
+import { useTranslation } from "react-i18next";
+import { getFreshness } from "../lib/freshness";
 import type { Severity } from "../types/china-travel";
 import SeverityBadge from "./SeverityBadge";
 
@@ -31,7 +32,14 @@ export default function RuleCard({
   acknowledged,
   onToggleAcknowledged,
 }: RuleCardProps) {
+  const { t } = useTranslation();
   const freshness = getFreshness(lastVerified);
+  const ago =
+    freshness.days <= 0
+      ? t("common.today")
+      : freshness.days === 1
+        ? t("common.oneDayAgo")
+        : t("common.nDaysAgo", { count: freshness.days });
   const freshnessClass =
     freshness.level === "stale"
       ? "font-medium text-rose-600"
@@ -50,7 +58,7 @@ export default function RuleCard({
 
       <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
-          What to do
+          {t("common.whatToDo")}
         </div>
         <p className="mt-1 text-sm text-slate-800">{actionRequired}</p>
       </div>
@@ -58,7 +66,7 @@ export default function RuleCard({
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
         <span className={`inline-flex items-center gap-1 ${freshnessClass}`}>
           <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Last verified {lastVerified} · {formatDaysAgo(freshness.days)}
+          {t("common.lastVerified", { date: lastVerified, ago })}
         </span>
         {redditRef ? (
           <span className="inline-flex items-center gap-1">
@@ -74,7 +82,7 @@ export default function RuleCard({
             className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Official source
+            {t("common.officialSource")}
           </a>
         ) : null}
         {onToggleAcknowledged ? (
@@ -83,10 +91,10 @@ export default function RuleCard({
               type="checkbox"
               checked={Boolean(acknowledged)}
               onChange={onToggleAcknowledged}
-              aria-label={`Mark "${title}" as handled`}
+              aria-label={t("ruleCard.markHandled", { title })}
               className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
-            Handled
+            {t("ruleCard.handled")}
           </label>
         ) : null}
       </footer>

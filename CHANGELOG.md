@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-11-27
+
+i18n content layer, phase 1: the cockpit and shared rule components now switch fully between English and 简体中文.
+
+### Added
+
+- **Bilingual cockpit** (`HomePage`): hero, snapshot cards, trip context labels, decision-tool cards and the emergency banner follow the language switch instantly.
+- **Bilingual shared components**: `RuleCard` (What to do / Last verified / Handled / Official source), `SeverityBadge` (Blocker / Warning / Tip) and `RuleFreshnessNotice` (title, body copy, freshness levels, “Re-checked since …”) now use `react-i18next`.
+- **Locale keys** for `common`, `severity`, `ruleCard`, `freshness` and `home`, kept in EN/zh-CN parity; new test asserts the cockpit renders in Chinese after switching locale.
+
+### Notes
+
+- Data content (rule titles, summaries, hospital names, FAQ answers, city/month labels) remains English by design in this phase; the remaining five page bodies (`/rules`, `/survival`, `/itinerary`, `/transit`, `/emergency`, `/pulse`, `/faq` chrome) are phase 2.
+- No route, offline or artifact changes: PWA contract and verify gates unchanged.
+
 ## [1.1.0] — 2026-11-27
 
 First rule-review cycle: per-dataset freshness, official-source verification and corrected policy facts.

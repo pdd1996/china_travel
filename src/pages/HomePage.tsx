@@ -10,6 +10,7 @@ import {
   TrainFront,
 } from "lucide-react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import ChoiceChips from "../components/ChoiceChips";
 import RuleFreshnessNotice from "../components/RuleFreshnessNotice";
@@ -33,13 +34,8 @@ const GROUP_OPTIONS = (Object.keys(GROUP_TYPE_LABELS) as TravelGroupType[]).map(
   label: GROUP_TYPE_LABELS[value],
 }));
 
-const FEASIBILITY_LABEL = {
-  green: "Feasible",
-  amber: "Workable with fixes",
-  red: "Needs rework",
-} as const;
-
 export default function HomePage() {
+  const { t } = useTranslation();
   const { trip, updateTrip, toggleCity, resetTrip, complianceInput, itineraryInput } = useTrip();
 
   const compliance = useMemo(
@@ -52,24 +48,23 @@ export default function HomePage() {
   const handledRules = compliance.alerts.filter((alert) => trip.checklist[alert.id]).length;
   const blockers = compliance.alerts.filter((alert) => alert.severity === "blocker").length;
   const progressPct = totalRules > 0 ? Math.round((handledRules / totalRules) * 100) : 0;
+  const feasibilityLabel = {
+    green: t("home.itineraryFeasible"),
+    amber: t("home.itineraryWorkable"),
+    red: t("home.itineraryRework"),
+  } as const;
 
   return (
     <div className="space-y-6">
       <section className="rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-6 text-white shadow-sm sm:p-8">
         <div className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
-          PRD §5.2 · cockpit
+          {t("home.eyebrow")}
         </div>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
-          Pre-Flight &amp; On-Ground Cockpit
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-indigo-50">
-          China is not hard to visit — it is hard to <em>operate</em>. Set your trip context once,
-          then work through the four decision tools below. Everything is deterministic, dated and
-          traceable to an official source.
-        </p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{t("home.title")}</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-indigo-50">{t("home.intro")}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
-            {trip.days} days
+            {t("home.days", { count: trip.days })}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
             {MONTH_LABELS[trip.travelMonth - 1]}
@@ -78,28 +73,28 @@ export default function HomePage() {
             {GROUP_TYPE_LABELS[trip.groupType]}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
-            passport {trip.passportCountry || "—"}
+            {t("home.passport", { code: trip.passportCountry || "—" })}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
-            {trip.cities.length} cities
+            {t("home.cities", { count: trip.cities.length })}
           </span>
         </div>
       </section>
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Your decision snapshot
+          {t("home.snapshotTitle")}
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <SnapshotCard
             to="/rules"
             icon={BadgeCheck}
-            label="Visa & transit"
-            value={compliance.transitVisaEligible ? "Likely OK" : "Needs attention"}
+            label={t("home.visaCard")}
+            value={compliance.transitVisaEligible ? t("home.visaOk") : t("home.visaAttention")}
             detail={
               blockers > 0
-                ? `${blockers} blocking rule${blockers === 1 ? "" : "s"} for this route`
-                : "No blocking rules for the current selections"
+                ? t("home.visaDetailBlocked", { count: blockers })
+                : t("home.visaDetailOk")
             }
             toneClass={
               compliance.transitVisaEligible
@@ -113,11 +108,13 @@ export default function HomePage() {
           <SnapshotCard
             to="/itinerary"
             icon={Map}
-            label="Itinerary reality check"
-            value={FEASIBILITY_LABEL[itinerary.feasibilityScore]}
-            detail={`${itinerary.diagnostics.length} finding${
-              itinerary.diagnostics.length === 1 ? "" : "s"
-            } for ${trip.days} days across ${trip.cities.length} cities`}
+            label={t("home.itineraryCard")}
+            value={feasibilityLabel[itinerary.feasibilityScore]}
+            detail={t("home.itineraryDetail", {
+              count: itinerary.diagnostics.length,
+              days: trip.days,
+              cities: trip.cities.length,
+            })}
             toneClass={
               itinerary.feasibilityScore === "green"
                 ? "border-emerald-200 bg-emerald-50/60"
@@ -136,14 +133,14 @@ export default function HomePage() {
           <SnapshotCard
             to="/rules"
             icon={ClipboardCheck}
-            label="Pre-flight checklist"
-            value={`${handledRules}/${totalRules} handled`}
+            label={t("home.checklistCard")}
+            value={t("home.checklistValue", { handled: handledRules, total: totalRules })}
             detail={
               totalRules === 0
-                ? "No rules triggered yet"
+                ? t("home.checklistEmpty")
                 : progressPct === 100
-                  ? "All triggered rules acknowledged"
-                  : `${progressPct}% of triggered rules acknowledged`
+                  ? t("home.checklistDone")
+                  : t("home.checklistProgress", { pct: progressPct })
             }
             toneClass="border-slate-200 bg-white"
             iconClass="text-indigo-600"
@@ -155,17 +152,15 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Latest pitfalls &amp; rule updates
+              {t("home.updatesTitle")}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Reviewed traveller reports — what changed and what to do about it.
-            </p>
+            <p className="mt-1 text-xs text-slate-500">{t("home.updatesSubtitle")}</p>
           </div>
           <Link
             to="/pulse"
             className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
           >
-            All updates
+            {t("home.allUpdates")}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -180,7 +175,7 @@ export default function HomePage() {
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
                   <time dateTime={update.date}>{update.date}</time>
                   <span aria-hidden="true">·</span>
-                  <span>{update.city ? CITY_LABELS[update.city] : "Nationwide"}</span>
+                  <span>{update.city ? CITY_LABELS[update.city] : t("common.nationwide")}</span>
                 </span>
                 <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-slate-900">
                   {update.title}
@@ -194,20 +189,20 @@ export default function HomePage() {
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Global trip context
+            {t("home.contextTitle")}
           </h2>
           <button
             type="button"
             onClick={resetTrip}
             className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
           >
-            Reset
+            {t("home.reset")}
           </button>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Passport country</span>
+            <span className="font-medium text-slate-700">{t("home.passportLabel")}</span>
             <input
               value={trip.passportCountry}
               onChange={(event) =>
@@ -225,7 +220,7 @@ export default function HomePage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Length of stay (days)</span>
+            <span className="font-medium text-slate-700">{t("home.daysLabel")}</span>
             <input
               type="number"
               min={1}
@@ -237,7 +232,7 @@ export default function HomePage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Travel month</span>
+            <span className="font-medium text-slate-700">{t("home.monthLabel")}</span>
             <select
               value={trip.travelMonth}
               onChange={(event) => updateTrip({ travelMonth: Number(event.target.value) })}
@@ -252,7 +247,7 @@ export default function HomePage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Travel group</span>
+            <span className="font-medium text-slate-700">{t("home.groupLabel")}</span>
             <select
               value={trip.groupType}
               onChange={(event) =>
@@ -270,20 +265,20 @@ export default function HomePage() {
         </div>
 
         <div className="mt-5">
-          <div className="text-sm font-medium text-slate-700">Cities on the itinerary</div>
+          <div className="text-sm font-medium text-slate-700">{t("home.citiesLabel")}</div>
           <div className="mt-2">
             <ChoiceChips
               options={CITY_OPTIONS}
               selected={trip.cities}
               onToggle={toggleCity}
-              ariaLabel="Cities on the itinerary"
+              ariaLabel={t("home.citiesLabel")}
             />
           </div>
         </div>
 
         <div className="mt-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Checklist progress</span>
+            <span>{t("home.checklistProgressLabel")}</span>
             <span>
               {handledRules}/{totalRules}
             </span>
@@ -299,38 +294,38 @@ export default function HomePage() {
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Decision tools &amp; long-tail FAQ
+          {t("home.toolsTitle")}
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <EntryCard
             to="/itinerary"
             icon={Map}
-            title="Itinerary reality check"
-            description="Templates plus holiday, pace, family and overtourism diagnostics before you book."
+            title={t("home.toolItinerary")}
+            description={t("home.toolItineraryDesc")}
           />
           <EntryCard
             to="/rules"
             icon={ShieldAlert}
-            title="Rules & packing radar"
-            description="Transit visa, passport rules, Beijing drone ban, 3C power banks and luggage red lines."
+            title={t("home.toolRules")}
+            description={t("home.toolRulesDesc")}
           />
           <EntryCard
             to="/survival"
             icon={Smartphone}
-            title="Apps, payments & eSIM"
-            description="Step-by-step fixes for Alipay, WeChat, eSIM data and anything that needs a Chinese ID."
+            title={t("home.toolApps")}
+            description={t("home.toolAppsDesc")}
           />
           <EntryCard
             to="/transit"
             icon={TrainFront}
-            title="Transit playbooks"
-            description="Airport-to-HSR buffers, HKIA ferry routes, Mutianyu and Zhangjiajie attraction SOPs."
+            title={t("home.toolTransit")}
+            description={t("home.toolTransitDesc")}
           />
           <EntryCard
             to="/faq"
             icon={BookOpen}
-            title="Long-tail FAQ"
-            description="Xiaomi bands, electronics tax refunds, Sichuan phrases, offbeat destinations, nightlife and edge cases."
+            title={t("home.toolFaq")}
+            description={t("home.toolFaqDesc")}
           />
         </div>
       </section>
@@ -339,20 +334,15 @@ export default function HomePage() {
         <div className="flex items-start gap-3">
           <HeartPulse className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-semibold text-rose-900">
-              Emergency line: 110 (police) / 120 (ambulance)
-            </h2>
-            <p className="mt-1 text-sm text-rose-800">
-              Show the bilingual Chinese card to hotel staff or hospital reception — no Mandarin
-              needed.
-            </p>
+            <h2 className="text-sm font-semibold text-rose-900">{t("home.emergencyTitle")}</h2>
+            <p className="mt-1 text-sm text-rose-800">{t("home.emergencyBody")}</p>
           </div>
         </div>
         <Link
           to="/emergency"
           className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700"
         >
-          Medical, tax &amp; stay
+          {t("home.emergencyAction")}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>

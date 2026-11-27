@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
 // Side-effect import: initialise react-i18next so components using useTranslation
 // (e.g. BilingualCard inside EmergencyPage) render real strings, not raw keys.
-import "../i18n";
+import i18n from "../i18n";
 import { MemoryRouter } from "react-router-dom";
 import { TripContextProvider, useTrip } from "../context/TripContext";
 import EmergencyPage from "./EmergencyPage";
@@ -159,6 +159,21 @@ describe("HomePage", () => {
       target: { value: "7" },
     });
     expect(screen.getByText("Likely OK")).toBeTruthy();
+  });
+
+  it("renders the cockpit chrome in Chinese after switching locale", async () => {
+    await i18n.changeLanguage("zh-CN");
+    try {
+      renderWithContext(<HomePage />);
+      expect(screen.getByText("飞行前与落地驾驶舱")).toBeTruthy();
+      expect(screen.getByText("你的决策快照")).toBeTruthy();
+      expect(screen.getByText("最近踩坑与规则更新")).toBeTruthy();
+      expect(screen.getByText("紧急电话：110（报警）/ 120（急救）")).toBeTruthy();
+      // Rule cards / freshness notice share the same dictionary.
+      expect(screen.getByText(/规则库最近复核/)).toBeTruthy();
+    } finally {
+      await i18n.changeLanguage("en");
+    }
   });
 });
 

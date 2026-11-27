@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
+import "../i18n";
 import RuleFreshnessNotice from "../components/RuleFreshnessNotice";
 import { PULSE_CATEGORY_LABELS, PULSE_REPORT_URL, PULSE_UPDATES } from "../data/pulse";
 import { RULE_LIBRARY_LAST_VERIFIED } from "../data/verified";
