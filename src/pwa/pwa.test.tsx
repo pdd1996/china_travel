@@ -49,15 +49,15 @@ afterEach(() => {
 });
 
 describe("offline precache contract", () => {
-  it("covers exactly the six App routes, matching src/App.tsx", () => {
+  it("covers exactly the seven App routes, matching src/App.tsx", () => {
     const appSource = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf-8");
     const routePaths = [...appSource.matchAll(/<Route\s+path="([^"]+)"/g)].map((match) => match[1]);
 
-    expect(OFFLINE_ROUTES).toHaveLength(6);
+    expect(OFFLINE_ROUTES).toHaveLength(7);
     expect(OFFLINE_ROUTES.map((route) => route.path)).toEqual(routePaths);
     // No duplicate paths or nav labels: the banner renders one chip per route.
-    expect(new Set(OFFLINE_ROUTES.map((route) => route.path)).size).toBe(6);
-    expect(new Set(OFFLINE_ROUTES.map((route) => route.navKey)).size).toBe(6);
+    expect(new Set(OFFLINE_ROUTES.map((route) => route.path)).size).toBe(7);
+    expect(new Set(OFFLINE_ROUTES.map((route) => route.navKey)).size).toBe(7);
   });
 
   it("precaches both locale packs that i18n actually ships", () => {
@@ -88,8 +88,8 @@ describe("OfflineBanner", () => {
     render(<OfflineBanner />);
 
     expect(screen.getByText("You're offline")).toBeTruthy();
-    // All six route names + the two language packs are surfaced as chips.
-    for (const label of ["Cockpit", "Rules", "Apps", "Plans", "Transit", "Medical", "EN / 中文"]) {
+    // All seven route names + the two language packs are surfaced as chips.
+    for (const label of ["Cockpit", "Pulse", "Rules", "Apps", "Plans", "Transit", "Medical", "EN / 中文"]) {
       expect(screen.getByText(label)).toBeTruthy();
     }
 

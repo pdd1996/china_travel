@@ -1,6 +1,5 @@
 import type { NeighborhoodPick } from "../types/china-travel";
-
-const VERIFIED = "2026-10-28";
+import { VERIFIED } from "./verified";
 
 /**
  * P1-3 neighbourhood picker: 2–4 areas per city instead of an endless hotel list.

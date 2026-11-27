@@ -1,6 +1,5 @@
 import type { AttractionSop, TransitTransferGuide } from "../types/china-travel";
-
-const VERIFIED = "2026-10-28";
+import { VERIFIED } from "./verified";
 
 /** P0-4 hub-transfer guides with buffer advice and known pitfalls. */
 export const TRANSFER_GUIDES: TransitTransferGuide[] = [

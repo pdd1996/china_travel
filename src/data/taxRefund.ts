@@ -1,6 +1,6 @@
 import type { ExitPortOption, TaxRefundPolicy } from "../types/china-travel";
+import { VERIFIED } from "./verified";
 
-const VERIFIED = "2026-10-28";
 const STA = "https://www.chinatax.gov.cn/";
 
 /**

@@ -1,12 +1,11 @@
 import type { ComplianceAlert } from "../types/china-travel";
+import { VERIFIED } from "./verified";
 
 /**
  * P0-1 compliance / packing rules.
  * Each rule carries an optional declarative `trigger`; the engine only intersects
  * string arrays, so adding a rule never requires touching engine code.
  */
-const VERIFIED = "2026-10-28";
-
 export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
   {
     id: "beijing-drone-ban",

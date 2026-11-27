@@ -4,6 +4,7 @@ import { TripContextProvider } from "./context/TripContext";
 import EmergencyPage from "./pages/EmergencyPage";
 import HomePage from "./pages/HomePage";
 import ItineraryPage from "./pages/ItineraryPage";
+import PulsePage from "./pages/PulsePage";
 import RulesPage from "./pages/RulesPage";
 import SurvivalPage from "./pages/SurvivalPage";
 import TransitPage from "./pages/TransitPage";
@@ -21,6 +22,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/pulse" element={<PulsePage />} />
             <Route path="/rules" element={<RulesPage />} />
             <Route path="/survival" element={<SurvivalPage />} />
             <Route path="/itinerary" element={<ItineraryPage />} />

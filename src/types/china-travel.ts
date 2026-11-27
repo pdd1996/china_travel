@@ -279,3 +279,36 @@ export interface NeighborhoodPick extends SourceMeta {
   terrainOrTransitNote: string;
   foreignerCheckInTip: string;
 }
+
+/* =========================================================
+ * Phase 3: Recent pitfalls / rule-update pulse
+ * ========================================================= */
+
+export type PulseCategory =
+  | "visa"
+  | "packing"
+  | "payment"
+  | "transit"
+  | "medical"
+  | "tax_refund"
+  | "apps";
+
+/**
+ * One reviewed "recent pitfall" short update (PRD Phase 3 §6, community-reported
+ * rule updates). Entries are curated: unverified reports never reach this feed.
+ */
+export interface PulseUpdate extends SourceMeta {
+  id: string;
+  /** ISO date the update was published — newest first on /pulse. */
+  date: string;
+  /** Omitted = applies nationwide. */
+  city?: CityId;
+  category: PulseCategory;
+  severity: Severity;
+  title: string;
+  summary: string;
+  /** Concrete mitigation the traveller should apply. */
+  action: string;
+  /** True when a traveller report triggered the review (not an official policy change). */
+  communityReported?: boolean;
+}

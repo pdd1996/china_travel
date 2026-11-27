@@ -1,6 +1,5 @@
 import type { BilingualCard, InternationalHospital } from "../types/china-travel";
-
-const VERIFIED = "2026-10-28";
+import { VERIFIED } from "./verified";
 
 /**
  * P1-1 international medical directory.

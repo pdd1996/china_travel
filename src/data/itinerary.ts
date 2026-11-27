@@ -4,8 +4,7 @@ import type {
   ItineraryTemplate,
   Severity,
 } from "../types/china-travel";
-
-const VERIFIED = "2026-10-28";
+import { VERIFIED } from "./verified";
 
 /**
  * Chinese public-holiday windows (P0-3 reality check).

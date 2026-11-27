@@ -1,4 +1,5 @@
 import { CalendarCheck, ExternalLink, MessageSquare } from "lucide-react";
+import { formatDaysAgo, getFreshness } from "../lib/freshness";
 import type { Severity } from "../types/china-travel";
 import SeverityBadge from "./SeverityBadge";
 
@@ -30,6 +31,14 @@ export default function RuleCard({
   acknowledged,
   onToggleAcknowledged,
 }: RuleCardProps) {
+  const freshness = getFreshness(lastVerified);
+  const freshnessClass =
+    freshness.level === "stale"
+      ? "font-medium text-rose-600"
+      : freshness.level === "aging"
+        ? "text-amber-600"
+        : "";
+
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -47,9 +56,9 @@ export default function RuleCard({
       </div>
 
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-        <span className="inline-flex items-center gap-1">
+        <span className={`inline-flex items-center gap-1 ${freshnessClass}`}>
           <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Last verified {lastVerified}
+          Last verified {lastVerified} · {formatDaysAgo(freshness.days)}
         </span>
         {redditRef ? (
           <span className="inline-flex items-center gap-1">

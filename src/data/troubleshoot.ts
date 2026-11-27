@@ -1,6 +1,5 @@
 import type { TroubleshootNode } from "../types/china-travel";
-
-const VERIFIED = "2026-10-28";
+import { VERIFIED } from "./verified";
 
 /**
  * P0-2 decision-tree nodes (architecture §4.2).

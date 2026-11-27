@@ -1,6 +1,6 @@
 import type { NationalityVisaRule } from "../types/china-travel";
+import { VERIFIED } from "./verified";
 
-const VERIFIED = "2026-10-28";
 const NIA = "https://www.nia.gov.cn/";
 
 /**

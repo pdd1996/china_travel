@@ -1,5 +1,5 @@
 /**
- * Offline contract for the PWA (PRD Phase 3): the six top-level routes are
+ * Offline contract for the PWA (PRD Phase 3): the seven top-level routes are
  * served from the precached SPA shell while the device has no connection, and
  * both locale packs are part of the precache manifest.
  *
@@ -9,6 +9,7 @@
  */
 export const OFFLINE_ROUTE_PATHS = [
   "/",
+  "/pulse",
   "/rules",
   "/survival",
   "/itinerary",
@@ -26,12 +27,13 @@ export type OfflineLocaleCode = (typeof OFFLINE_LOCALE_CODES)[number];
 export interface OfflineRoute {
   path: OfflineRoutePath;
   /** i18next key under `nav.*` used for the user-facing page name. */
-  navKey: "cockpit" | "rules" | "survival" | "itinerary" | "transit" | "emergency";
+  navKey: "cockpit" | "pulse" | "rules" | "survival" | "itinerary" | "transit" | "emergency";
 }
 
 /** Same order as the navigation bars in `Layout.tsx`. */
 export const OFFLINE_ROUTES: readonly OfflineRoute[] = [
   { path: "/", navKey: "cockpit" },
+  { path: "/pulse", navKey: "pulse" },
   { path: "/rules", navKey: "rules" },
   { path: "/survival", navKey: "survival" },
   { path: "/itinerary", navKey: "itinerary" },
@@ -44,9 +46,9 @@ function escapeRegExp(value: string): string {
 }
 
 /**
- * Workbox `navigateFallbackAllowlist`: only the six app routes fall back to the
- * precached `index.html` when offline. Deployed under GitHub Pages this becomes
- * `/^\/<repo>\/(?:rules|survival|itinerary|transit|emergency)?\/?(?:\?.*)?$/`.
+ * Workbox `navigateFallbackAllowlist`: only the seven app routes fall back to
+ * the precached `index.html` when offline. Deployed under GitHub Pages this
+ * becomes `/^\/<repo>\/(?:pulse|rules|survival|itinerary|transit|emergency)?\/?(?:\?.*)?$/`.
  *
  * Workbox matches the pattern against `pathname + search`, so an optional query
  * string (e.g. shared links with tracking parameters) is tolerated.

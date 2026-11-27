@@ -1,0 +1,67 @@
+name: Rule report
+description: Report an outdated, wrong or missing China travel rule (visa, packing, payments, transit, medical, tax refund).
+title: "[Rule report] "
+labels: ["rule-report", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the guide current. Every report is reviewed against official sources before it can appear on the `/pulse` feed — reports are published only after review, never raw.
+
+        Do **not** include passport numbers, booking references or other personal data.
+  - type: input
+    id: scope
+    attributes:
+      label: City / scope
+      description: Which city does this affect? Use “Nationwide” if it is not city-specific.
+      placeholder: "Beijing / Shanghai / Nationwide…"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Visa / entry & transit
+        - Packing & security (drones, power banks, luggage)
+        - Payments, apps & eSIM
+        - Transit & attraction SOPs
+        - Medical & safety
+        - Tax refund
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or outdated?
+      description: Compare what the guide currently says with what happened to you (dates, airport/station, staff response).
+      placeholder: |
+        The guide says …
+        What actually happened …
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source or evidence
+      description: Link to the official notice/page, or describe the evidence (date, venue, screenshot). This is required for publication.
+    validations:
+      required: true
+  - type: input
+    id: happened_at
+    attributes:
+      label: When did this happen?
+      placeholder: "YYYY-MM-DD (approximate is fine)"
+  - type: input
+    id: reddit
+    attributes:
+      label: Related r/chinatravel post (optional)
+      placeholder: "https://www.reddit.com/r/chinatravel/comments/…"
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I agree that this report may be quoted and curated in the app's /pulse feed (without personal data).
+          required: true

@@ -6,7 +6,7 @@
  * asserts the generated artifacts really cover what the offline feature claims:
  *   - installable manifest (name / icons / start_url / scope, base-aware)
  *   - precached app shell, icons, manifest and both locale packs
- *   - Workbox navigation fallback pinned to the six app routes
+ *   - Workbox navigation fallback pinned to the seven app routes
  *   - Service Worker registration pointing at the base-aware `/sw.js`
  *
  * Exits non-zero with a list of every failed check.
@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const DIST = "dist";
-const NESTED_ROUTES = ["rules", "survival", "itinerary", "transit", "emergency"];
+const NESTED_ROUTES = ["pulse", "rules", "survival", "itinerary", "transit", "emergency"];
 const passed = [];
 const failures = [];
 
@@ -129,7 +129,7 @@ for (const icon of ["pwa-192x192.png", "pwa-512x512.png", "pwa-maskable-512x512.
   check(`${icon} is precached`, precachedUrls.includes(icon));
 }
 
-// Navigation fallback must resolve exactly the six SPA routes, base included.
+// Navigation fallback must resolve exactly the seven SPA routes, base included.
 const allowlistLiteral = sw.match(/allowlist:\[(\/[^,\]]*\/[a-z]*)\]/)?.[1] ?? "";
 check("Service Worker has a navigation fallback allowlist", allowlistLiteral.length > 0);
 if (allowlistLiteral) {
@@ -140,7 +140,7 @@ if (allowlistLiteral) {
   );
   const routeUrls = ["", ...NESTED_ROUTES].map((route) => `${basePath}${route}`);
   const missing = routeUrls.filter((url) => !routePattern.test(url));
-  check("all six routes are in the navigation fallback allowlist", missing.length === 0, missing.join(", "));
+  check("all seven routes are in the navigation fallback allowlist", missing.length === 0, missing.join(", "));
   check(
     "navigation fallback ignores non-app paths",
     !routePattern.test(`${basePath}unknown`) && !routePattern.test(`${basePath}assets/index.js`)

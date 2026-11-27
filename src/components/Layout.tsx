@@ -3,6 +3,7 @@ import {
   HeartPulse,
   Languages,
   Map,
+  Radio,
   ShieldAlert,
   Smartphone,
   TrainFront,
@@ -18,6 +19,7 @@ import OfflineBanner from "./OfflineBanner";
 
 const NAV_ITEMS = [
   { to: "/", key: "cockpit" as const, icon: Compass, end: true },
+  { to: "/pulse", key: "pulse" as const, icon: Radio, end: false },
   { to: "/rules", key: "rules" as const, icon: ShieldAlert, end: false },
   { to: "/survival", key: "survival" as const, icon: Smartphone, end: false },
   { to: "/itinerary", key: "itinerary" as const, icon: Map, end: false },
@@ -135,7 +137,7 @@ export default function Layout() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
         aria-label={t("nav.primaryMobile")}
       >
-        <div className="mx-auto grid max-w-lg grid-cols-6">
+        <div className="mx-auto grid max-w-lg grid-cols-7">
           {NAV_ITEMS.map(({ to, key, icon: Icon, end }) => (
             <NavLink
               key={to}

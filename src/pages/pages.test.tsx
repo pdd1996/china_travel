@@ -144,6 +144,10 @@ describe("HomePage", () => {
     expect(screen.getByText(/Your decision snapshot/i)).toBeTruthy();
     expect(screen.getByText("Needs attention")).toBeTruthy();
     expect(screen.getByText(/0\/2 handled/)).toBeTruthy();
+    // Phase 3 pulse module + rule-freshness summary are part of the cockpit.
+    expect(screen.getByText(/Latest pitfalls & rule updates/i)).toBeTruthy();
+    expect(screen.getByText(/Rule library last verified/)).toBeTruthy();
+    expect(screen.getByText(/All updates/i)).toBeTruthy();
   });
 
   it("recomputes the visa snapshot when the stay length changes", () => {
