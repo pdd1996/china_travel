@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { BILINGUAL_CARDS_SEED } from "../data/seed";
+import { BILINGUAL_CARDS } from "../data/emergency";
 import BilingualCard from "./BilingualCard";
 
 const NAV_ITEMS = [
@@ -161,7 +161,7 @@ function EmergencyDrawer({ onClose }: { onClose: () => void }) {
             </p>
           </div>
 
-          {BILINGUAL_CARDS_SEED.map((card) => (
+          {BILINGUAL_CARDS.map((card) => (
             <BilingualCard
               key={card.id}
               englishTitle={card.englishTitle}

@@ -4,7 +4,7 @@ import PlaceholderPage from "./components/PlaceholderPage";
 import RuleCard from "./components/RuleCard";
 import { TripContextProvider, useTrip } from "./context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS, MONTH_LABELS } from "./data/labels";
-import { COMPLIANCE_ALERTS_SEED } from "./data/seed";
+import { COMPLIANCE_ALERTS } from "./data/compliance";
 import type { CityId, TravelGroupType } from "./types/china-travel";
 
 const ALL_CITIES = Object.keys(CITY_LABELS) as CityId[];
@@ -17,7 +17,7 @@ const ALL_GROUPS = Object.keys(GROUP_TYPE_LABELS) as TravelGroupType[];
  */
 function HomeStub() {
   const { trip, updateTrip, toggleCity, resetTrip } = useTrip();
-  const demoAlert = COMPLIANCE_ALERTS_SEED[0];
+  const demoAlert = COMPLIANCE_ALERTS[0];
 
   return (
     <div className="space-y-6">

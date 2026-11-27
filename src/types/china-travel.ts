@@ -54,6 +54,13 @@ export interface ComplianceCheckInput {
   gear: GearItem[];
 }
 
+/** Declarative trigger: every listed condition must intersect the user's input. */
+export interface ComplianceTrigger {
+  citiesAny?: CityId[];
+  gearAny?: GearItem[];
+  transportsAny?: TransportMode[];
+}
+
 export interface ComplianceAlert extends SourceMeta {
   id: string;
   category: "visa" | "packing" | "passport" | "baggage";
@@ -63,6 +70,8 @@ export interface ComplianceAlert extends SourceMeta {
   actionRequired: string;
   /** Required for compliance rules: PRD §7.2 mandates an official source link on every rule card. */
   officialSourceUrl: string;
+  /** Optional deterministic trigger. A rule without a trigger is always shown. */
+  trigger?: ComplianceTrigger;
 }
 
 export interface ComplianceCheckResult {
@@ -73,6 +82,24 @@ export interface ComplianceCheckResult {
     mustCarryOriginal: string[];
     photoUsuallySuffices: string[];
   };
+}
+
+/**
+ * Curated visa / transit policy per passport country (Batch 2 data).
+ * Conservative by design: `visaFreeEntryDays: 0` means "no unilateral visa-free entry
+ * captured in this table" rather than a confirmed refusal.
+ */
+export interface NationalityVisaRule extends SourceMeta {
+  /** ISO-3166 alpha-2 code, uppercase. */
+  passportCountry: string;
+  /** Unilateral visa-free entry days (0 = not captured / not applicable). */
+  visaFreeEntryDays: number;
+  /** Whether the passport qualifies for the 240-hour TWOV programme. */
+  twovEligible: boolean;
+  /** TWOV window in hours (240 = 10 days). */
+  twovMaxHours: number;
+  notes: string;
+  officialSourceUrl: string;
 }
 
 /* =========================================================
@@ -143,6 +170,21 @@ export interface ItineraryDiagnosisResult {
   recommendedTemplates: ItineraryTemplate[];
 }
 
+/** Chinese public-holiday travel window used by the itinerary reality check. */
+export interface ChineseHolidayWindow extends SourceMeta {
+  id: string;
+  name: string;
+  year: number;
+  startMonth: number;
+  startDay: number;
+  endMonth: number;
+  endDay: number;
+  /** True when the dates are an estimate because the State Council schedule is not final. */
+  isApproximate: boolean;
+  crowdNote: string;
+  officialSourceUrl: string;
+}
+
 /* =========================================================
  * P0-4: Transit Playbooks & Attraction SOPs
  * ========================================================= */
@@ -205,6 +247,27 @@ export interface TaxRefundResult extends SourceMeta {
   eligibleForInstantRefund: boolean;
   steps: string[];
   blockers: string[];
+}
+
+/** Curated departure / instant tax-refund policy (Batch 2 data). */
+export interface TaxRefundPolicy extends SourceMeta {
+  minSpendPerStoreRmb: number;
+  refundRatePct: number;
+  handlingFeePct: number;
+  /** Goods must leave China within this many days of purchase. */
+  departureRefundMaxDays: number;
+  /** Instant refund must be followed by departure within this many days. */
+  instantRefundMaxDays: number;
+  instantRefundRequiresPhysicalCard: boolean;
+  officialSourceUrl: string;
+}
+
+/** Exit port option relevant to tax-refund customs verification. */
+export interface ExitPortOption {
+  id: string;
+  label: string;
+  supportsTaxRefund: boolean;
+  note: string;
 }
 
 export interface NeighborhoodPick extends SourceMeta {
