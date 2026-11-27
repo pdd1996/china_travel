@@ -26,6 +26,7 @@ export const COMPLIANCE_ALERTS_SEED: ComplianceAlert[] = [
       "Leave your drone in storage/hotel in another city (e.g., Shanghai) or ship it ahead before traveling to Beijing.",
     lastVerified: "2026-10-28",
     redditRef: "1xf3qf7 / 1xc0xzk",
+    officialSourceUrl: "https://www.beijing.gov.cn/",
   },
   {
     id: "powerbank-3c",
@@ -38,6 +39,7 @@ export const COMPLIANCE_ALERTS_SEED: ComplianceAlert[] = [
       "Check your power bank label before flying or purchase a 3C-certified unit after landing.",
     lastVerified: "2026-10-28",
     redditRef: "1xcamb4",
+    officialSourceUrl: "https://www.caac.gov.cn/",
   },
   {
     id: "pek-airchina-5kg",
@@ -50,6 +52,7 @@ export const COMPLIANCE_ALERTS_SEED: ComplianceAlert[] = [
       "Weigh cabin bags ahead of time or allow buffer time to gate-check if needed.",
     lastVerified: "2026-10-28",
     redditRef: "1xca78i",
+    officialSourceUrl: "https://www.airchina.com.cn/",
   },
   {
     id: "hsr-luggage-130cm",
@@ -62,6 +65,7 @@ export const COMPLIANCE_ALERTS_SEED: ComplianceAlert[] = [
       "Place large suitcases in the dedicated luggage rack at the end of the train car rather than overhead shelves.",
     lastVerified: "2026-10-28",
     redditRef: "1xdlcxd / 1xe2xyk",
+    officialSourceUrl: "https://www.12306.cn/",
   },
 ];
 

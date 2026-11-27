@@ -36,6 +36,8 @@ export interface SourceMeta {
   lastVerified: string;
   /** Optional Reddit post reference from r/chinatravel */
   redditRef?: string;
+  /** Official government / operator page backing this claim (NIA, 12306, airline, venue, etc.) */
+  officialSourceUrl?: string;
 }
 
 /* =========================================================
@@ -59,6 +61,8 @@ export interface ComplianceAlert extends SourceMeta {
   title: string;
   summary: string;
   actionRequired: string;
+  /** Required for compliance rules: PRD §7.2 mandates an official source link on every rule card. */
+  officialSourceUrl: string;
 }
 
 export interface ComplianceCheckResult {
