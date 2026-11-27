@@ -1,8 +1,10 @@
 # china_travel
 
-> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot）
+> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot） · **v1.0.0**
 
 面向来华外国自由行游客的静态工具站：行程体检与反 AI 幻觉校验、合规与禁带自检、数字基建（支付/通讯）救生包、跨城枢纽换乘 SOP、国际医院与离境退税向导。
+
+**English overview** — A zero-backend, offline-ready travel toolkit for foreigners visiting China. Deterministic pre-flight checks (visa/transit, packing red lines, payments & eSIM), on-ground playbooks (transit SOPs, international hospitals, tax refunds) and 11 one-tap bilingual Chinese cards. EN / 简体中文 UI, installable PWA with an offline E2E gate, dated rules with a freshness warning and a curated “recent pitfalls” feed. Live at <https://pdd1996.github.io/china_travel/>.
 
 ## 项目状态
 
@@ -16,13 +18,15 @@
 - [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
 - [x] **Batch 8**：PWA 安装引导（Chromium `beforeinstallprompt` / iOS 手动提示）+ 质量门禁（离线 E2E 入库并接入 CI、Lighthouse 审计与 a11y/CLS/SEO 修复）
 - [x] **Batch 9**：P2 长尾内容——`/faq` 文化轻工具与长尾 FAQ（购物/电子、语言、小众目的地、夜生活、实用问答）+ 2 张双语卡 + 离线契约 7→8 路由
+- [x] **Batch 10 / v1.0.0**：分享与发布包（1200×630 OG 分享卡、canonical、WebSite/WebApplication + FAQPage JSON-LD、GSC 指引、CHANGELOG、英文简介）
 - [x] PRD 全部阶段完成（P0/P1、Phase 2、Phase 3、P2 可选增量）
 
 ## 技术栈
 
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
 离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker · 安装引导 + 离线 E2E  
-测试：vitest · jsdom · Testing Library（73 cases）+ puppeteer-core 离线 E2E（32 checks）  
+发布：OG/Twitter 分享卡 · canonical · JSON-LD（WebSite / WebApplication / FAQPage）· robots.txt + sitemap.xml  
+测试：vitest · jsdom · Testing Library（74 cases）+ puppeteer-core 离线 E2E（32 checks）  
 界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步；内容层目前以英文知识库 + 中文出示卡为主）
 
 ## 本地开发
@@ -31,7 +35,7 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173，SW 关闭）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，73 cases）
+npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，74 cases）
 npm run build      # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
 npm run preview    # 预览生产构建；离线/安装行为需在此模式下验证
 npm run verify:pwa # 校验 dist/：manifest、预缓存的 8 条路由与双语语言包、SW 注册
@@ -51,6 +55,7 @@ PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)：校验 + 构建
 - `vite.config.ts` 会从 `GITHUB_REPOSITORY` 自动推断 `base`：项目页用 `/<repo>/`，用户/组织页用 `/`，本地开发始终为 `/`
 - `BrowserRouter` 的 `basename` 与 `import.meta.env.BASE_URL` 对齐，深链可正常路由
 - 构建会把 `index.html` 复制为 `404.html`，保证刷新 `/<repo>/rules` 这类深链时仍能加载 SPA
+- `index.html` 的 canonical / `og:*` / `twitter:*` 使用**生产绝对 URL**（社交爬虫不解析 base）；`npm run verify:pwa` 会校验这些元信息与 1200×630 分享图
 
 ## 离线 PWA（PRD Phase 3）
 
@@ -94,15 +99,24 @@ PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
 - **双语卡补充**：新增「送到车站/机场进站口」与「食物过敏（花生/海鲜/牛奶）」两张可出示卡片（全局急救抽屉可用）。
 - **离线**：`/faq` 纳入 PWA 离线契约（第 8 条路由），断网后可读；正文中的外链（官方来源/Reddit）需要网络。
 
+## 分享、SEO 与发版（v1.0.0）
+
+- **分享卡片**：`public/og-image.png`（1200×630，品牌渐变 + 星标），`index.html` 内配置 `og:*` / `twitter:summary_large_image`，粘贴链接到 Reddit / WhatsApp / Telegram 即有预览图。
+- **SEO 基建**：canonical、`WebSite` + `WebApplication` JSON-LD（静态）、`/faq` 的 `FAQPage` JSON-LD（运行时注入）、`robots.txt` 与 8 条路由的 `sitemap.xml`；线上 Lighthouse SEO **100**。
+- **收录与发帖**：Google Search Console / Bing 提交 sitemap 与验证方式、社交卡片校验、Reddit 发帖清单、UTM 约定与发版流程见 [docs/发布与SEO.md](docs/发布与SEO.md)。
+- **版本管理**：[CHANGELOG.md](CHANGELOG.md) 按 Keep a Changelog 维护，当前 `v1.0.0`。
+- **已知边界**：GitHub Pages 对深链直开返回 `404.html`（内容为 SPA 外壳），Google 可渲染；若需 200 状态码与更稳的 SEO，可后续引入预渲染/SSG。当前未接入任何分析埋点。
+
 ## 目录
 
 | 路径 | 说明 |
 | --- | --- |
-| `docs/` | 产品需求文档、技术架构与框架设计、规则复核流程、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
+| `docs/` | 产品需求文档、技术架构与框架设计、规则复核与踩坑 SOP、发布与 SEO 指引、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
 | `.github/ISSUE_TEMPLATE/` | 社区规则纠错表单（`rule-report.yml`），对应 `/pulse` 的投稿入口 |
 | `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`、`faq.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
-| `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
-| `public/` | PWA 图标（192/512/maskable）、iOS `apple-touch-icon`、`robots.txt`、`sitemap.xml` |
+| `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物 + 分享/SEO 元信息校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
+| `public/` | PWA 图标（192/512/maskable）、`apple-touch-icon`、`og-image.png`、`robots.txt`、`sitemap.xml` |
+| `CHANGELOG.md` | 版本记录（Keep a Changelog），当前 v1.0.0 |
 
 ## 数据来源与版权
 
