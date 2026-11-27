@@ -8,9 +8,15 @@ import RulesPage from "./pages/RulesPage";
 import SurvivalPage from "./pages/SurvivalPage";
 import TransitPage from "./pages/TransitPage";
 
+/**
+ * GitHub Pages serves the app under /<repo>/ (see vite.config.ts), local dev at "/".
+ * Stripping the trailing slash keeps React Router's basename in sync with the deployed base.
+ */
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <TripContextProvider>
         <Routes>
           <Route element={<Layout />}>
