@@ -17,7 +17,7 @@
 ## 技术栈
 
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
-测试：vitest · jsdom · Testing Library（39 cases）  
+测试：vitest · jsdom · Testing Library（40 cases）  
 界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）
 
 ## 本地开发
@@ -26,9 +26,21 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎单测 + 页面交互测试 + i18n 测试，39 cases）
+npm test           # vitest（引擎单测 + 页面交互测试 + i18n 测试，40 cases）
 npm run build      # 生产构建到 dist/
 ```
+
+## 部署
+
+推送到 `main` 会自动触发 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)：`typecheck` → `test` → `build` → 部署到 GitHub Pages。
+PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)（只做校验，不部署）。
+
+**首次启用**：仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**。
+
+- 线上地址：`https://<user>.github.io/<repo>/`（本项目为 `https://pdd1996.github.io/china_travel/`）
+- `vite.config.ts` 会从 `GITHUB_REPOSITORY` 自动推断 `base`：项目页用 `/<repo>/`，用户/组织页用 `/`，本地开发始终为 `/`
+- `BrowserRouter` 的 `basename` 与 `import.meta.env.BASE_URL` 对齐，深链可正常路由
+- 构建会把 `index.html` 复制为 `404.html`，保证刷新 `/<repo>/rules` 这类深链时仍能加载 SPA
 
 ## 目录
 
