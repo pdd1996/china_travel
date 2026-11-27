@@ -80,4 +80,22 @@ describe("FaqPage", () => {
       FAQ_ENTRIES.length
     );
   });
+
+  it("emits FAQPage structured data for crawlers", () => {
+    renderFaq();
+
+    const script = document.querySelector<HTMLScriptElement>(
+      'script#faq-jsonld[type="application/ld+json"]'
+    );
+    expect(script).toBeTruthy();
+    const data = JSON.parse(script?.textContent ?? "{}") as {
+      "@type": string;
+      mainEntity: { "@type": string; name: string; acceptedAnswer: { text: string } }[];
+    };
+
+    expect(data["@type"]).toBe("FAQPage");
+    expect(data.mainEntity).toHaveLength(FAQ_ENTRIES.length);
+    expect(data.mainEntity[0]["@type"]).toBe("Question");
+    expect(data.mainEntity[0].acceptedAnswer.text.length).toBeGreaterThan(0);
+  });
 });

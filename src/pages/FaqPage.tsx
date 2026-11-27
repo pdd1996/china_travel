@@ -14,6 +14,7 @@ import {
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import JsonLd from "../components/JsonLd";
 import { FAQ_CATEGORIES, FAQ_CATEGORY_LABELS, FAQ_ENTRIES } from "../data/faq";
 import { PULSE_REPORT_URL } from "../data/pulse";
 import { formatDaysAgo, getFreshness } from "../lib/freshness";
@@ -47,8 +48,30 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
     [category]
   );
 
+  const faqJsonLd = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://pdd1996.github.io/china_travel/faq#faqpage",
+      url: "https://pdd1996.github.io/china_travel/faq",
+      name: "China Travel Copilot — long-tail FAQ",
+      inLanguage: "en",
+      mainEntity: FAQ_ENTRIES.map((entry) => ({
+        "@type": "Question",
+        name: entry.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: [entry.answer, ...entry.details, entry.action ?? ""].filter(Boolean).join(" "),
+        },
+      })),
+    }),
+    []
+  );
+
   return (
     <div className="space-y-6">
+      <JsonLd id="faq-jsonld" data={faqJsonLd} />
+
       <header>
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
           <BookOpen className="h-4 w-4" aria-hidden="true" />

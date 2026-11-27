@@ -31,6 +31,13 @@ function readDist(relativePath) {
   return readFileSync(join(DIST, relativePath), "utf-8");
 }
 
+/** Read the intrinsic size of a PNG from its IHDR chunk. */
+function readPngSize(file) {
+  const buffer = readFileSync(file);
+  if (buffer.length < 24 || buffer.toString("ascii", 1, 4) !== "PNG") return [0, 0];
+  return [buffer.readUInt32BE(16), buffer.readUInt32BE(20)];
+}
+
 function warnMissing(file, label) {
   if (!existsSync(join(DIST, file))) failures.push(`${label} missing from dist: ${file}`);
 }
@@ -59,6 +66,51 @@ const basePath = manifestHref.startsWith("/")
 const appleTouchHref = indexHtml.match(/<link[^>]+rel="apple-touch-icon"[^>]+href="([^"]+)"/)?.[1] ?? "";
 const appleTouchFile = appleTouchHref.replace(new RegExp(`^${basePath}`), "");
 if (appleTouchFile) warnMissing(appleTouchFile, "apple-touch-icon");
+
+// ------------------------------------------- release metadata (social / SEO)
+const canonical = indexHtml.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/)?.[1] ?? "";
+check("index.html has an absolute canonical URL", canonical.startsWith("https://"), canonical);
+
+const ogTitle = indexHtml.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/)?.[1] ?? "";
+const ogImage = indexHtml.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1] ?? "";
+const twitterCard = indexHtml.match(/<meta[^>]+name="twitter:card"[^>]+content="([^"]+)"/)?.[1] ?? "";
+check(
+  "Open Graph title + absolute image are set",
+  ogTitle.length > 0 && ogImage.startsWith("https://"),
+  `title="${ogTitle}" image="${ogImage}"`
+);
+check("Twitter uses a summary_large_image card", twitterCard === "summary_large_image", twitterCard);
+
+const ogImageFile = join(DIST, "og-image.png");
+const ogSize = existsSync(ogImageFile) ? readPngSize(ogImageFile) : [0, 0];
+check(
+  "OG image exists at 1200x630",
+  ogSize[0] === 1200 && ogSize[1] === 630,
+  `${ogSize[0]}x${ogSize[1]}`
+);
+
+const ldJson = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+let structuredData = null;
+try {
+  structuredData = ldJson ? JSON.parse(ldJson) : null;
+} catch {
+  structuredData = null;
+}
+const structuredTypes = Array.isArray(structuredData?.["@graph"])
+  ? structuredData["@graph"].map((node) => node["@type"])
+  : [];
+check(
+  "index.html embeds valid WebSite + WebApplication JSON-LD",
+  structuredTypes.includes("WebSite") && structuredTypes.includes("WebApplication"),
+  structuredTypes.join(", ") || "no JSON-LD graph"
+);
+
+const sitemap = existsSync(join(DIST, "sitemap.xml")) ? readDist("sitemap.xml") : "";
+const sitemapUrls = (sitemap.match(/<loc>/g) ?? []).length;
+check("sitemap lists all eight routes", sitemapUrls === 8 && sitemap.includes("/faq"), `${sitemapUrls} URLs`);
+
+const robots = existsSync(join(DIST, "robots.txt")) ? readDist("robots.txt") : "";
+check("robots.txt references the sitemap", /Sitemap:\s*https:\/\//i.test(robots));
 
 // ------------------------------------------------------------ web manifest
 const manifestFile = manifestHref.slice(manifestHref.lastIndexOf("/") + 1) || "manifest.webmanifest";
