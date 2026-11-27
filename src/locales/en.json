@@ -134,5 +134,328 @@
   "card": {
     "copyChinese": "Copy 中文",
     "copied": "Copied"
+  },
+  "labels": {
+    "cities": {
+      "beijing": "Beijing",
+      "shanghai": "Shanghai",
+      "guangzhou": "Guangzhou",
+      "shenzhen": "Shenzhen",
+      "hongkong": "Hong Kong",
+      "chongqing": "Chongqing",
+      "chengdu": "Chengdu",
+      "xian": "Xi'an",
+      "yunnan": "Yunnan",
+      "guilin_yangshuo": "Guilin / Yangshuo",
+      "zhangjiajie": "Zhangjiajie",
+      "harbin": "Harbin",
+      "sanya": "Sanya"
+    },
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "groups": {
+      "solo": "Solo",
+      "couple": "Couple",
+      "family_baby": "Family w/ baby",
+      "budget": "Budget"
+    },
+    "gear": {
+      "drone": "Drone (any use)",
+      "powerbank_no_3c": "Power bank without 3C mark",
+      "oversized_luggage_158cm": "158cm / 28-inch suitcase",
+      "nicotine_pouches": "Nicotine pouches / e-cig"
+    },
+    "transports": {
+      "domestic_flight": "Domestic flight",
+      "high_speed_rail": "High-speed rail",
+      "cross_border_hk": "Cross-border HK rail / ferry"
+    },
+    "origins": {
+      "third_country": "Third country",
+      "hongkong_macau": "Hong Kong / Macau",
+      "home_country": "Home country"
+    },
+    "nextRegions": {
+      "third_country": "Third country",
+      "hongkong_macau": "Hong Kong / Macau",
+      "same_as_origin": "Back to where I came from"
+    }
+  },
+  "emergency": {
+    "eyebrow": "PRD §5.3 P1-1 / P1-2 / P1-3 · on-the-ground fallbacks",
+    "title": "International hospitals, tax refund & neighbourhoods",
+    "intro": "The three “what if” tools: where to get English-speaking care, how to get your VAT back on the way out, and which area to actually stay in.",
+    "sectionsAria": "Emergency sections",
+    "tabs": {
+      "medical": "Medical & safety",
+      "tax": "Tax refund",
+      "stay": "Where to stay"
+    },
+    "all": "All",
+    "allCities": "All cities",
+    "lastVerified": "Last verified {{date}}",
+    "scenarios": {
+      "hospital": "Hospital",
+      "taxi": "Taxi / directions",
+      "dietary": "Dietary",
+      "tax_refund": "Tax refund"
+    },
+    "departments": {
+      "public_international_dept": "Public hospital international department",
+      "private_international": "Private international hospital"
+    },
+    "medical": {
+      "callTitle": "In an emergency, call 110 (police) / 120 (ambulance)",
+      "callBody": "If you do not speak Chinese, ask hotel staff to place the call, then show the bilingual card at the hospital reception. Go to the international department, not the standard Emergency queue.",
+      "hospitalsTitle": "English-friendly hospitals",
+      "filterAria": "Filter hospitals by city",
+      "englishSupport": "English support",
+      "consultFee": "Estimated out-of-pocket consult: {{fee}}",
+      "officialSite": "Official site",
+      "cardsTitle": "Show-this-to-someone cards (中文大字)",
+      "cardsFilterAria": "Filter cards by scenario"
+    },
+    "tax": {
+      "routeTitle": "Your departure route",
+      "purchaseCityLabel": "Where you bought the goods",
+      "exitPortLabel": "How you leave mainland China",
+      "physicalCard": "I carry a <strong>physical</strong> Visa/Mastercard (not only Alipay/WeChat bound to a foreign card)",
+      "instantRefund": "I want the <strong>instant refund</strong> (即买即退) at the store",
+      "departureRefund": "Departure refund",
+      "departureRefundDetail": "Claim at customs before you exit mainland China",
+      "instantRefundLabel": "Instant refund (即买即退)",
+      "instantRefundDetail": "Paid at the store against a credit-card pre-authorisation",
+      "eligible": "Eligible",
+      "notEligible": "Not eligible",
+      "blockerPrefix": "Blocker:",
+      "stepsTitle": "Steps",
+      "exitPorts": {
+        "mainland_airport": "Mainland airport departure (e.g. PVG, PEK, CAN)",
+        "shenzhen_to_hk_land_or_rail": "Shenzhen → Hong Kong by land or high-speed rail",
+        "other_land": "Other land border crossing"
+      }
+    },
+    "stay": {
+      "title": "Neighbourhood decision cards",
+      "filterAria": "Filter neighbourhoods by city",
+      "terrainLabel": "Terrain & transit:",
+      "foreignGuestLabel": "Foreign-guest check:"
+    }
+  },
+  "itinerary": {
+    "eyebrow": "PRD §5.3 P0-3 · reality check",
+    "title": "Reality-checked itinerary builder",
+    "intro": "Describe the trip you are considering. The checker flags holiday collisions, aggressive pacing, winter-with-baby mismatches and overtourism traps before you book anything.",
+    "tripShape": "Trip shape",
+    "daysLabel": "Days on the ground",
+    "monthLabel": "Travel month",
+    "groupLabel": "Travelling as",
+    "holidayLabel": "Holiday overlap",
+    "holidays": {
+      "none": "Not a public-holiday window",
+      "spring_festival": "Spring Festival / Chinese New Year",
+      "labour_day": "Labour Day (1–5 May)",
+      "national_day": "National Day (1–7 Oct)"
+    },
+    "citiesLabel": "Cities you want to cover",
+    "selectionSummary": "{{count}} cities selected · pace ≈ {{pace}} days per stop",
+    "feasibilityScore": "Feasibility score",
+    "feasibility": {
+      "green": {
+        "label": "Feasible",
+        "hint": "No blockers found for this shape of trip."
+      },
+      "amber": {
+        "label": "Workable with fixes",
+        "hint": "Warnings only — tighten the pace or adjust expectations."
+      },
+      "red": {
+        "label": "Needs rework",
+        "hint": "At least one blocker: change the dates or the route before booking."
+      }
+    },
+    "findingsSummary_one": "{{hint}} {{count}} finding below.",
+    "findingsSummary_other": "{{hint}} {{count}} findings below.",
+    "diagnosticsTitle": "Diagnostics ({{count}})",
+    "emptyState": "Nothing flagged. You still need to reserve attractions and trains once dates are fixed — availability is not part of this check.",
+    "whatToChange": "What to change",
+    "lastVerified": "Last verified {{date}}",
+    "redditRef": "r/chinatravel {{ref}}",
+    "recommendedTemplates": "Recommended templates",
+    "templateNote": "Applying a template overwrites the shared trip context (also used by /rules)",
+    "templateDays": "{{count}} days",
+    "nights_one": "{{count}} night",
+    "nights_other": "{{count}} nights",
+    "honestCaveatLabel": "Honest caveat: ",
+    "useRoute": "Use this route"
+  },
+  "transit": {
+    "eyebrow": "PRD §5.3 P0-4 · transit playbook",
+    "title": "Hub transfers & attraction transit SOPs",
+    "intro": "The “last mile” is where trips break: airport-to-HSR connections, ferry schedules and Great Wall return rides. Each card states the recommended buffer and the known traps.",
+    "tabsLabel": "Transit section",
+    "tabs": {
+      "transfers": "Hub transfers",
+      "attractions": "Attraction SOPs"
+    },
+    "status": {
+      "ok": "OK",
+      "tight": "Tight",
+      "risky": "Risky"
+    },
+    "recommendedBuffer": "Recommended buffer: {{count}} minutes",
+    "stepByStep": "Step by step",
+    "knownPitfalls": "Known pitfalls",
+    "connectionWindow": "Your actual connection window",
+    "minutesUnit": "minutes",
+    "headroom": "{{minutes}} min of headroom against the recommendation",
+    "shortfall": "{{minutes}} min short of the recommendation",
+    "lastVerified": "Last verified {{date}}",
+    "redditRef": "r/chinatravel {{ref}}",
+    "bookingRule": "Booking rule",
+    "gettingThere": "Getting there: options compared",
+    "table": {
+      "mode": "Mode",
+      "cost": "Cost",
+      "pros": "Pros",
+      "cons": "Cons"
+    }
+  },
+  "pulse": {
+    "eyebrow": "PRD Phase 3 · recent pitfalls",
+    "title": "Recent pitfalls & rule updates",
+    "intro": "Short, dated updates from traveller reports and official-notice re-checks. Every entry is curated — nothing is published raw — and each one links back to its source. Read the newest three on the cockpit or browse the full feed here.",
+    "latestTitle": "Latest updates",
+    "meta": "{{count}} entries · newest {{date}}",
+    "filterLabel": "Filter updates by category",
+    "all": "All",
+    "categories": {
+      "visa": "Visa",
+      "packing": "Packing",
+      "payment": "Payments",
+      "transit": "Transit",
+      "medical": "Medical",
+      "tax_refund": "Tax refund",
+      "apps": "Apps & eSIM"
+    },
+    "empty": "No updates in this category yet — check back after the next review.",
+    "reportTitle": "Spotted something outdated or wrong?",
+    "reportBody": "Open a “Rule report” issue with the city, what happened, and the official page you checked. Reports are triaged by maintainers, verified against official sources, then published here and reflected in the rule library’s Last Verified date.",
+    "reportAction": "Report an outdated rule",
+    "backToRules": "Back to the rules radar",
+    "offlineNote": "This page is part of the offline PWA: after the first visit it opens without a connection. The report link and official sources need the internet."
+  },
+  "faq": {
+    "eyebrow": "PRD §5.3 P2 · long-tail answers",
+    "title": "Long-tail FAQ & cultural mini-tools",
+    "intro": "Edge cases that do not deserve a whole tool page but keep coming up: buying electronics in China, Sichuan phrases, offbeat destinations, nightlife and practical “can I / do I need” questions. Answers are dated, sourced and part of the offline cache.",
+    "filterLabel": "Filter FAQ by category",
+    "all": "All ({{count}})",
+    "categories": {
+      "shopping": "Shopping & electronics",
+      "language": "Language & local phrases",
+      "offbeat": "Off-the-beaten-path",
+      "nightlife": "Nightlife & friends",
+      "practical": "Practical Q&A"
+    },
+    "empty": "No answers in this category yet.",
+    "reportTitle": "Can't find your answer?",
+    "reportBodyBefore": "Recent rule changes and traveller pitfalls live on the ",
+    "reportLink": "updates feed",
+    "reportBodyAfter": "; for anything else, open a rule-report issue with the question and what you have already checked.",
+    "reportAction": "Suggest a question",
+    "troubleshooterLink": "Apps & payments troubleshooter",
+    "offlineNote": "FAQ answers are cached for offline use. Outbound links need the internet."
+  },
+  "rules": {
+    "eyebrow": "PRD §5.3 P0-1 · deterministic rules",
+    "title": "Compliance, transit visa & packing radar",
+    "intro": "Enter your route, transport and gear. Every rule below is deterministic, carries a last-verified date and links to the official source — no free-text generation.",
+    "routeSection": "Your route & gear",
+    "fields": {
+      "passport": "Passport country",
+      "origin": "Arriving from",
+      "next": "Leaving China to",
+      "days": "Length of stay (days)",
+      "cities": "Cities on the route",
+      "transports": "Transport modes",
+      "gear": "Gear you carry"
+    },
+    "eligibility": {
+      "eyebrow": "Visa & transit eligibility",
+      "eligible": "Likely fine — no visa needed for this pattern",
+      "attention": "Needs attention or manual verification",
+      "verify": "Verify with NIA (National Immigration Administration)"
+    },
+    "blocking": {
+      "title": "Blocking rules & red lines ({{count}})",
+      "blockerOne": "{{count}} blocker",
+      "blockerMany": "{{count}} blockers",
+      "handled": "{{handled}}/{{total}} handled"
+    },
+    "passportSheet": {
+      "title": "Passport usage cheat sheet",
+      "physical": "Must carry the physical passport",
+      "photo": "A photo usually suffices"
+    }
+  },
+  "survival": {
+    "eyebrow": "PRD §5.3 P0-2 · digital survival kit",
+    "title": "Digital survival kit & troubleshooter",
+    "intro": "Step through the decision tree for payments, messaging and connectivity. Leaves always end with executable steps and a fallback that does not rely on a Chinese phone number.",
+    "troubleshooter": {
+      "title": "Troubleshooter",
+      "topicAria": "Troubleshooter topic",
+      "back": "Back",
+      "restart": "Restart",
+      "step": "Step {{count}}",
+      "fallbackPrefix": "Fallback: ",
+      "lastVerified": "Last verified {{date}}",
+      "noNode": "No node found for this topic."
+    },
+    "topics": {
+      "alipay": "Alipay",
+      "wechat": "WeChat",
+      "esim": "eSIM & data",
+      "bikesAndLockers": "Bikes & lockers",
+      "hsrFood": "HSR food"
+    },
+    "esim": {
+      "title": "eSIM compatibility matrix",
+      "filterAria": "Filter eSIM plans",
+      "filters": {
+        "all": "All plans",
+        "firewall": "Bypasses the firewall",
+        "tiktok": "TikTok works",
+        "topup": "Top-up inside China"
+      },
+      "columns": {
+        "provider": "Provider / plan",
+        "firewall": "Bypasses firewall",
+        "tiktok": "TikTok",
+        "topup": "Top-up in China",
+        "notes": "Notes"
+      },
+      "officialSite": "Official site",
+      "yes": "Yes",
+      "no": "No",
+      "limited": "Limited",
+      "works": "Works",
+      "blocked": "Blocked",
+      "inconsistent": "Inconsistent",
+      "empty": "No curated plan reliably delivers TikTok inside mainland China. Use the “All plans” view and read the notes: a VPN and a second provider are the practical workaround."
+    }
   }
 }

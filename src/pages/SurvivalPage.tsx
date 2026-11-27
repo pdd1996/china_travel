@@ -1,27 +1,29 @@
 import { ArrowLeft, RotateCcw, WifiOff } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ESIM_OPTIONS } from "../data/esim";
 import { getTroubleshootNode, getTroubleshootRootNode } from "../lib/engines";
 import type { TroubleshootNode } from "../types/china-travel";
 
-const TOPICS: ReadonlyArray<{ id: TroubleshootNode["topic"]; label: string }> = [
-  { id: "alipay", label: "Alipay" },
-  { id: "wechat", label: "WeChat" },
-  { id: "esim", label: "eSIM & data" },
-  { id: "bikes_and_lockers", label: "Bikes & lockers" },
-  { id: "hsr_food", label: "HSR food" },
-];
+const TOPICS = [
+  { id: "alipay", labelKey: "survival.topics.alipay" },
+  { id: "wechat", labelKey: "survival.topics.wechat" },
+  { id: "esim", labelKey: "survival.topics.esim" },
+  { id: "bikes_and_lockers", labelKey: "survival.topics.bikesAndLockers" },
+  { id: "hsr_food", labelKey: "survival.topics.hsrFood" },
+] as const;
 
 type EsimFilter = "all" | "firewall" | "tiktok" | "topup";
 
-const ESIM_FILTERS: ReadonlyArray<{ id: EsimFilter; label: string }> = [
-  { id: "all", label: "All plans" },
-  { id: "firewall", label: "Bypasses the firewall" },
-  { id: "tiktok", label: "TikTok works" },
-  { id: "topup", label: "Top-up inside China" },
-];
+const ESIM_FILTERS = [
+  { id: "all", labelKey: "survival.esim.filters.all" },
+  { id: "firewall", labelKey: "survival.esim.filters.firewall" },
+  { id: "tiktok", labelKey: "survival.esim.filters.tiktok" },
+  { id: "topup", labelKey: "survival.esim.filters.topup" },
+] as const;
 
 export default function SurvivalPage() {
+  const { t } = useTranslation();
   const [topic, setTopic] = useState<TroubleshootNode["topic"]>("alipay");
   const [path, setPath] = useState<string[]>([]);
   const [esimFilter, setEsimFilter] = useState<EsimFilter>("all");
@@ -60,23 +62,22 @@ export default function SurvivalPage() {
     <div className="space-y-6">
       <header className="space-y-1">
         <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-          PRD §5.3 P0-2 · digital survival kit
+          {t("survival.eyebrow")}
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
-          Digital survival kit &amp; troubleshooter
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
-          Step through the decision tree for payments, messaging and connectivity. Leaves always
-          end with executable steps and a fallback that does not rely on a Chinese phone number.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900">{t("survival.title")}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">{t("survival.intro")}</p>
       </header>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Troubleshooter
+          {t("survival.troubleshooter.title")}
         </h2>
 
-        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Troubleshooter topic">
+        <div
+          className="mt-3 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label={t("survival.troubleshooter.topicAria")}
+        >
           {TOPICS.map((item) => (
             <button
               key={item.id}
@@ -90,7 +91,7 @@ export default function SurvivalPage() {
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
-              {item.label}
+              {t(item.labelKey)}
             </button>
           ))}
         </div>
@@ -104,16 +105,16 @@ export default function SurvivalPage() {
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 font-medium text-slate-600 hover:bg-slate-50"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Back
+                {t("survival.troubleshooter.back")}
               </button>
-              <span>Step {path.length + 1}</span>
+              <span>{t("survival.troubleshooter.step", { count: path.length + 1 })}</span>
               <button
                 type="button"
                 onClick={restart}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 font-medium text-slate-600 hover:bg-slate-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Restart
+                {t("survival.troubleshooter.restart")}
               </button>
             </div>
           ) : null}
@@ -152,7 +153,9 @@ export default function SurvivalPage() {
                   </ol>
                   {currentNode.fallbackTip ? (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-                      <span className="font-semibold">Fallback: </span>
+                      <span className="font-semibold">
+                        {t("survival.troubleshooter.fallbackPrefix")}
+                      </span>
                       {currentNode.fallbackTip}
                     </div>
                   ) : null}
@@ -160,12 +163,14 @@ export default function SurvivalPage() {
               )}
 
               <div className="mt-3 text-xs text-slate-500">
-                Last verified {currentNode.lastVerified}
+                {t("survival.troubleshooter.lastVerified", {
+                  date: currentNode.lastVerified,
+                })}
                 {currentNode.redditRef ? ` · r/chinatravel ${currentNode.redditRef}` : ""}
               </div>
             </div>
           ) : (
-            <p className="text-sm text-slate-500">No node found for this topic.</p>
+            <p className="text-sm text-slate-500">{t("survival.troubleshooter.noNode")}</p>
           )}
         </div>
       </section>
@@ -173,9 +178,13 @@ export default function SurvivalPage() {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            eSIM compatibility matrix
+            {t("survival.esim.title")}
           </h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter eSIM plans">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={t("survival.esim.filterAria")}
+          >
             {ESIM_FILTERS.map((filter) => (
               <button
                 key={filter.id}
@@ -188,7 +197,7 @@ export default function SurvivalPage() {
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
-                {filter.label}
+                {t(filter.labelKey)}
               </button>
             ))}
           </div>
@@ -199,19 +208,19 @@ export default function SurvivalPage() {
             <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Provider / plan
+                  {t("survival.esim.columns.provider")}
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Bypasses firewall
+                  {t("survival.esim.columns.firewall")}
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  TikTok
+                  {t("survival.esim.columns.tiktok")}
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Top-up in China
+                  {t("survival.esim.columns.topup")}
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Notes
+                  {t("survival.esim.columns.notes")}
                 </th>
               </tr>
             </thead>
@@ -228,15 +237,15 @@ export default function SurvivalPage() {
                         rel="noreferrer"
                         className="mt-1 inline-block text-xs font-medium text-indigo-600 hover:underline"
                       >
-                        Official site
+                        {t("survival.esim.officialSite")}
                       </a>
                     ) : null}
                   </td>
                   <td className="px-4 py-3">
                     <StatusPill
                       positive={option.bypassesFirewall}
-                      positiveLabel="Yes"
-                      negativeLabel="No"
+                      positiveLabel={t("survival.esim.yes")}
+                      negativeLabel={t("survival.esim.no")}
                     />
                   </td>
                   <td className="px-4 py-3">
@@ -245,8 +254,8 @@ export default function SurvivalPage() {
                   <td className="px-4 py-3">
                     <StatusPill
                       positive={option.topUpInsideChina}
-                      positiveLabel="Yes"
-                      negativeLabel="Limited"
+                      positiveLabel={t("survival.esim.yes")}
+                      negativeLabel={t("survival.esim.limited")}
                     />
                   </td>
                   <td className="px-4 py-3 text-xs leading-relaxed text-slate-600">
@@ -261,10 +270,7 @@ export default function SurvivalPage() {
         {esimOptions.length === 0 ? (
           <div className="mt-3 flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
             <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-            <p>
-              No curated plan reliably delivers TikTok inside mainland China. Use the “All plans”
-              view and read the notes: a VPN and a second provider are the practical workaround.
-            </p>
+            <p>{t("survival.esim.empty")}</p>
           </div>
         ) : null}
       </section>
@@ -295,11 +301,12 @@ function StatusPill({
 }
 
 function TikTokPill({ status }: { status: "yes" | "no" | "inconsistent" }) {
+  const { t } = useTranslation();
   if (status === "yes") {
-    return <span className="inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">Works</span>;
+    return <span className="inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">{t("survival.esim.works")}</span>;
   }
   if (status === "no") {
-    return <span className="inline-flex rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-200">Blocked</span>;
+    return <span className="inline-flex rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-200">{t("survival.esim.blocked")}</span>;
   }
-  return <span className="inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-amber-200">Inconsistent</span>;
+  return <span className="inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-amber-200">{t("survival.esim.inconsistent")}</span>;
 }

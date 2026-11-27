@@ -7,6 +7,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import BilingualCard from "../components/BilingualCard";
 import { useTrip } from "../context/TripContext";
 import { BILINGUAL_CARDS, HOSPITALS } from "../data/emergency";
@@ -14,6 +15,7 @@ import { CITY_LABELS } from "../data/labels";
 import { NEIGHBORHOODS } from "../data/stay";
 import { EXIT_PORTS } from "../data/taxRefund";
 import { evaluateTaxRefund } from "../lib/engines";
+import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type {
   BilingualCard as BilingualCardModel,
   CityId,
@@ -22,30 +24,38 @@ import type {
 
 type TabId = "medical" | "tax" | "stay";
 
-const TABS: ReadonlyArray<{ id: TabId; label: string; icon: typeof HeartPulse }> = [
-  { id: "medical", label: "Medical & safety", icon: HeartPulse },
-  { id: "tax", label: "Tax refund", icon: Wallet },
-  { id: "stay", label: "Where to stay", icon: MapPin },
+const TABS: ReadonlyArray<{ id: TabId; icon: typeof HeartPulse }> = [
+  { id: "medical", icon: HeartPulse },
+  { id: "tax", icon: Wallet },
+  { id: "stay", icon: MapPin },
 ];
 
-const SCENARIO_LABELS: Record<BilingualCardModel["scenario"], string> = {
-  hospital: "Hospital",
-  taxi: "Taxi / directions",
-  dietary: "Dietary",
-  tax_refund: "Tax refund",
-};
+/** Scenario filter order mirrors the bilingual-card dataset: hospital → taxi → dietary → tax. */
+const ALL_SCENARIOS: BilingualCardModel["scenario"][] = [
+  "hospital",
+  "taxi",
+  "dietary",
+  "tax_refund",
+];
 
-const DEPARTMENT_LABELS = {
-  public_international_dept: "Public hospital international department",
-  private_international: "Private international hospital",
+/** Exit-port option labels are data, so map their ids to the UI translation keys. */
+const EXIT_PORT_LABEL_KEYS = {
+  mainland_airport: "emergency.tax.exitPorts.mainland_airport",
+  shenzhen_to_hk_land_or_rail: "emergency.tax.exitPorts.shenzhen_to_hk_land_or_rail",
+  other_land: "emergency.tax.exitPorts.other_land",
 } as const;
+
+function isLocalizedExitPort(id: string): id is keyof typeof EXIT_PORT_LABEL_KEYS {
+  return Object.prototype.hasOwnProperty.call(EXIT_PORT_LABEL_KEYS, id);
+}
 
 const HOSPITAL_CITIES = Array.from(new Set(HOSPITALS.map((hospital) => hospital.city)));
 const STAY_CITIES = Array.from(new Set(NEIGHBORHOODS.map((pick) => pick.city)));
 const ALL_CITIES = Object.keys(CITY_LABELS) as CityId[];
-const ALL_SCENARIOS = Object.keys(SCENARIO_LABELS) as BilingualCardModel["scenario"][];
 
 export default function EmergencyPage() {
+  const { t } = useTranslation();
+  const { city } = useLocalizedLabels();
   const { trip } = useTrip();
   const [tab, setTab] = useState<TabId>("medical");
   const [hospitalCity, setHospitalCity] = useState<CityId | "all">("all");
@@ -81,19 +91,20 @@ export default function EmergencyPage() {
     <div className="space-y-6">
       <header className="space-y-1">
         <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-          PRD §5.3 P1-1 / P1-2 / P1-3 · on-the-ground fallbacks
+          {t("emergency.eyebrow")}
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
-          International hospitals, tax refund &amp; neighbourhoods
-        </h1>
+        <h1 className="text-2xl font-bold text-slate-900">{t("emergency.title")}</h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
-          The three “what if” tools: where to get English-speaking care, how to get your VAT back
-          on the way out, and which area to actually stay in.
+          {t("emergency.intro")}
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Emergency sections">
-        {TABS.map(({ id, label, icon: Icon }) => (
+      <div
+        className="flex flex-wrap gap-2"
+        role="tablist"
+        aria-label={t("emergency.sectionsAria")}
+      >
+        {TABS.map(({ id, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -105,7 +116,7 @@ export default function EmergencyPage() {
             }`}
           >
             <Icon className="h-4 w-4" aria-hidden="true" />
-            {label}
+            {t(`emergency.tabs.${id}`)}
           </button>
         ))}
       </div>
@@ -113,24 +124,20 @@ export default function EmergencyPage() {
       {tab === "medical" ? (
         <section className="space-y-5">
           <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
-            <h2 className="font-semibold">In an emergency, call 110 (police) / 120 (ambulance)</h2>
-            <p className="mt-1">
-              If you do not speak Chinese, ask hotel staff to place the call, then show the
-              bilingual card at the hospital reception. Go to the international department, not the
-              standard Emergency queue.
-            </p>
+            <h2 className="font-semibold">{t("emergency.medical.callTitle")}</h2>
+            <p className="mt-1">{t("emergency.medical.callBody")}</p>
           </div>
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                English-friendly hospitals
+                {t("emergency.medical.hospitalsTitle")}
               </h2>
               <CityFilter
                 cities={HOSPITAL_CITIES}
                 value={hospitalCity}
                 onChange={setHospitalCity}
-                ariaLabel="Filter hospitals by city"
+                ariaLabel={t("emergency.medical.filterAria")}
               />
             </div>
 
@@ -149,17 +156,19 @@ export default function EmergencyPage() {
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
                       <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      {CITY_LABELS[hospital.city]}
+                      {city(hospital.city)}
                     </span>
                   </div>
 
                   <div className="mt-2 flex flex-wrap gap-1.5">
-                    <Pill>{DEPARTMENT_LABELS[hospital.departmentType]}</Pill>
-                    {hospital.englishSupport ? <Pill tone="emerald">English support</Pill> : null}
+                    <Pill>{t(`emergency.departments.${hospital.departmentType}`)}</Pill>
+                    {hospital.englishSupport ? (
+                      <Pill tone="emerald">{t("emergency.medical.englishSupport")}</Pill>
+                    ) : null}
                   </div>
 
                   <p className="mt-2 text-sm text-slate-600">
-                    Estimated out-of-pocket consult: {hospital.estimatedConsultFeeRmb}
+                    {t("emergency.medical.consultFee", { fee: hospital.estimatedConsultFeeRmb })}
                   </p>
                   <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
                     {hospital.bringYourOwnNote}
@@ -168,7 +177,7 @@ export default function EmergencyPage() {
                   <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1">
                       <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      Last verified {hospital.lastVerified}
+                      {t("emergency.lastVerified", { date: hospital.lastVerified })}
                     </span>
                     {hospital.officialSourceUrl ? (
                       <a
@@ -178,7 +187,7 @@ export default function EmergencyPage() {
                         className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        Official site
+                        {t("emergency.medical.officialSite")}
                       </a>
                     ) : null}
                   </footer>
@@ -190,11 +199,15 @@ export default function EmergencyPage() {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                Show-this-to-someone cards (中文大字)
+                {t("emergency.medical.cardsTitle")}
               </h2>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter cards by scenario">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label={t("emergency.medical.cardsFilterAria")}
+              >
                 <FilterPill active={cardScenario === "all"} onClick={() => setCardScenario("all")}>
-                  All
+                  {t("emergency.all")}
                 </FilterPill>
                 {ALL_SCENARIOS.map((scenario) => (
                   <FilterPill
@@ -202,7 +215,7 @@ export default function EmergencyPage() {
                     active={cardScenario === scenario}
                     onClick={() => setCardScenario(scenario)}
                   >
-                    {SCENARIO_LABELS[scenario]}
+                    {t(`emergency.scenarios.${scenario}`)}
                   </FilterPill>
                 ))}
               </div>
@@ -225,26 +238,30 @@ export default function EmergencyPage() {
         <section className="space-y-4">
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Your departure route
+              {t("emergency.tax.routeTitle")}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
-                <span className="font-medium text-slate-700">Where you bought the goods</span>
+                <span className="font-medium text-slate-700">
+                  {t("emergency.tax.purchaseCityLabel")}
+                </span>
                 <select
                   value={purchaseCity}
                   onChange={(event) => setPurchaseCity(event.target.value as CityId)}
                   className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                 >
-                  {ALL_CITIES.map((city) => (
-                    <option key={city} value={city}>
-                      {CITY_LABELS[city]}
+                  {ALL_CITIES.map((id) => (
+                    <option key={id} value={id}>
+                      {city(id)}
                     </option>
                   ))}
                 </select>
               </label>
 
               <label className="block text-sm">
-                <span className="font-medium text-slate-700">How you leave mainland China</span>
+                <span className="font-medium text-slate-700">
+                  {t("emergency.tax.exitPortLabel")}
+                </span>
                 <select
                   value={exitPort}
                   onChange={(event) =>
@@ -254,7 +271,9 @@ export default function EmergencyPage() {
                 >
                   {EXIT_PORTS.map((port) => (
                     <option key={port.id} value={port.id}>
-                      {port.label}
+                      {isLocalizedExitPort(port.id)
+                        ? t(EXIT_PORT_LABEL_KEYS[port.id])
+                        : port.label}
                     </option>
                   ))}
                 </select>
@@ -270,8 +289,10 @@ export default function EmergencyPage() {
                   className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                 />
                 <span>
-                  I carry a <strong>physical</strong> Visa/Mastercard (not only Alipay/WeChat bound
-                  to a foreign card)
+                  <Trans
+                    i18nKey="emergency.tax.physicalCard"
+                    components={{ strong: <strong /> }}
+                  />
                 </span>
               </label>
               <label className="flex items-start gap-2 text-sm text-slate-700">
@@ -282,7 +303,10 @@ export default function EmergencyPage() {
                   className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                 />
                 <span>
-                  I want the <strong>instant refund</strong> (即买即退) at the store
+                  <Trans
+                    i18nKey="emergency.tax.instantRefund"
+                    components={{ strong: <strong /> }}
+                  />
                 </span>
               </label>
             </div>
@@ -290,14 +314,14 @@ export default function EmergencyPage() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <EligibilityCard
-              label="Departure refund"
+              label={t("emergency.tax.departureRefund")}
               eligible={refund.eligibleForDepartureRefund}
-              detail="Claim at customs before you exit mainland China"
+              detail={t("emergency.tax.departureRefundDetail")}
             />
             <EligibilityCard
-              label="Instant refund (即买即退)"
+              label={t("emergency.tax.instantRefundLabel")}
               eligible={refund.eligibleForInstantRefund}
-              detail="Paid at the store against a credit-card pre-authorisation"
+              detail={t("emergency.tax.instantRefundDetail")}
             />
           </div>
 
@@ -308,7 +332,7 @@ export default function EmergencyPage() {
                   key={blocker}
                   className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900"
                 >
-                  <span className="font-semibold">Blocker: </span>
+                  <span className="font-semibold">{t("emergency.tax.blockerPrefix")} </span>
                   {blocker}
                 </div>
               ))}
@@ -317,7 +341,7 @@ export default function EmergencyPage() {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <h2 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              Steps
+              {t("emergency.tax.stepsTitle")}
             </h2>
             <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
               {refund.steps.map((step) => (
@@ -325,7 +349,7 @@ export default function EmergencyPage() {
               ))}
             </ol>
             <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-              <span>Last verified {refund.lastVerified}</span>
+              <span>{t("emergency.lastVerified", { date: refund.lastVerified })}</span>
               {refund.officialSourceUrl ? (
                 <a
                   href={refund.officialSourceUrl}
@@ -334,7 +358,7 @@ export default function EmergencyPage() {
                   className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  Official source
+                  {t("common.officialSource")}
                 </a>
               ) : null}
             </footer>
@@ -346,13 +370,13 @@ export default function EmergencyPage() {
         <section>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Neighbourhood decision cards
+              {t("emergency.stay.title")}
             </h2>
             <CityFilter
               cities={STAY_CITIES}
               value={stayCity}
               onChange={setStayCity}
-              ariaLabel="Filter neighbourhoods by city"
+              ariaLabel={t("emergency.stay.filterAria")}
             />
           </div>
 
@@ -368,7 +392,7 @@ export default function EmergencyPage() {
                   </h3>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    {CITY_LABELS[pick.city]}
+                    {city(pick.city)}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-slate-600">{pick.vibe}</p>
@@ -380,18 +404,22 @@ export default function EmergencyPage() {
                 </div>
 
                 <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                  <span className="font-semibold text-slate-700">Terrain &amp; transit: </span>
+                  <span className="font-semibold text-slate-700">
+                    {t("emergency.stay.terrainLabel")}{" "}
+                  </span>
                   {pick.terrainOrTransitNote}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  <span className="font-semibold text-slate-700">Foreign-guest check: </span>
+                  <span className="font-semibold text-slate-700">
+                    {t("emergency.stay.foreignGuestLabel")}{" "}
+                  </span>
                   {pick.foreignerCheckInTip}
                 </p>
 
                 <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1">
                     <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Last verified {pick.lastVerified}
+                    {t("emergency.lastVerified", { date: pick.lastVerified })}
                   </span>
                   {pick.redditRef ? <span>r/chinatravel {pick.redditRef}</span> : null}
                 </footer>
@@ -415,14 +443,17 @@ function CityFilter({
   onChange: (next: CityId | "all") => void;
   ariaLabel: string;
 }) {
+  const { t } = useTranslation();
+  const { city } = useLocalizedLabels();
+
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label={ariaLabel}>
       <FilterPill active={value === "all"} onClick={() => onChange("all")}>
-        All cities
+        {t("emergency.allCities")}
       </FilterPill>
-      {cities.map((city) => (
-        <FilterPill key={city} active={value === city} onClick={() => onChange(city)}>
-          {CITY_LABELS[city]}
+      {cities.map((id) => (
+        <FilterPill key={id} active={value === id} onClick={() => onChange(id)}>
+          {city(id)}
         </FilterPill>
       ))}
     </div>
@@ -481,6 +512,8 @@ function EligibilityCard({
   eligible: boolean;
   detail: string;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div
       className={`rounded-xl border p-4 shadow-sm ${
@@ -491,7 +524,7 @@ function EligibilityCard({
         {label}
       </div>
       <div className="mt-1 text-lg font-semibold text-slate-900">
-        {eligible ? "Eligible" : "Not eligible"}
+        {eligible ? t("emergency.tax.eligible") : t("emergency.tax.notEligible")}
       </div>
       <p className="mt-1 text-xs leading-relaxed text-slate-600">{detail}</p>
     </div>

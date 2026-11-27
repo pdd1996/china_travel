@@ -134,5 +134,328 @@
   "card": {
     "copyChinese": "复制中文",
     "copied": "已复制"
+  },
+  "labels": {
+    "cities": {
+      "beijing": "北京",
+      "shanghai": "上海",
+      "guangzhou": "广州",
+      "shenzhen": "深圳",
+      "hongkong": "香港",
+      "chongqing": "重庆",
+      "chengdu": "成都",
+      "xian": "西安",
+      "yunnan": "云南",
+      "guilin_yangshuo": "桂林 / 阳朔",
+      "zhangjiajie": "张家界",
+      "harbin": "哈尔滨",
+      "sanya": "三亚"
+    },
+    "months": {
+      "1": "1 月",
+      "2": "2 月",
+      "3": "3 月",
+      "4": "4 月",
+      "5": "5 月",
+      "6": "6 月",
+      "7": "7 月",
+      "8": "8 月",
+      "9": "9 月",
+      "10": "10 月",
+      "11": "11 月",
+      "12": "12 月"
+    },
+    "groups": {
+      "solo": "独自出行",
+      "couple": "情侣",
+      "family_baby": "带宝宝家庭",
+      "budget": "预算型"
+    },
+    "gear": {
+      "drone": "无人机（任何用途）",
+      "powerbank_no_3c": "无 3C 标识充电宝",
+      "oversized_luggage_158cm": "158cm / 28 英寸行李箱",
+      "nicotine_pouches": "尼古丁袋 / 电子烟"
+    },
+    "transports": {
+      "domestic_flight": "境内航班",
+      "high_speed_rail": "高铁",
+      "cross_border_hk": "跨境香港铁路 / 渡轮"
+    },
+    "origins": {
+      "third_country": "第三国",
+      "hongkong_macau": "香港 / 澳门",
+      "home_country": "出发国"
+    },
+    "nextRegions": {
+      "third_country": "第三国",
+      "hongkong_macau": "香港 / 澳门",
+      "same_as_origin": "回到出发地"
+    }
+  },
+  "emergency": {
+    "eyebrow": "PRD §5.3 P1-1 / P1-2 / P1-3 · 落地应急工具",
+    "title": "国际医院、离境退税与住宿区域",
+    "intro": "三个“如果”工具：去哪儿找会说英语的医疗服务、离境时怎么把增值税退回来，以及到底该住哪个片区。",
+    "sectionsAria": "应急板块",
+    "tabs": {
+      "medical": "医疗与安全",
+      "tax": "离境退税",
+      "stay": "住宿区域"
+    },
+    "all": "全部",
+    "allCities": "全部城市",
+    "lastVerified": "最近复核 {{date}}",
+    "scenarios": {
+      "hospital": "医院",
+      "taxi": "打车 / 问路",
+      "dietary": "饮食",
+      "tax_refund": "退税"
+    },
+    "departments": {
+      "public_international_dept": "公立医院国际医疗部",
+      "private_international": "私立国际医院"
+    },
+    "medical": {
+      "callTitle": "紧急情况请拨打 110（报警）/ 120（急救）",
+      "callBody": "如果不会中文，请酒店工作人员帮你拨打，然后在医院分诊台出示双语卡。请直接去国际医疗部，不要排普通急诊队。",
+      "hospitalsTitle": "英语友好的医院",
+      "filterAria": "按城市筛选医院",
+      "englishSupport": "英语服务",
+      "consultFee": "预估自费诊费：{{fee}}",
+      "officialSite": "官方网站",
+      "cardsTitle": "出示给他人看的中文大字卡",
+      "cardsFilterAria": "按场景筛选卡片"
+    },
+    "tax": {
+      "routeTitle": "你的离境路线",
+      "purchaseCityLabel": "你在哪里购买商品",
+      "exitPortLabel": "你如何离开中国大陆",
+      "physicalCard": "我携带<strong>实体</strong> Visa/Mastercard 信用卡（不只是绑定境外卡的支付宝/微信）",
+      "instantRefund": "我想在门店办理<strong>即买即退</strong>",
+      "departureRefund": "离境退税",
+      "departureRefundDetail": "在离开中国大陆前到海关办理",
+      "instantRefundLabel": "即买即退",
+      "instantRefundDetail": "在门店凭信用卡预授权现场退款",
+      "eligible": "符合条件",
+      "notEligible": "不符合条件",
+      "blockerPrefix": "阻断原因：",
+      "stepsTitle": "办理步骤",
+      "exitPorts": {
+        "mainland_airport": "内地机场出境（如 PVG、PEK、CAN）",
+        "shenzhen_to_hk_land_or_rail": "深圳 → 香港（陆路或高铁）",
+        "other_land": "其他陆路口岸"
+      }
+    },
+    "stay": {
+      "title": "住宿区域决策卡",
+      "filterAria": "按城市筛选住宿区域",
+      "terrainLabel": "地形与交通：",
+      "foreignGuestLabel": "外宾入住核查："
+    }
+  },
+  "itinerary": {
+    "eyebrow": "PRD §5.3 P0-3 · 行程真实性体检",
+    "title": "行程真实性校验规划器",
+    "intro": "描述你正在考虑的行程。校验器会在预订前标出假期冲突、节奏过紧、冬季带宝宝不适配以及过度旅游陷阱等问题。",
+    "tripShape": "行程结构",
+    "daysLabel": "落地游玩天数",
+    "monthLabel": "出行月份",
+    "groupLabel": "同行类型",
+    "holidayLabel": "是否碰上假期",
+    "holidays": {
+      "none": "不碰上公共假期",
+      "spring_festival": "春节（农历新年）",
+      "labour_day": "劳动节（5 月 1–5 日）",
+      "national_day": "国庆节（10 月 1–7 日）"
+    },
+    "citiesLabel": "想覆盖的城市",
+    "selectionSummary": "已选 {{count}} 个城市 · 平均每站约 {{pace}} 天",
+    "feasibilityScore": "可行性评分",
+    "feasibility": {
+      "green": {
+        "label": "可行",
+        "hint": "当前行程结构未发现阻断问题。"
+      },
+      "amber": {
+        "label": "调整后可行",
+        "hint": "仅有警告——请放缓节奏或调整预期。"
+      },
+      "red": {
+        "label": "需要重排",
+        "hint": "至少存在一条阻断项：预订前请更改日期或路线。"
+      }
+    },
+    "findingsSummary_one": "{{hint}}下方共 {{count}} 条发现。",
+    "findingsSummary_other": "{{hint}}下方共 {{count}} 条发现。",
+    "diagnosticsTitle": "诊断（{{count}}）",
+    "emptyState": "未发现问题。日期确定后仍需自行预约景点和火车票——本检查不包含余票情况。",
+    "whatToChange": "需要怎么改",
+    "lastVerified": "最近复核 {{date}}",
+    "redditRef": "r/chinatravel {{ref}}",
+    "recommendedTemplates": "推荐模板",
+    "templateNote": "应用模板会覆盖共享的行程上下文（/rules 页面同样使用该上下文）",
+    "templateDays": "{{count}} 天",
+    "nights_one": "{{count}} 晚",
+    "nights_other": "{{count}} 晚",
+    "honestCaveatLabel": "实话实说：",
+    "useRoute": "采用此路线"
+  },
+  "transit": {
+    "eyebrow": "PRD §5.3 P0-4 · 交通接驳手册",
+    "title": "枢纽换乘与景区交通 SOP",
+    "intro": "“最后一公里”最容易掉链子：机场到高铁的换乘、渡轮班次、长城返程。每张卡片都会写明建议缓冲时间与已知陷阱。",
+    "tabsLabel": "交通板块",
+    "tabs": {
+      "transfers": "枢纽换乘",
+      "attractions": "景区 SOP"
+    },
+    "status": {
+      "ok": "正常",
+      "tight": "偏紧",
+      "risky": "有风险"
+    },
+    "recommendedBuffer": "建议缓冲：{{count}} 分钟",
+    "stepByStep": "分步指引",
+    "knownPitfalls": "已知陷阱",
+    "connectionWindow": "你的实际换乘时间",
+    "minutesUnit": "分钟",
+    "headroom": "比建议时间多 {{minutes}} 分钟余量",
+    "shortfall": "比建议时间少 {{minutes}} 分钟",
+    "lastVerified": "最近复核 {{date}}",
+    "redditRef": "r/chinatravel {{ref}}",
+    "bookingRule": "预约规则",
+    "gettingThere": "交通方式对比",
+    "table": {
+      "mode": "方式",
+      "cost": "费用",
+      "pros": "优点",
+      "cons": "缺点"
+    }
+  },
+  "pulse": {
+    "eyebrow": "PRD 第 3 阶段 · 近期踩坑",
+    "title": "近期踩坑与规则更新",
+    "intro": "来自旅客报告与官方公告复核的简短、带日期更新。每条内容都经过人工整理——不会直接发布原始信息——并且每条都回链到来源。可在驾驶舱阅读最新三条，或在此浏览完整信息流。",
+    "latestTitle": "最新更新",
+    "meta": "{{count}} 条更新 · 最新 {{date}}",
+    "filterLabel": "按分类筛选更新",
+    "all": "全部",
+    "categories": {
+      "visa": "签证",
+      "packing": "行李",
+      "payment": "支付",
+      "transit": "交通",
+      "medical": "医疗",
+      "tax_refund": "退税",
+      "apps": "应用与 eSIM"
+    },
+    "empty": "该分类暂无更新——下次复核后再来看看。",
+    "reportTitle": "发现过时或错误的信息？",
+    "reportBody": "提交一个标注为“Rule report”的 issue，写明城市、发生了什么，以及你核对过的官方页面。报告由维护者分流，对照官方来源核实后发布在这里，并同步到规则库的最近复核日期。",
+    "reportAction": "报告过时规则",
+    "backToRules": "返回规则雷达",
+    "offlineNote": "本页属于离线 PWA：首次访问后，无网络也能打开。报告链接与官方来源需要联网。"
+  },
+  "faq": {
+    "eyebrow": "PRD §5.3 P2 · 长尾问答",
+    "title": "长尾问答与文化小工具",
+    "intro": "有些边角问题不值得单独做一个工具页，却总被反复问到：在中国买电子产品、四川方言、小众目的地、夜生活，以及“我能 / 我需要……吗”这类实际问题。所有答案都带日期、有来源，并纳入离线缓存。",
+    "filterLabel": "按分类筛选问答",
+    "all": "全部（{{count}}）",
+    "categories": {
+      "shopping": "购物与电子产品",
+      "language": "语言与本地用语",
+      "offbeat": "小众目的地",
+      "nightlife": "夜生活与交友",
+      "practical": "实用问答"
+    },
+    "empty": "该分类暂无问答。",
+    "reportTitle": "没找到你要的答案？",
+    "reportBodyBefore": "最近的规则变化和旅客踩坑都在",
+    "reportLink": "更新动态",
+    "reportBodyAfter": "页面；其他问题请提一个 issue 并选择规则报告模板，写明你的问题以及已经核对过的内容。",
+    "reportAction": "提交问题建议",
+    "troubleshooterLink": "应用与支付问题排查",
+    "offlineNote": "问答答案已缓存，可离线查看。外链需要联网。"
+  },
+  "rules": {
+    "eyebrow": "PRD §5.3 P0-1 · 确定性规则",
+    "title": "合规、过境签证与行李雷达",
+    "intro": "填写你的路线、交通方式与随身装备。下方每条规则都是确定性的，带有最近复核日期，并链接到官方来源——不做自由文本生成。",
+    "routeSection": "你的路线与装备",
+    "fields": {
+      "passport": "护照国籍",
+      "origin": "从何处入境",
+      "next": "离境后前往",
+      "days": "停留天数",
+      "cities": "行程城市",
+      "transports": "交通方式",
+      "gear": "随身装备"
+    },
+    "eligibility": {
+      "eyebrow": "签证与过境资格",
+      "eligible": "大概率没问题——该行程模式无需签证",
+      "attention": "需要留意或人工核实",
+      "verify": "到国家移民管理局（NIA）官网核实"
+    },
+    "blocking": {
+      "title": "阻断规则与红线（{{count}}）",
+      "blockerOne": "{{count}} 条阻断规则",
+      "blockerMany": "{{count}} 条阻断规则",
+      "handled": "已处理 {{handled}}/{{total}}"
+    },
+    "passportSheet": {
+      "title": "护照使用速查表",
+      "physical": "必须携带护照原件",
+      "photo": "通常出示照片即可"
+    }
+  },
+  "survival": {
+    "eyebrow": "PRD §5.3 P0-2 · 数字生存工具包",
+    "title": "数字生存工具包与故障排查",
+    "intro": "按决策树逐步排查支付、通讯与联网问题。每个终点都会给出可执行的步骤，以及不依赖中国手机号的备用方案。",
+    "troubleshooter": {
+      "title": "故障排查",
+      "topicAria": "故障排查主题",
+      "back": "返回",
+      "restart": "重新开始",
+      "step": "第 {{count}} 步",
+      "fallbackPrefix": "兜底方案：",
+      "lastVerified": "最近复核 {{date}}",
+      "noNode": "未找到该主题对应的节点。"
+    },
+    "topics": {
+      "alipay": "Alipay",
+      "wechat": "WeChat",
+      "esim": "eSIM 与流量",
+      "bikesAndLockers": "共享单车与寄存柜",
+      "hsrFood": "高铁餐饮"
+    },
+    "esim": {
+      "title": "eSIM 兼容性对照表",
+      "filterAria": "筛选 eSIM 套餐",
+      "filters": {
+        "all": "全部套餐",
+        "firewall": "可绕过防火墙",
+        "tiktok": "TikTok 可用",
+        "topup": "境内可充值"
+      },
+      "columns": {
+        "provider": "运营商 / 套餐",
+        "firewall": "绕过防火墙",
+        "tiktok": "TikTok",
+        "topup": "境内充值",
+        "notes": "备注"
+      },
+      "officialSite": "官网",
+      "yes": "是",
+      "no": "否",
+      "limited": "有限",
+      "works": "可用",
+      "blocked": "被屏蔽",
+      "inconsistent": "不稳定",
+      "empty": "目前没有哪个精选套餐能在中国大陆稳定访问 TikTok。请切换到“全部套餐”视图并阅读备注：实际可行的做法是同时准备 VPN 和第二个运营商。"
+    }
   }
 }

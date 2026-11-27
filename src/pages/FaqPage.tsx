@@ -13,11 +13,12 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import JsonLd from "../components/JsonLd";
-import { FAQ_CATEGORIES, FAQ_CATEGORY_LABELS, FAQ_ENTRIES } from "../data/faq";
+import { FAQ_CATEGORIES, FAQ_ENTRIES } from "../data/faq";
 import { PULSE_REPORT_URL } from "../data/pulse";
-import { formatDaysAgo, getFreshness } from "../lib/freshness";
+import { getFreshness } from "../lib/freshness";
 import type { FaqCategory, FaqEntry } from "../types/china-travel";
 
 const CATEGORY_ICONS: Record<FaqCategory, LucideIcon> = {
@@ -38,6 +39,7 @@ interface FaqPageProps {
  * destinations, nightlife and practical edge cases that do not fit a tool page.
  */
 export default function FaqPage({ now = new Date() }: FaqPageProps) {
+  const { t } = useTranslation();
   const [category, setCategory] = useState<FaqCategory | "all">("all");
 
   const filtered = useMemo(
@@ -75,25 +77,17 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
       <header>
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
           <BookOpen className="h-4 w-4" aria-hidden="true" />
-          PRD §5.3 P2 · long-tail answers
+          {t("faq.eyebrow")}
         </div>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">
-          Long-tail FAQ &amp; cultural mini-tools
-        </h1>
+        <h1 className="mt-1 text-2xl font-bold text-slate-900">{t("faq.title")}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Edge cases that do not deserve a whole tool page but keep coming up: buying electronics
-          in China, Sichuan phrases, offbeat destinations, nightlife and practical “can I / do I
-          need” questions. Answers are dated, sourced and part of the offline cache.
+          {t("faq.intro")}
         </p>
       </header>
 
-      <div
-        role="group"
-        aria-label="Filter FAQ by category"
-        className="flex flex-wrap gap-1.5"
-      >
+      <div role="group" aria-label={t("faq.filterLabel")} className="flex flex-wrap gap-1.5">
         <FilterChip active={category === "all"} onClick={() => setCategory("all")}>
-          All ({FAQ_ENTRIES.length})
+          {t("faq.all", { count: FAQ_ENTRIES.length })}
         </FilterChip>
         {FAQ_CATEGORIES.map((value) => (
           <FilterChip
@@ -101,7 +95,7 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
             active={category === value}
             onClick={() => setCategory(value)}
           >
-            {FAQ_CATEGORY_LABELS[value]} ({FAQ_ENTRIES.filter((e) => e.category === value).length})
+            {t(`faq.categories.${value}`)} ({FAQ_ENTRIES.filter((e) => e.category === value).length})
           </FilterChip>
         ))}
       </div>
@@ -112,7 +106,7 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
         ))}
         {filtered.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
-            No answers in this category yet.
+            {t("faq.empty")}
           </p>
         ) : null}
       </section>
@@ -121,14 +115,13 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
         <div className="flex items-start gap-3">
           <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" aria-hidden="true" />
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-slate-900">Can&apos;t find your answer?</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t("faq.reportTitle")}</h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              Recent rule changes and traveller pitfalls live on the{" "}
+              {t("faq.reportBodyBefore")}
               <Link to="/pulse" className="font-medium text-indigo-600 hover:underline">
-                updates feed
+                {t("faq.reportLink")}
               </Link>
-              ; for anything else, open a rule-report issue with the question and what you have
-              already checked.
+              {t("faq.reportBodyAfter")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <a
@@ -138,26 +131,24 @@ export default function FaqPage({ now = new Date() }: FaqPageProps) {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
               >
                 <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-                Suggest a question
+                {t("faq.reportAction")}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
               <Link
                 to="/pulse"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
               >
-                Recent updates
+                {t("freshness.recentUpdates")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 to="/survival"
                 className="text-xs font-semibold text-indigo-600 hover:underline"
               >
-                Apps &amp; payments troubleshooter
+                {t("faq.troubleshooterLink")}
               </Link>
             </div>
-            <p className="mt-2 text-[11px] text-slate-500">
-              FAQ answers are cached for offline use. Outbound links need the internet.
-            </p>
+            <p className="mt-2 text-[11px] text-slate-500">{t("faq.offlineNote")}</p>
           </div>
         </div>
       </section>
@@ -191,8 +182,15 @@ function FilterChip({
 }
 
 function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
+  const { t } = useTranslation();
   const Icon = CATEGORY_ICONS[entry.category];
   const freshness = getFreshness(entry.lastVerified, now);
+  const ago =
+    freshness.days <= 0
+      ? t("common.today")
+      : freshness.days === 1
+        ? t("common.oneDayAgo")
+        : t("common.nDaysAgo", { count: freshness.days });
   const freshnessClass =
     freshness.level === "stale"
       ? "font-medium text-rose-600"
@@ -205,11 +203,11 @@ function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
         <span className="inline-flex items-center gap-1 font-medium text-indigo-600">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-          {FAQ_CATEGORY_LABELS[entry.category]}
+          {t(`faq.categories.${entry.category}`)}
         </span>
         <span className={`ml-auto inline-flex items-center gap-1 ${freshnessClass}`}>
           <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Verified {entry.lastVerified} · {formatDaysAgo(freshness.days)}
+          {t("common.verified", { date: entry.lastVerified, ago })}
         </span>
       </div>
 
@@ -227,7 +225,7 @@ function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
       {entry.action ? (
         <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
           <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
-            What to do
+            {t("common.whatToDo")}
           </div>
           <p className="mt-1 text-sm text-slate-800">{entry.action}</p>
         </div>
@@ -244,7 +242,7 @@ function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
             className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Official source
+            {t("common.officialSource")}
           </a>
         ) : null}
       </footer>

@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
+import "../i18n";
 import { FAQ_CATEGORIES, FAQ_CATEGORY_LABELS, FAQ_ENTRIES } from "../data/faq";
 import { PULSE_REPORT_URL } from "../data/pulse";
 import { FAQ_LAST_VERIFIED } from "../data/verified";

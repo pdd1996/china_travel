@@ -1,35 +1,32 @@
 import { Clock, ExternalLink, Lightbulb, MapPin, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { CITY_LABELS } from "../data/labels";
+import { useTranslation } from "react-i18next";
 import { ATTRACTION_SOPS, TRANSFER_GUIDES } from "../data/transit";
+import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type { AttractionSop, TransitTransferGuide } from "../types/china-travel";
 
 type TabId = "transfers" | "attractions";
 
-const TABS: ReadonlyArray<{ id: TabId; label: string }> = [
-  { id: "transfers", label: "Hub transfers" },
-  { id: "attractions", label: "Attraction SOPs" },
-];
+const TABS = [
+  { id: "transfers", labelKey: "transit.tabs.transfers" },
+  { id: "attractions", labelKey: "transit.tabs.attractions" },
+] as const satisfies ReadonlyArray<{ id: TabId; labelKey: string }>;
 
 export default function TransitPage() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState<TabId>("transfers");
 
   return (
     <div className="space-y-6">
       <header className="space-y-1">
         <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-          PRD §5.3 P0-4 · transit playbook
+          {t("transit.eyebrow")}
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
-          Hub transfers &amp; attraction transit SOPs
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
-          The “last mile” is where trips break: airport-to-HSR connections, ferry schedules and
-          Great Wall return rides. Each card states the recommended buffer and the known traps.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900">{t("transit.title")}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">{t("transit.intro")}</p>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Transit section">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("transit.tabsLabel")}>
         {TABS.map((item) => (
           <button
             key={item.id}
@@ -43,7 +40,7 @@ export default function TransitPage() {
                 : "text-slate-600 hover:bg-slate-100"
             }`}
           >
-            {item.label}
+            {t(item.labelKey)}
           </button>
         ))}
       </div>
@@ -66,15 +63,16 @@ export default function TransitPage() {
 }
 
 function TransferCard({ guide }: { guide: TransitTransferGuide }) {
+  const { t } = useTranslation();
   const [availableMinutes, setAvailableMinutes] = useState(guide.recommendedBufferMinutes);
   const delta = availableMinutes - guide.recommendedBufferMinutes;
 
   const status =
     delta >= 0
-      ? { label: "OK", className: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
+      ? { label: t("transit.status.ok"), className: "bg-emerald-50 text-emerald-700 ring-emerald-200" }
       : delta >= -45
-        ? { label: "Tight", className: "bg-amber-50 text-amber-800 ring-amber-200" }
-        : { label: "Risky", className: "bg-rose-50 text-rose-700 ring-rose-200" };
+        ? { label: t("transit.status.tight"), className: "bg-amber-50 text-amber-800 ring-amber-200" }
+        : { label: t("transit.status.risky"), className: "bg-rose-50 text-rose-700 ring-rose-200" };
 
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -85,7 +83,7 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
           </h2>
           <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-slate-500">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            Recommended buffer: {guide.recommendedBufferMinutes} minutes
+            {t("transit.recommendedBuffer", { count: guide.recommendedBufferMinutes })}
           </p>
         </div>
         <span
@@ -98,7 +96,7 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div>
           <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-            Step by step
+            {t("transit.stepByStep")}
           </h3>
           <ol className="mt-1.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
             {guide.steps.map((step) => (
@@ -108,7 +106,7 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
         </div>
         <div>
           <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-            Known pitfalls
+            {t("transit.knownPitfalls")}
           </h3>
           <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-slate-700">
             {guide.commonPitfalls.map((pitfall) => (
@@ -126,7 +124,7 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
 
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
         <label className="flex flex-wrap items-center gap-3 text-sm text-slate-700">
-          <span className="font-medium">Your actual connection window</span>
+          <span className="font-medium">{t("transit.connectionWindow")}</span>
           <input
             type="number"
             min={0}
@@ -136,18 +134,18 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
             onChange={(event) => setAvailableMinutes(Number(event.target.value) || 0)}
             className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
           />
-          <span className="text-slate-500">minutes</span>
+          <span className="text-slate-500">{t("transit.minutesUnit")}</span>
           <span className="text-xs text-slate-500">
             {delta >= 0
-              ? `${delta} min of headroom against the recommendation`
-              : `${Math.abs(delta)} min short of the recommendation`}
+              ? t("transit.headroom", { minutes: delta })
+              : t("transit.shortfall", { minutes: Math.abs(delta) })}
           </span>
         </label>
       </div>
 
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-        <span>Last verified {guide.lastVerified}</span>
-        {guide.redditRef ? <span>r/chinatravel {guide.redditRef}</span> : null}
+        <span>{t("transit.lastVerified", { date: guide.lastVerified })}</span>
+        {guide.redditRef ? <span>{t("transit.redditRef", { ref: guide.redditRef })}</span> : null}
         {guide.officialSourceUrl ? (
           <a
             href={guide.officialSourceUrl}
@@ -156,7 +154,7 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
             className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Official source
+            {t("common.officialSource")}
           </a>
         ) : null}
       </footer>
@@ -165,6 +163,9 @@ function TransferCard({ guide }: { guide: TransitTransferGuide }) {
 }
 
 function AttractionCard({ sop }: { sop: AttractionSop }) {
+  const { t } = useTranslation();
+  const { city } = useLocalizedLabels();
+
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -173,36 +174,36 @@ function AttractionCard({ sop }: { sop: AttractionSop }) {
         </h2>
         <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-          {CITY_LABELS[sop.city]}
+          {city(sop.city)}
         </span>
       </div>
 
       <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
-          Booking rule
+          {t("transit.bookingRule")}
         </div>
         <p className="mt-1 text-sm text-slate-800">{sop.bookingRule}</p>
       </div>
 
       <div className="mt-4">
         <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          Getting there: options compared
+          {t("transit.gettingThere")}
         </h3>
         <div className="mt-2 overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500">
               <tr>
                 <th scope="col" className="px-3 py-2 font-semibold">
-                  Mode
+                  {t("transit.table.mode")}
                 </th>
                 <th scope="col" className="px-3 py-2 font-semibold">
-                  Cost
+                  {t("transit.table.cost")}
                 </th>
                 <th scope="col" className="px-3 py-2 font-semibold">
-                  Pros
+                  {t("transit.table.pros")}
                 </th>
                 <th scope="col" className="px-3 py-2 font-semibold">
-                  Cons
+                  {t("transit.table.cons")}
                 </th>
               </tr>
             </thead>
@@ -230,8 +231,8 @@ function AttractionCard({ sop }: { sop: AttractionSop }) {
       </ul>
 
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-        <span>Last verified {sop.lastVerified}</span>
-        {sop.redditRef ? <span>r/chinatravel {sop.redditRef}</span> : null}
+        <span>{t("transit.lastVerified", { date: sop.lastVerified })}</span>
+        {sop.redditRef ? <span>{t("transit.redditRef", { ref: sop.redditRef })}</span> : null}
         {sop.officialSourceUrl ? (
           <a
             href={sop.officialSourceUrl}
@@ -240,7 +241,7 @@ function AttractionCard({ sop }: { sop: AttractionSop }) {
             className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Official source
+            {t("common.officialSource")}
           </a>
         ) : null}
       </footer>

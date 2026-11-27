@@ -15,27 +15,27 @@ import { Link } from "react-router-dom";
 import ChoiceChips from "../components/ChoiceChips";
 import RuleFreshnessNotice from "../components/RuleFreshnessNotice";
 import { useTrip } from "../context/TripContext";
-import { CITY_LABELS, GROUP_TYPE_LABELS, MONTH_LABELS } from "../data/labels";
+import { CITY_LABELS, GROUP_TYPE_LABELS } from "../data/labels";
 import { PULSE_UPDATES } from "../data/pulse";
 import { diagnoseItinerary, evaluateComplianceRules } from "../lib/engines";
+import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type { CityId, TravelGroupType } from "../types/china-travel";
-
-const CITY_OPTIONS = (Object.keys(CITY_LABELS) as CityId[]).map((value) => ({
-  value,
-  label: CITY_LABELS[value],
-}));
 
 const LATEST_UPDATES = [...PULSE_UPDATES]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 3);
 
-const GROUP_OPTIONS = (Object.keys(GROUP_TYPE_LABELS) as TravelGroupType[]).map((value) => ({
-  value,
-  label: GROUP_TYPE_LABELS[value],
-}));
-
 export default function HomePage() {
   const { t } = useTranslation();
+  const labels = useLocalizedLabels();
+  const cityOptions = (Object.keys(CITY_LABELS) as CityId[]).map((value) => ({
+    value,
+    label: labels.city(value),
+  }));
+  const groupOptions = (Object.keys(GROUP_TYPE_LABELS) as TravelGroupType[]).map((value) => ({
+    value,
+    label: labels.group(value),
+  }));
   const { trip, updateTrip, toggleCity, resetTrip, complianceInput, itineraryInput } = useTrip();
 
   const compliance = useMemo(
@@ -67,10 +67,10 @@ export default function HomePage() {
             {t("home.days", { count: trip.days })}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
-            {MONTH_LABELS[trip.travelMonth - 1]}
+            {labels.month(trip.travelMonth)}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
-            {GROUP_TYPE_LABELS[trip.groupType]}
+            {labels.group(trip.groupType)}
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium">
             {t("home.passport", { code: trip.passportCountry || "—" })}
@@ -175,7 +175,7 @@ export default function HomePage() {
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
                   <time dateTime={update.date}>{update.date}</time>
                   <span aria-hidden="true">·</span>
-                  <span>{update.city ? CITY_LABELS[update.city] : t("common.nationwide")}</span>
+                  <span>{update.city ? labels.city(update.city) : t("common.nationwide")}</span>
                 </span>
                 <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-slate-900">
                   {update.title}
@@ -238,9 +238,9 @@ export default function HomePage() {
               onChange={(event) => updateTrip({ travelMonth: Number(event.target.value) })}
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             >
-              {MONTH_LABELS.map((label, index) => (
-                <option key={label} value={index + 1}>
-                  {label}
+              {Array.from({ length: 12 }, (_, index) => (
+                <option key={index + 1} value={index + 1}>
+                  {labels.month(index + 1)}
                 </option>
               ))}
             </select>
@@ -255,7 +255,7 @@ export default function HomePage() {
               }
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             >
-              {GROUP_OPTIONS.map((option) => (
+              {groupOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -268,7 +268,7 @@ export default function HomePage() {
           <div className="text-sm font-medium text-slate-700">{t("home.citiesLabel")}</div>
           <div className="mt-2">
             <ChoiceChips
-              options={CITY_OPTIONS}
+              options={cityOptions}
               selected={trip.cities}
               onToggle={toggleCity}
               ariaLabel={t("home.citiesLabel")}

@@ -1,5 +1,6 @@
 import { BadgeCheck, ClipboardCheck, ExternalLink } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import ChoiceChips from "../components/ChoiceChips";
 import RuleCard from "../components/RuleCard";
 import { useTrip } from "../context/TripContext";
@@ -11,6 +12,7 @@ import {
   TRANSPORT_LABELS,
 } from "../data/labels";
 import { evaluateComplianceRules } from "../lib/engines";
+import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type {
   CityId,
   ComplianceCheckInput,
@@ -18,32 +20,25 @@ import type {
   TransportMode,
 } from "../types/china-travel";
 
-const CITY_OPTIONS = (Object.keys(CITY_LABELS) as CityId[]).map((value) => ({
-  value,
-  label: CITY_LABELS[value],
-}));
+const CITY_IDS = Object.keys(CITY_LABELS) as CityId[];
 
-const TRANSPORT_OPTIONS = (Object.keys(TRANSPORT_LABELS) as TransportMode[]).map((value) => ({
-  value,
-  label: TRANSPORT_LABELS[value],
-}));
+const TRANSPORT_IDS = Object.keys(TRANSPORT_LABELS) as TransportMode[];
 
-const GEAR_OPTIONS = (Object.keys(GEAR_LABELS) as GearItem[]).map((value) => ({
-  value,
-  label: GEAR_LABELS[value],
-}));
+const GEAR_IDS = Object.keys(GEAR_LABELS) as GearItem[];
 
-const ORIGIN_OPTIONS = (
+const ORIGIN_IDS = (
   Object.keys(ORIGIN_REGION_LABELS) as ComplianceCheckInput["originRegion"][]
-).map((value) => ({ value, label: ORIGIN_REGION_LABELS[value] }));
+);
 
-const NEXT_OPTIONS = (
+const NEXT_IDS = (
   Object.keys(NEXT_REGION_LABELS) as ComplianceCheckInput["nextDestinationRegion"][]
-).map((value) => ({ value, label: NEXT_REGION_LABELS[value] }));
+);
 
 const NIA_URL = "https://www.nia.gov.cn/";
 
 export default function RulesPage() {
+  const { t } = useTranslation();
+  const labels = useLocalizedLabels();
   const {
     trip,
     updateTrip,
@@ -53,6 +48,15 @@ export default function RulesPage() {
     setChecklistItem,
     complianceInput,
   } = useTrip();
+
+  const cityOptions = CITY_IDS.map((value) => ({ value, label: labels.city(value) }));
+  const transportOptions = TRANSPORT_IDS.map((value) => ({
+    value,
+    label: labels.transport(value),
+  }));
+  const gearOptions = GEAR_IDS.map((value) => ({ value, label: labels.gear(value) }));
+  const originOptions = ORIGIN_IDS.map((value) => ({ value, label: labels.origin(value) }));
+  const nextOptions = NEXT_IDS.map((value) => ({ value, label: labels.nextRegion(value) }));
 
   const result = useMemo(() => evaluateComplianceRules(complianceInput), [complianceInput]);
 
@@ -64,25 +68,20 @@ export default function RulesPage() {
     <div className="space-y-6">
       <header className="space-y-1">
         <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-          PRD §5.3 P0-1 · deterministic rules
+          {t("rules.eyebrow")}
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
-          Compliance, transit visa &amp; packing radar
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
-          Enter your route, transport and gear. Every rule below is deterministic, carries a
-          last-verified date and links to the official source — no free-text generation.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900">{t("rules.title")}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-600">{t("rules.intro")}</p>
       </header>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Your route &amp; gear
+          {t("rules.routeSection")}
         </h2>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Passport country</span>
+            <span className="font-medium text-slate-700">{t("rules.fields.passport")}</span>
             <input
               value={trip.passportCountry}
               onChange={(event) =>
@@ -100,7 +99,7 @@ export default function RulesPage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Arriving from</span>
+            <span className="font-medium text-slate-700">{t("rules.fields.origin")}</span>
             <select
               value={trip.originRegion}
               onChange={(event) =>
@@ -110,7 +109,7 @@ export default function RulesPage() {
               }
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             >
-              {ORIGIN_OPTIONS.map((option) => (
+              {originOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -119,7 +118,7 @@ export default function RulesPage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Leaving China to</span>
+            <span className="font-medium text-slate-700">{t("rules.fields.next")}</span>
             <select
               value={trip.nextDestinationRegion}
               onChange={(event) =>
@@ -130,7 +129,7 @@ export default function RulesPage() {
               }
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             >
-              {NEXT_OPTIONS.map((option) => (
+              {nextOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -139,7 +138,7 @@ export default function RulesPage() {
           </label>
 
           <label className="block text-sm">
-            <span className="font-medium text-slate-700">Length of stay (days)</span>
+            <span className="font-medium text-slate-700">{t("rules.fields.days")}</span>
             <input
               type="number"
               min={1}
@@ -152,28 +151,28 @@ export default function RulesPage() {
         </div>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <Field label="Cities on the route">
+          <Field label={t("rules.fields.cities")}>
             <ChoiceChips
-              options={CITY_OPTIONS}
+              options={cityOptions}
               selected={trip.cities}
               onToggle={toggleCity}
-              ariaLabel="Cities on the route"
+              ariaLabel={t("rules.fields.cities")}
             />
           </Field>
-          <Field label="Transport modes">
+          <Field label={t("rules.fields.transports")}>
             <ChoiceChips
-              options={TRANSPORT_OPTIONS}
+              options={transportOptions}
               selected={trip.transports}
               onToggle={toggleTransport}
-              ariaLabel="Transport modes"
+              ariaLabel={t("rules.fields.transports")}
             />
           </Field>
-          <Field label="Gear you carry">
+          <Field label={t("rules.fields.gear")}>
             <ChoiceChips
-              options={GEAR_OPTIONS}
+              options={gearOptions}
               selected={trip.gear}
               onToggle={toggleGear}
-              ariaLabel="Gear you carry"
+              ariaLabel={t("rules.fields.gear")}
             />
           </Field>
         </div>
@@ -196,12 +195,12 @@ export default function RulesPage() {
           />
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              Visa &amp; transit eligibility
+              {t("rules.eligibility.eyebrow")}
             </div>
             <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
               {eligible
-                ? "Likely fine — no visa needed for this pattern"
-                : "Needs attention or manual verification"}
+                ? t("rules.eligibility.eligible")
+                : t("rules.eligibility.attention")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {result.transitVisaExplanation}
@@ -212,7 +211,7 @@ export default function RulesPage() {
               rel="noreferrer"
               className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
             >
-              Verify with NIA (National Immigration Administration)
+              {t("rules.eligibility.verify")}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -222,11 +221,13 @@ export default function RulesPage() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Blocking rules &amp; red lines ({result.alerts.length})
+            {t("rules.blocking.title", { count: result.alerts.length })}
           </h2>
           <span className="text-xs text-slate-500">
-            {blockerCount} blocker{blockerCount === 1 ? "" : "s"} · {handledCount}/
-            {result.alerts.length} handled
+            {blockerCount === 1
+              ? t("rules.blocking.blockerOne", { count: blockerCount })
+              : t("rules.blocking.blockerMany", { count: blockerCount })}{" "}
+            · {t("rules.blocking.handled", { handled: handledCount, total: result.alerts.length })}
           </span>
         </div>
 
@@ -244,13 +245,13 @@ export default function RulesPage() {
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Passport usage cheat sheet
+          {t("rules.passportSheet.title")}
         </h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <ClipboardCheck className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-              Must carry the physical passport
+              {t("rules.passportSheet.physical")}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
               {result.passportChecklist.mustCarryOriginal.map((item) => (
@@ -264,7 +265,7 @@ export default function RulesPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <ClipboardCheck className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              A photo usually suffices
+              {t("rules.passportSheet.photo")}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
               {result.passportChecklist.photoUsuallySuffices.map((item) => (

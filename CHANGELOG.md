@@ -4,6 +4,22 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-11-27
+
+i18n content layer, phase 2: every page's UI chrome now switches between English and 简体中文.
+
+### Added
+
+- **Bilingual page chrome** for `/rules`, `/survival`, `/itinerary`, `/transit`, `/emergency`, `/pulse` and `/faq`: headers, intros, form labels, filter chips, tabs, result-status words, empty states, notes and aria-labels.
+- **Bilingual category labels**: pulse categories (Visa/Packing/Payments/Transit/Medical/Tax refund/Apps) and FAQ categories (Shopping/Language/Offbeat/Nightlife/Practical).
+- **Localized shared labels** (`src/lib/useLocalizedLabels.ts`): city, month, travel group, gear, transport, origin and next-region ids now render in the active UI language while data files keep their English source labels.
+- **Page-level zh smoke tests** (`pages-i18n.test.tsx`): all seven pages assert their Chinese H1 after switching locale.
+
+### Notes
+
+- Data content (rule titles/summaries/actions, troubleshooter nodes, itinerary templates, transit SOPs, hospital and neighbourhood records, pulse entries, FAQ answers, dates and source handles) intentionally remains English; translating the knowledge base by record id is a possible phase 3.
+- English output is byte-identical to v1.2.0, so all existing tests (79) stay green; route/PWA artifacts unchanged apart from the language packs.
+
 ## [1.2.0] — 2026-11-27
 
 i18n content layer, phase 1: the cockpit and shared rule components now switch fully between English and 简体中文.
