@@ -7,9 +7,11 @@
 ## 项目状态
 
 - [x] 需求与架构文档（[docs/](docs/)）
-- [x] 数据集、TypeScript 类型契约、规则引擎接口桩（[src/](src/)）
-- [ ] P0 页面实现（Batch 1–4，见 [技术架构与框架设计.md](docs/技术架构与框架设计.md)）
-- [ ] P1/P2 页面与离线 PWA
+- [x] **Batch 1**：TripContext、Layout（移动端底部导航 + 全局急救抽屉）、SeverityBadge / BilingualCard / RuleCard
+- [x] **Batch 2**：4 个确定性规则引擎 + `src/data/` 完整数据集拆分 + 23 条 vitest 单测
+- [ ] **Batch 3**：P0 页面（`/rules`、`/survival`、`/itinerary`、`/transit`）
+- [ ] **Batch 4**：`/` 驾驶舱与 `/emergency`（P1 医疗 / 退税 / 住宿）
+- [ ] 离线 PWA（Phase 3）
 
 ## 技术栈
 
@@ -21,6 +23,7 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173）
 npm run typecheck  # tsc --noEmit
+npm test           # vitest 引擎单测（23 cases）
 npm run build      # 生产构建到 dist/
 ```
 
@@ -29,7 +32,7 @@ npm run build      # 生产构建到 dist/
 | 路径 | 说明 |
 | --- | --- |
 | `docs/` | 产品需求文档、技术架构与框架设计、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
-| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎、`data/` 种子数据；`pages/` / `components/` / `context/` 待实现 |
+| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎与单测、`data/` 拆分后的知识库、`context/`、`components/`；`pages/` 待实现 |
 
 ## 数据来源与版权
 
