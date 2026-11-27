@@ -148,6 +148,9 @@ describe("HomePage", () => {
     expect(screen.getByText(/Latest pitfalls & rule updates/i)).toBeTruthy();
     expect(screen.getByText(/Rule library last verified/)).toBeTruthy();
     expect(screen.getByText(/All updates/i)).toBeTruthy();
+    // P2 long-tail FAQ entry card.
+    expect(screen.getByText(/Decision tools & long-tail FAQ/i)).toBeTruthy();
+    expect(screen.getByText(/Xiaomi bands, electronics tax refunds/i)).toBeTruthy();
   });
 
   it("recomputes the visa snapshot when the stay length changes", () => {

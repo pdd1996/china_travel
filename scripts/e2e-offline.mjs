@@ -31,6 +31,7 @@ const ROUTES = [
   { path: "/itinerary", h1: "Reality-checked itinerary builder" },
   { path: "/transit", h1: "Hub transfers & attraction transit SOPs" },
   { path: "/emergency", h1: "International hospitals, tax refund & neighbourhoods" },
+  { path: "/faq", h1: "Long-tail FAQ & cultural mini-tools" },
 ];
 
 const results = [];

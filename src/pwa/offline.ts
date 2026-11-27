@@ -1,5 +1,5 @@
 /**
- * Offline contract for the PWA (PRD Phase 3): the seven top-level routes are
+ * Offline contract for the PWA (PRD Phase 3): the eight top-level routes are
  * served from the precached SPA shell while the device has no connection, and
  * both locale packs are part of the precache manifest.
  *
@@ -15,6 +15,7 @@ export const OFFLINE_ROUTE_PATHS = [
   "/itinerary",
   "/transit",
   "/emergency",
+  "/faq",
 ] as const;
 
 export type OfflineRoutePath = (typeof OFFLINE_ROUTE_PATHS)[number];
@@ -27,10 +28,18 @@ export type OfflineLocaleCode = (typeof OFFLINE_LOCALE_CODES)[number];
 export interface OfflineRoute {
   path: OfflineRoutePath;
   /** i18next key under `nav.*` used for the user-facing page name. */
-  navKey: "cockpit" | "pulse" | "rules" | "survival" | "itinerary" | "transit" | "emergency";
+  navKey:
+    | "cockpit"
+    | "pulse"
+    | "rules"
+    | "survival"
+    | "itinerary"
+    | "transit"
+    | "emergency"
+    | "faq";
 }
 
-/** Same order as the navigation bars in `Layout.tsx`. */
+/** Same order as the routes declared in `App.tsx`. */
 export const OFFLINE_ROUTES: readonly OfflineRoute[] = [
   { path: "/", navKey: "cockpit" },
   { path: "/pulse", navKey: "pulse" },
@@ -39,6 +48,7 @@ export const OFFLINE_ROUTES: readonly OfflineRoute[] = [
   { path: "/itinerary", navKey: "itinerary" },
   { path: "/transit", navKey: "transit" },
   { path: "/emergency", navKey: "emergency" },
+  { path: "/faq", navKey: "faq" },
 ];
 
 function escapeRegExp(value: string): string {
@@ -46,9 +56,9 @@ function escapeRegExp(value: string): string {
 }
 
 /**
- * Workbox `navigateFallbackAllowlist`: only the seven app routes fall back to
+ * Workbox `navigateFallbackAllowlist`: only the eight app routes fall back to
  * the precached `index.html` when offline. Deployed under GitHub Pages this
- * becomes `/^\/<repo>\/(?:pulse|rules|survival|itinerary|transit|emergency)?\/?(?:\?.*)?$/`.
+ * becomes `/^\/<repo>\/(?:pulse|rules|survival|itinerary|transit|emergency|faq)?\/?(?:\?.*)?$/`.
  *
  * Workbox matches the pattern against `pathname + search`, so an optional query
  * string (e.g. shared links with tracking parameters) is tolerated.

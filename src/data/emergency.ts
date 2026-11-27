@@ -213,4 +213,22 @@ export const BILINGUAL_CARDS: BilingualCard[] = [
     chineseText:
       "您好，我的护照丢失了，我需要报案并开具「护照丢失报案证明」。谢谢！",
   },
+  {
+    id: "card-dropoff-entrance",
+    scenario: "taxi",
+    englishTitle: "Drop me at the station / terminal entrance, not on the road",
+    englishExplain:
+      "Some drivers stop early at big stations or airports. Show this when you want to be dropped at the actual entrance.",
+    chineseText:
+      "师傅您好，请把我送到车站（或机场）的进站口，不要在路边提前放下我，谢谢！",
+  },
+  {
+    id: "card-food-allergy",
+    scenario: "dietary",
+    englishTitle: "I have a food allergy — no peanuts / shellfish / dairy",
+    englishExplain:
+      "Show this before ordering; point at the allergen that applies. Serious allergies deserve a translation note at the hotel too.",
+    chineseText:
+      "您好，我对花生 / 海鲜 / 牛奶过敏，请确认菜品里没有这些食材，严重会过敏。谢谢！",
+  },
 ];

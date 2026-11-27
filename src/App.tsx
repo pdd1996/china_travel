@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { TripContextProvider } from "./context/TripContext";
 import EmergencyPage from "./pages/EmergencyPage";
+import FaqPage from "./pages/FaqPage";
 import HomePage from "./pages/HomePage";
 import ItineraryPage from "./pages/ItineraryPage";
 import PulsePage from "./pages/PulsePage";
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="/itinerary" element={<ItineraryPage />} />
             <Route path="/transit" element={<TransitPage />} />
             <Route path="/emergency" element={<EmergencyPage />} />
+            <Route path="/faq" element={<FaqPage />} />
           </Route>
         </Routes>
       </TripContextProvider>

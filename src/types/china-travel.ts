@@ -312,3 +312,28 @@ export interface PulseUpdate extends SourceMeta {
   /** True when a traveller report triggered the review (not an official policy change). */
   communityReported?: boolean;
 }
+
+/* =========================================================
+ * P2: Long-tail FAQ & cultural mini-tools (PRD §5.3 P2)
+ * ========================================================= */
+
+export type FaqCategory = "shopping" | "language" | "offbeat" | "nightlife" | "practical";
+
+/**
+ * Long-tail answer for edge cases that do not fit a decision tool:
+ * electronics/bands, dialect phrases, offbeat destinations, nightlife and
+ * practical "can I / do I need" questions.
+ */
+export interface FaqEntry extends SourceMeta {
+  id: string;
+  category: FaqCategory;
+  question: string;
+  /** One or two sentence direct answer. */
+  answer: string;
+  /** Supporting details, caveats or phrase tables. */
+  details: string[];
+  /** Concrete next step the traveller can take. */
+  action?: string;
+  /** Label for community-sourced answers (e.g. "r/chinatravel field reports"). */
+  communitySource?: string;
+}

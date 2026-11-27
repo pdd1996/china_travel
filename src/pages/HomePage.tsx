@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   BadgeCheck,
+  BookOpen,
   ClipboardCheck,
   HeartPulse,
   Map,
@@ -298,7 +299,7 @@ export default function HomePage() {
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Four decision tools
+          Decision tools &amp; long-tail FAQ
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <EntryCard
@@ -324,6 +325,12 @@ export default function HomePage() {
             icon={TrainFront}
             title="Transit playbooks"
             description="Airport-to-HSR buffers, HKIA ferry routes, Mutianyu and Zhangjiajie attraction SOPs."
+          />
+          <EntryCard
+            to="/faq"
+            icon={BookOpen}
+            title="Long-tail FAQ"
+            description="Xiaomi bands, electronics tax refunds, Sichuan phrases, offbeat destinations, nightlife and edge cases."
           />
         </div>
       </section>
