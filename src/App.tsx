@@ -5,6 +5,10 @@ import RuleCard from "./components/RuleCard";
 import { TripContextProvider, useTrip } from "./context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS, MONTH_LABELS } from "./data/labels";
 import { COMPLIANCE_ALERTS } from "./data/compliance";
+import ItineraryPage from "./pages/ItineraryPage";
+import RulesPage from "./pages/RulesPage";
+import SurvivalPage from "./pages/SurvivalPage";
+import TransitPage from "./pages/TransitPage";
 import type { CityId, TravelGroupType } from "./types/china-travel";
 
 const ALL_CITIES = Object.keys(CITY_LABELS) as CityId[];
@@ -29,9 +33,9 @@ function HomeStub() {
           Pre-Flight &amp; On-Ground Cockpit
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Trip context is live and shared across every page (persisted to localStorage). The six
-          business pages are still placeholders — Batch 3/4 replace them with dedicated
-          implementations.
+          Trip context is live and shared across every page (persisted to localStorage). The four
+          P0 pages (/rules, /survival, /itinerary, /transit) are implemented; Home and Emergency
+          remain placeholders until Batch 4.
         </p>
       </section>
 
@@ -168,50 +172,10 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomeStub />} />
-            <Route
-              path="/rules"
-              element={
-                <PlaceholderPage
-                  title="Compliance, Transit Visa & Packing Radar"
-                  prdSection="PRD §5.3 P0-1"
-                  targetFile="src/pages/RulesPage.tsx"
-                  description="Wire evaluateComplianceRules() to check 240h TWOV routes, Beijing drone ban, 3C power banks, 130cm/5kg luggage, and passport rules."
-                />
-              }
-            />
-            <Route
-              path="/survival"
-              element={
-                <PlaceholderPage
-                  title="Digital Survival Kit & Troubleshooter"
-                  prdSection="PRD §5.3 P0-2"
-                  targetFile="src/pages/SurvivalPage.tsx"
-                  description="Interactive troubleshooter for Alipay captcha, WeChat QR verification, eSIM/TikTok compatibility, and HSR armrest QR food ordering."
-                />
-              }
-            />
-            <Route
-              path="/itinerary"
-              element={
-                <PlaceholderPage
-                  title="Reality-Checked Itinerary Builder"
-                  prdSection="PRD §5.3 P0-3"
-                  targetFile="src/pages/ItineraryPage.tsx"
-                  description="Template selector + diagnoseItinerary() checking Chinese holidays, travel pace, weather mismatch, and overtourism caveats."
-                />
-              }
-            />
-            <Route
-              path="/transit"
-              element={
-                <PlaceholderPage
-                  title="Hub Transfers & Attraction Transit SOPs"
-                  prdSection="PRD §5.3 P0-4"
-                  targetFile="src/pages/TransitPage.tsx"
-                  description="Airport-to-HSR buffers, HKIA Skypier ferry notes, Trip.com train waitlist expectations, and Mutianyu DiDi vs. bus SOP."
-                />
-              }
-            />
+            <Route path="/rules" element={<RulesPage />} />
+            <Route path="/survival" element={<SurvivalPage />} />
+            <Route path="/itinerary" element={<ItineraryPage />} />
+            <Route path="/transit" element={<TransitPage />} />
             <Route
               path="/emergency"
               element={

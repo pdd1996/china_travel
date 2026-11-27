@@ -10,6 +10,9 @@ interface RuleCardProps {
   lastVerified: string;
   redditRef?: string;
   officialSourceUrl?: string;
+  /** Optional pre-flight checklist integration. */
+  acknowledged?: boolean;
+  onToggleAcknowledged?: () => void;
 }
 
 /**
@@ -24,6 +27,8 @@ export default function RuleCard({
   lastVerified,
   redditRef,
   officialSourceUrl,
+  acknowledged,
+  onToggleAcknowledged,
 }: RuleCardProps) {
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -62,6 +67,18 @@ export default function RuleCard({
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Official source
           </a>
+        ) : null}
+        {onToggleAcknowledged ? (
+          <label className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-600">
+            <input
+              type="checkbox"
+              checked={Boolean(acknowledged)}
+              onChange={onToggleAcknowledged}
+              aria-label={`Mark "${title}" as handled`}
+              className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            />
+            Handled
+          </label>
         ) : null}
       </footer>
     </article>
