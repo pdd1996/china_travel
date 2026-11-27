@@ -15,6 +15,7 @@ import { Link, NavLink, Outlet } from "react-router-dom";
 import { BILINGUAL_CARDS } from "../data/emergency";
 import { SUPPORTED_LOCALES, normalizeLocale, setAppLocale } from "../i18n";
 import BilingualCard from "./BilingualCard";
+import InstallPrompt from "./InstallPrompt";
 import OfflineBanner from "./OfflineBanner";
 
 const NAV_ITEMS = [
@@ -96,7 +97,6 @@ export default function Layout() {
                     type="button"
                     onClick={() => setAppLocale(code)}
                     aria-pressed={active}
-                    aria-label={ariaLabel}
                     className={`rounded-md px-2 py-1 text-xs font-medium transition ${
                       active
                         ? "bg-white text-slate-900 shadow-xs"
@@ -104,6 +104,9 @@ export default function Layout() {
                     }`}
                   >
                     {label}
+                    {/* Visible label + screen-reader expansion avoids
+                        "label-content-name-mismatch" while keeping "EN" / "中文" compact. */}
+                    <span className="sr-only"> {ariaLabel}</span>
                   </button>
                 );
               })}
@@ -124,6 +127,7 @@ export default function Layout() {
       </header>
 
       <OfflineBanner />
+      <InstallPrompt />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:pb-10">
         <Outlet />

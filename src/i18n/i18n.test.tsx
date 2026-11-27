@@ -37,7 +37,7 @@ describe("i18n Layout switcher", () => {
     expect(i18n.language).toBe("en");
     expect(screen.getAllByText("Cockpit").length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole("button", { name: "简体中文" }));
+    fireEvent.click(screen.getByRole("button", { name: /简体中文/ }));
     // Use waitFor for stability — changeLanguage is async internally
     await waitFor(() => expect(i18n.language).toBe("zh-CN"));
     expect(screen.getAllByText("驾驶舱").length).toBeGreaterThan(0);
@@ -53,11 +53,11 @@ describe("i18n Layout switcher", () => {
 
     expect(document.documentElement.lang).toBe("en");
 
-    fireEvent.click(screen.getByRole("button", { name: "简体中文" }));
+    fireEvent.click(screen.getByRole("button", { name: /简体中文/ }));
     await waitFor(() => expect(document.documentElement.lang).toBe("zh-CN"));
 
     // Switch back to English
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    fireEvent.click(screen.getByRole("button", { name: /English/ }));
     await waitFor(() => expect(document.documentElement.lang).toBe("en"));
   });
 
@@ -67,10 +67,10 @@ describe("i18n Layout switcher", () => {
     // Layout's effect sets the title from meta.title
     await waitFor(() => expect(document.title).toContain("Pre-Flight"));
 
-    fireEvent.click(screen.getByRole("button", { name: "简体中文" }));
+    fireEvent.click(screen.getByRole("button", { name: /简体中文/ }));
     await waitFor(() => expect(document.title).toContain("来华行前"));
 
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    fireEvent.click(screen.getByRole("button", { name: /English/ }));
     await waitFor(() => expect(document.title).toContain("Pre-Flight"));
   });
 

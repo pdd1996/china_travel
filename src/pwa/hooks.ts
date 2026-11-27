@@ -1,5 +1,11 @@
 import { useSyncExternalStore } from "react";
 import {
+  getInstallState,
+  INITIAL_INSTALL_STATE,
+  subscribeInstallState,
+  type InstallState,
+} from "./installPrompt";
+import {
   getPwaUiState,
   INITIAL_PWA_UI_STATE,
   subscribePwaUiState,
@@ -38,4 +44,13 @@ function getPwaUiServerSnapshot(): PwaUiState {
 /** Service Worker lifecycle flags (first precache finished / update waiting). */
 export function usePwaUiState(): PwaUiState {
   return useSyncExternalStore(subscribePwaUiState, getPwaUiState, getPwaUiServerSnapshot);
+}
+
+function getInstallServerSnapshot(): InstallState {
+  return INITIAL_INSTALL_STATE;
+}
+
+/** Install-prompt availability (Chromium prompt, iOS manual hint, installed/dismissed). */
+export function useInstallState(): InstallState {
+  return useSyncExternalStore(subscribeInstallState, getInstallState, getInstallServerSnapshot);
 }

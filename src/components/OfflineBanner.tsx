@@ -81,23 +81,26 @@ export default function OfflineBanner() {
   }
 
   if (offlineReady && !readyDismissed) {
+    // Fixed toast: appearing after the SW install must not shift the page (CLS).
     return (
-      <div role="status" aria-live="polite" className="border-b border-emerald-300 bg-emerald-50">
-        <div className="mx-auto flex w-full max-w-6xl items-start gap-2.5 px-4 py-2">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-          <p className="min-w-0 flex-1 text-xs leading-relaxed text-emerald-900">
-            <span className="font-semibold">{t("offline.readyTitle")}</span>{" "}
-            <span className="text-emerald-800">{t("offline.readyBody")}</span>
-          </p>
-          <button
-            type="button"
-            onClick={() => setReadyDismissed(true)}
-            aria-label={t("offline.dismiss")}
-            className="shrink-0 rounded-md p-1 text-emerald-700 hover:bg-emerald-100"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed inset-x-4 bottom-20 z-40 mx-auto flex w-auto max-w-md items-start gap-2.5 rounded-xl border border-emerald-300 bg-white p-3 shadow-lg md:bottom-6"
+      >
+        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+        <p className="min-w-0 flex-1 text-xs leading-relaxed text-emerald-900">
+          <span className="font-semibold">{t("offline.readyTitle")}</span>{" "}
+          <span className="text-emerald-800">{t("offline.readyBody")}</span>
+        </p>
+        <button
+          type="button"
+          onClick={() => setReadyDismissed(true)}
+          aria-label={t("offline.dismiss")}
+          className="shrink-0 rounded-md p-1 text-emerald-700 hover:bg-emerald-100"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
     );
   }

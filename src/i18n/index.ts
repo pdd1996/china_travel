@@ -6,8 +6,10 @@ import zhCN from "../locales/zh-CN.json";
 export type SupportedLocale = "en" | "zh-CN";
 
 export const SUPPORTED_LOCALES: { code: SupportedLocale; label: string; ariaLabel: string }[] = [
-  { code: "en", label: "EN", ariaLabel: "English" },
-  { code: "zh-CN", label: "中文", ariaLabel: "简体中文" },
+  // Accessible names include the visible label, otherwise axe/Lighthouse reports
+  // "label-content-name-mismatch" for the EN / 中文 buttons.
+  { code: "en", label: "EN", ariaLabel: "English (EN)" },
+  { code: "zh-CN", label: "中文", ariaLabel: "简体中文 (中文)" },
 ];
 
 /** Unified storage key — colon-separated to match the trip key pattern. */

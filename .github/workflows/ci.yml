@@ -38,3 +38,8 @@ jobs:
       # Asserts the offline PWA artifacts: manifest, precached locales/routes, SW registration.
       - name: Verify PWA offline build
         run: npm run verify:pwa
+
+      # Headless Chrome (preinstalled on ubuntu-latest) drives the built site:
+      # SW takeover + all seven routes render with the network disabled.
+      - name: Offline PWA E2E
+        run: npm run e2e:offline

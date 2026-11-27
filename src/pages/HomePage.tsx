@@ -375,7 +375,7 @@ function SnapshotCard({
       to={to}
       className={`block rounded-xl border p-4 shadow-sm transition-shadow hover:shadow-md ${toneClass}`}
     >
-      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
         <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden="true" />
         <span>{label}</span>
       </div>
