@@ -69,7 +69,7 @@ PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)：校验 + 构建
   - 已安装（`display-mode: standalone`）/ 已关闭（localStorage 记忆）/ 离线时自动隐藏；固定定位，不引起布局偏移（CLS）。
 - **质量门禁（Batch 8）**：
   - `npm run e2e:offline`：自动启动 `vite preview` + headless Chrome，校验 SW 接管、manifest/预缓存、安装引导回放、断网后 7 条路由 + pulse + 医院/双语卡、恢复在线，共 **31 项断言**；已接入 PR CI。
-  - Lighthouse 基线（移动端预设、本地生产构建）：**Performance 92 · Accessibility 100 · Best Practices 81\* · SEO 100**，CLS 0、对比度通过；\*本地唯一失败项 `is-on-https` 来自本机安全软件注入的 http 脚本，线上 Pages 为强制 HTTPS（`https_enforced=true`）。
+  - Lighthouse（移动端预设）：线上 HTTPS **Performance 84 · Accessibility 100 · Best Practices 100 · SEO 100**；本地生产构建 Performance 92 / A11y 100 / SEO 100（Best Practices 81\*，\*本机安全软件注入 http 脚本导致 `is-on-https` 失败）；CLS 0、对比度与标签名称全部通过。
   - 本轮已修复：语言切换按钮 accessible name、快照标签对比度、延迟横幅导致的 CLS（改为固定 toast）、缺失的 `robots.txt` / `sitemap.xml`。
 
 **已知边界**：首次访问必须联网；离线时外部链接（官方来源、地图等）仍需网络；iOS 需“添加到主屏幕”后才获得完整独立窗口体验。
