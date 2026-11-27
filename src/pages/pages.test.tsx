@@ -2,7 +2,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router-dom";
 import { TripContextProvider, useTrip } from "../context/TripContext";
+import EmergencyPage from "./EmergencyPage";
+import HomePage from "./HomePage";
 import ItineraryPage from "./ItineraryPage";
 import RulesPage from "./RulesPage";
 import SurvivalPage from "./SurvivalPage";
@@ -14,7 +17,11 @@ afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
 
 function renderWithContext(ui: ReactNode) {
-  return render(<TripContextProvider>{ui}</TripContextProvider>);
+  return render(
+    <MemoryRouter>
+      <TripContextProvider>{ui}</TripContextProvider>
+    </MemoryRouter>
+  );
 }
 
 describe("RulesPage", () => {
@@ -125,5 +132,44 @@ describe("TransitPage", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "Attraction SOPs" }));
     expect(screen.getByText(/Reserve entry plus cable-car/)).toBeTruthy();
+  });
+});
+
+describe("HomePage", () => {
+  it("derives the decision snapshot from the shared context", () => {
+    renderWithContext(<HomePage />);
+    expect(screen.getByText(/Your decision snapshot/i)).toBeTruthy();
+    expect(screen.getByText("Needs attention")).toBeTruthy();
+    expect(screen.getByText(/0\/2 handled/)).toBeTruthy();
+  });
+
+  it("recomputes the visa snapshot when the stay length changes", () => {
+    renderWithContext(<HomePage />);
+    fireEvent.change(screen.getByLabelText("Length of stay (days)"), {
+      target: { value: "7" },
+    });
+    expect(screen.getByText("Likely OK")).toBeTruthy();
+  });
+});
+
+describe("EmergencyPage", () => {
+  it("filters hospitals by city", () => {
+    renderWithContext(<EmergencyPage />);
+    expect(screen.getByText(/Peking Union Medical College Hospital/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sanya" }));
+    expect(screen.queryByText(/Peking Union Medical College Hospital/)).toBeNull();
+    expect(screen.getByText(/PLA General Hospital Hainan Branch/)).toBeTruthy();
+  });
+
+  it("blocks the instant refund without a physical credit card", () => {
+    renderWithContext(<EmergencyPage />);
+    fireEvent.click(screen.getByRole("tab", { name: /Tax refund/ }));
+    fireEvent.click(screen.getByLabelText(/I carry a/));
+    fireEvent.click(screen.getByLabelText(/I want the/));
+
+    expect(
+      screen.getByText(/requires a physical credit card pre-authorisation/i)
+    ).toBeTruthy();
   });
 });
