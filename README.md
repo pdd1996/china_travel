@@ -11,16 +11,17 @@
 - [x] **Batch 2**：4 个确定性规则引擎 + `src/data/` 完整数据集拆分 + 23 条 vitest 单测
 - [x] **Batch 3**：四个 P0 页面（`/rules`、`/survival`、`/itinerary`、`/transit`）+ 跨页上下文联动
 - [x] **Batch 4**：`/` 驾驶舱与 `/emergency`（P1 医疗 / 退税 / 住宿）
-- [x] **Batch 5**：全站 i18n 双语化（EN / 简体中文，语言包随 PWA 预缓存）
+- [x] **Batch 5**：i18n 基座与界面 chrome（EN / 简体中文切换、`<html lang>` 同步、语言包 key parity 测试）
 - [x] **Batch 6**：离线 PWA（Web App Manifest + Workbox 预缓存 6 条路由与双语语言包 + 离线/更新提示）
+- [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
 - [ ] P2 文化语言轻工具与长尾 FAQ（PRD §5.3 P2，可选增量）
 
 ## 技术栈
 
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
 离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker  
-测试：vitest · jsdom · Testing Library（47 cases）  
-界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）
+测试：vitest · jsdom · Testing Library（60 cases）  
+界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步；内容层目前以英文知识库 + 中文出示卡为主）
 
 ## 本地开发
 
@@ -28,10 +29,10 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev        # 开发服务器（默认 http://localhost:5173，SW 关闭）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎单测 + 页面交互测试 + i18n + PWA，47 cases）
+npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + pulse，60 cases）
 npm run build      # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
 npm run preview    # 预览生产构建；离线/安装行为需在此模式下验证
-npm run verify:pwa # 校验 dist/：manifest、预缓存的 6 条路由与双语语言包、SW 注册
+npm run verify:pwa # 校验 dist/：manifest、预缓存的 7 条路由与双语语言包、SW 注册
 ```
 
 > Service Worker 只在生产构建生效（`npm run build && npm run preview`）；`npm run dev` 下自动跳过注册，避免缓存开发模块。
@@ -54,21 +55,32 @@ PR 则跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)（同样校验 + 
 
 - **Web App Manifest**：`standalone` 安装模式、indigo 主题色、192/512 图标与 maskable 图标（`public/`），`start_url`/`scope` 随部署 base 自动切换（根路径或 `/<repo>/`）。
 - **预缓存范围**（`vite.config.ts` 中 `VitePWA.workbox`）：应用外壳 `index.html`、全部 JS/CSS、字体/图标、`manifest.webmanifest`，以及 **EN / zh-CN 两个语言包 chunk**（由 `manualChunks` 单独拆出，见 `src/pwa/offline.ts` 的契约）。
-- **6 条路由离线可用**：`/`、`/rules`、`/survival`、`/itinerary`、`/transit`、`/emergency`。Workbox `navigateFallback` 指向预缓存的 `index.html`，并用 `navigateFallbackAllowlist` 把回退限定在这 6 条路径（含 base 与 query string）。
+- **7 条路由离线可用**：`/`、`/pulse`、`/rules`、`/survival`、`/itinerary`、`/transit`、`/emergency`。Workbox `navigateFallback` 指向预缓存的 `index.html`，并用 `navigateFallbackAllowlist` 把回退限定在这 7 条路径（含 base 与 query string）。
 - **离线 / 更新提示**（`src/components/OfflineBanner.tsx`）：
-  - 断网 → 黄色横幅提示“已缓存页面仍可用”，并列出 6 个页面与两种语言；
+  - 断网 → 黄色横幅提示“已缓存页面仍可用”，并列出 7 个页面与两种语言；
   - 首次缓存完成 → 绿色“已可离线使用”提示（8s 自动消失，可手动关闭）；
   - 部署新版本 → 蓝色“有新版本”横幅，点击刷新切换到新 Service Worker（`registerType: "prompt"`，不打断阅读）。
-- **构建期校验**：`npm run verify:pwa` 在 CI 中校验 manifest 字段、预缓存条目（含两个语言包）、6 条路由回退与 SW 注册地址；任何一项缺失都会让构建/部署失败。
+- **构建期校验**：`npm run verify:pwa` 在 CI 中校验 manifest 字段、预缓存条目（含两个语言包）、7 条路由回退与 SW 注册地址；任何一项缺失都会让构建/部署失败。
 
 **已知边界**：首次访问必须联网；离线时外部链接（官方来源、地图等）仍需网络；iOS 需“添加到主屏幕”后才获得完整独立窗口体验。
+
+## 最近踩坑与规则时效（PRD Phase 3 §6）
+
+PRD Phase 3 第 1 项「“最近踩坑”实时规则短讯」以零后端方式落地，与 PWA 离线能力互补：
+
+- **`/pulse` 情报页**（`src/pages/PulsePage.tsx`）：按类别筛选的近期踩坑短讯，每条包含日期、城市、类别、severity、一句话结论、“怎么做”、逐条溯源（官方来源 / r/chinatravel 原帖）；社区报告但尚无官方公告时标记 `Community reported · pending official notice`。
+- **首页「Latest pitfalls & rule updates」模块**：展示最新 3 条 + 规则库时效提示，点击进入完整 feed。
+- **规则时效自动提示**（`src/lib/freshness.ts`）：`src/data/verified.ts` 的 `RULE_LIBRARY_LAST_VERIFIED` 为唯一事实源；≤90 天显示 Fresh，90–179 天显示“Due for re-check”，≥180 天显示“Possibly out of date”红色警告。规则卡片（`RuleCard`）同时显示“Last verified · N days ago”。
+- **社区回馈闭环（零后端）**：投稿走 [.github/ISSUE_TEMPLATE/rule-report.yml](.github/ISSUE_TEMPLATE/rule-report.yml) GitHub Issue 表单；维护者按 [docs/规则复核与踩坑收录流程.md](docs/规则复核与踩坑收录流程.md) 在 48 小时内判定、核对官方来源、更新 `src/data/pulse.ts` 与复核日期；部署后已安装用户通过 PWA 新版本提示获得更新。
+- **数据扩展**：新增更新只需编辑 `src/data/pulse.ts`（数据结构 `PulseUpdate`，见 `src/types/china-travel.ts`），无需改页面逻辑。
 
 ## 目录
 
 | 路径 | 说明 |
 | --- | --- |
-| `docs/` | 产品需求文档、技术架构与框架设计、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
-| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎与单测、`data/` 知识库、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
+| `docs/` | 产品需求文档、技术架构与框架设计、规则复核流程、需求初稿、Reddit 语料（只读参考，禁止 `src` import） |
+| `.github/ISSUE_TEMPLATE/` | 社区规则纠错表单（`rule-report.yml`），对应 `/pulse` 的投稿入口 |
+| `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
 | `public/` | PWA 图标（192/512/maskable）与 iOS `apple-touch-icon` |
 | `scripts/` | 构建期校验脚本（`verify-pwa.mjs`，CI 与本地通用） |
 
