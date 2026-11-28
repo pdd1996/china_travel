@@ -457,5 +457,39 @@
       "inconsistent": "Inconsistent",
       "empty": "No curated plan reliably delivers TikTok inside mainland China. Use the “All plans” view and read the notes: a VPN and a second provider are the practical workaround."
     }
+  },
+  "engines": {
+    "visa": {
+      "unknownPassport": "No curated entry rule exists for {{country}} passports yet. Assume a visa or manual TWOV verification is required, and check the official NIA guidance before booking flights.",
+      "visaFree": "{{country}} passports currently have visa-free entry for up to {{visaFreeDays}} days, and your {{days}}-day stay fits inside that window.",
+      "twov": "Your route matches the {{twovHours}}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your {{days}}-day stay is inside the {{twovDays}}-day limit — keep the confirmed onward ticket handy.",
+      "returningToOrigin": "A → China → A round trips do NOT qualify for TWOV. Put a third country/region (Hong Kong and Macau count) on one leg, or apply for a visa.",
+      "exceedsWindow": "Your {{days}}-day stay exceeds the {{twovHours}}-hour TWOV window. Shorten the trip to {{twovDays}} days or less, or apply for a visa.",
+      "notOnTwovList": "This passport is not on the curated TWOV list, so a 24-hour airside transit is the only no-visa option we can confirm.",
+      "verifyManually": "Treat this as “not verified” rather than “refused”: confirm eligibility with NIA and your airline before paying for flights."
+    },
+    "itinerary": {
+      "holidayTitle": "Dates overlap {{name}} {{year}}",
+      "holidayRecommendation": "Shift the dates if you can. Otherwise book HSR/flights the moment the 14-day window opens, reserve attractions early (Forbidden City, Great Wall, Zhangjiajie), and keep a flexible refundable hotel.",
+      "paceBlockerTitle": "Too many cities for {{days}} days",
+      "paceBlockerReason": "Visiting {{stops}} stops in {{days}} days leaves under {{hardFloor}} days per stop once intercity HSR/flight transfers are counted — this is a \"packing, not travelling\" itinerary.",
+      "paceBlockerRecommendation": "Cut the list to 1 city per 3–4 days and drop the stop you care least about. A first trip is almost always better with 3–4 cities, not 6.",
+      "paceWarningTitle": "Fairly aggressive pace",
+      "paceWarningReason": "You have {{stops}} stops in {{days}} days (about {{daysPerStop}} days per stop). Every intercity transfer costs roughly half a day of checking out, stations and checking in.",
+      "paceWarningRecommendation": "Remove one stop, or give the big cities an extra night each. If the itinerary includes Zhangjiajie or Guilin, those deserve two full days on their own.",
+      "babyWinterTitle": "Winter + baby + {{cities}}",
+      "babyWinterReason": "You are travelling with an infant/toddler in winter while including {{cities}}. Beijing/Xi'an/Harbin/Zhangjiajie in winter mean sub-zero stretches, heavy coats and a lot of indoor time; the PRD target for a baby trip is 20–25°C and a gentle transfer rhythm.",
+      "babyWinterRecommendation": "Swap the northern leg for the warm south (Guangzhou, Shenzhen, Hong Kong, Yunnan, Guilin/Yangshuo) or keep the northern leg to 2 nights with an indoor-friendly plan.",
+      "expectationTitle": "Expectation check: {{city}}"
+    },
+    "taxRefund": {
+      "stepThreshold": "Spend at least {{minSpend}} RMB in a single tax-refund-designated store on the same day (“Tax Free” / “退税” sign), and ask for the refund application form plus the official invoice (fapiao) using your physical passport.",
+      "stepKeepGoods": "Keep the goods unused in their original packaging — customs may inspect them on departure, and opened/used items can be refused.",
+      "stepClaimWindow": "Claim the departure refund within {{maxDays}} days of purchase. The refund is about {{refundRate}}% VAT minus a {{handlingFee}}% handling fee, so plan on roughly {{netRate}}% back.",
+      "stepCityStores": "Purchases in {{city}}: only participating stores issue refundable invoices — confirm before you pay.",
+      "unsupportedPortBlocker": "{{portLabel}} does not support customs refund verification. Reroute via a mainland airport or a designated Shenzhen port, or you will lose the refund.",
+      "instantCardBlocker": "Instant tax refund (即买即退) requires a physical credit card that can hold a pre-authorisation guarantee. Foreign cards that live only inside Alipay/WeChat often cannot act as that guarantee — confirm with the store before relying on it.",
+      "instantRefundStep": "Instant refund pays you at the store. You must then leave mainland China within {{maxDays}} days through a designated refund port; otherwise the refunded tax is charged back to your pre-authorised card."
+    }
   }
 }

@@ -12,6 +12,7 @@ import {
   TRANSPORT_LABELS,
 } from "../data/labels";
 import { evaluateComplianceRules } from "../lib/engines";
+import { useEngineI18n } from "../lib/useEngineI18n";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import { useLocalizedContent } from "../lib/useLocalizedContent";
 import type {
@@ -41,6 +42,7 @@ export default function RulesPage() {
   const { t } = useTranslation();
   const labels = useLocalizedLabels();
   const localized = useLocalizedContent();
+  const engineI18n = useEngineI18n();
   const {
     trip,
     updateTrip,
@@ -60,7 +62,10 @@ export default function RulesPage() {
   const originOptions = ORIGIN_IDS.map((value) => ({ value, label: labels.origin(value) }));
   const nextOptions = NEXT_IDS.map((value) => ({ value, label: labels.nextRegion(value) }));
 
-  const result = useMemo(() => evaluateComplianceRules(complianceInput), [complianceInput]);
+  const result = useMemo(
+    () => evaluateComplianceRules(complianceInput, engineI18n),
+    [complianceInput, engineI18n]
+  );
   const passportChecklist = localized.passportScenarios(result.passportChecklist);
 
   const blockerCount = result.alerts.filter((alert) => alert.severity === "blocker").length;

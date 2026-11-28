@@ -4,6 +4,22 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] — 2026-11-28
+
+i18n content layer, phase 3f: engine-generated explanations are now bilingual — the last English-only content on the site.
+
+### Added
+
+- **Engine copy i18n seam** (`src/lib/engineI18n.ts` + `src/lib/engineI18nZh.ts` + `src/lib/useEngineI18n.ts`): the engine functions accept an optional `EngineI18n` context. With no context they keep emitting the exact pre-3f English prose (locked by a baseline parity test); under `zh-CN` every generated sentence is rendered from the new `engines.*` i18next templates (26 keys) instead of the hard-coded English literals.
+- **Chinese copy for engine-quoted data snippets** (`src/data/content-zh.ts`): all 27 curated visa-policy notes, 6 Chinese holiday windows (name + crowd note), 7 overtourism expectation notes, 3 tax-refund exit ports (label + customs note) and the Shenzhen → Hong Kong exit guidance.
+- Wired into `/rules` (visa-eligibility explanation), `/itinerary` (diagnostic title/reason/recommendation) and `/emergency` (tax-refund steps and blockers); city names inside generated prose follow the shared `labels.cities.*` entries.
+- Tests: `engines-i18n.test.ts` asserts the English i18n path is byte-identical to the canonical output across every branch, the zh templates cover all 26 keys with placeholder parity, and the zh engine output uses the Chinese data overlays; zh page tests assert localized visa/diagnostic/tax-refund prose renders. Default English DOM is unchanged.
+
+### Notes
+
+- Chinese mode is now content-complete across all 8 routes: UI chrome, static data content and engine-generated explanations.
+- Test count 97 → 114.
+
 ## [1.9.0] — 2026-11-28
 
 i18n content layer, phase 3e: the emergency hub is now fully bilingual.

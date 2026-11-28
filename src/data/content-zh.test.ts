@@ -4,24 +4,34 @@ import {
   ATTRACTION_SOP_ZH,
   BILINGUAL_CARD_ZH,
   ESIM_ZH,
+  EXIT_PORT_ZH,
   FAQ_ZH,
+  HOLIDAY_WINDOW_ZH,
   HOSPITAL_ZH,
   ITINERARY_TEMPLATE_ZH,
   NEIGHBORHOOD_ZH,
+  OVERTRAVEL_ZH,
   PASSPORT_SCENARIOS_ZH,
   PULSE_ZH,
   RULE_CARD_ZH,
+  SHENZHEN_EXIT_NOTE_ZH,
   TRANSFER_GUIDE_ZH,
   TROUBLESHOOT_ZH,
+  VISA_NOTES_ZH,
 } from "./content-zh";
 import { BILINGUAL_CARDS, HOSPITALS } from "./emergency";
 import { ESIM_OPTIONS } from "./esim";
 import { FAQ_ENTRIES } from "./faq";
-import { ITINERARY_TEMPLATES } from "./itinerary";
+import { CHINESE_HOLIDAY_WINDOWS, ITINERARY_TEMPLATES, OVERTRAVEL_NOTES } from "./itinerary";
 import { PULSE_UPDATES } from "./pulse";
 import { NEIGHBORHOODS } from "./stay";
+import { EXIT_PORTS, SHENZHEN_EXIT_NOTE } from "./taxRefund";
 import { ATTRACTION_SOPS, TRANSFER_GUIDES } from "./transit";
 import { TROUBLESHOOT_NODES } from "./troubleshoot";
+import { VISA_ENTRY_RULES } from "./visa";
+import type { CityId } from "../types/china-travel";
+
+const CJK = /[\u4e00-\u9fff]/;
 
 describe("Chinese content overlays (phase 3a/3b)", () => {
   it("covers every compliance rule card with non-empty copy and no orphan ids", () => {
@@ -184,5 +194,59 @@ describe("Chinese content overlays (phase 3a/3b)", () => {
     expect(RULE_CARD_ZH["beijing-drone-ban"].title).toContain("无人机");
     expect(TROUBLESHOOT_ZH["alipay-root"].questionOrTitle).toContain("支付宝");
     expect(ESIM_ZH["airalo-china"].notes).toContain("Google");
+  });
+});
+
+describe("Chinese engine data overlays (phase 3f)", () => {
+  it("covers every curated visa rule note", () => {
+    expect(Object.keys(VISA_NOTES_ZH).sort()).toEqual(
+      VISA_ENTRY_RULES.map((rule) => rule.passportCountry).sort()
+    );
+    for (const rule of VISA_ENTRY_RULES) {
+      const copy = VISA_NOTES_ZH[rule.passportCountry];
+      expect(copy.length).toBeGreaterThan(0);
+      expect(CJK.test(copy)).toBe(true);
+      expect(copy).not.toBe(rule.notes);
+    }
+  });
+
+  it("covers every holiday window with a Chinese name and crowd note", () => {
+    expect(Object.keys(HOLIDAY_WINDOW_ZH).sort()).toEqual(
+      CHINESE_HOLIDAY_WINDOWS.map((window) => window.id).sort()
+    );
+    for (const window of CHINESE_HOLIDAY_WINDOWS) {
+      const copy = HOLIDAY_WINDOW_ZH[window.id];
+      expect(copy.name.length).toBeGreaterThan(0);
+      expect(copy.crowdNote.length).toBeGreaterThan(0);
+      expect(CJK.test(copy.name)).toBe(true);
+      expect(copy.name).not.toBe(window.name);
+    }
+  });
+
+  it("covers every overtourism note with note/recommendation parity", () => {
+    const cities = Object.keys(OVERTRAVEL_NOTES) as CityId[];
+    expect(Object.keys(OVERTRAVEL_ZH).sort()).toEqual([...cities].sort());
+    for (const city of cities) {
+      const copy = OVERTRAVEL_ZH[city];
+      expect(copy?.note.length ?? 0).toBeGreaterThan(0);
+      expect(copy?.recommendation.length ?? 0).toBeGreaterThan(0);
+      expect(CJK.test(copy?.note ?? "")).toBe(true);
+    }
+  });
+
+  it("covers every tax-refund exit port and the Shenzhen exit note", () => {
+    expect(Object.keys(EXIT_PORT_ZH).sort()).toEqual(EXIT_PORTS.map((port) => port.id).sort());
+    for (const port of EXIT_PORTS) {
+      const copy = EXIT_PORT_ZH[port.id];
+      expect(copy.label.length).toBeGreaterThan(0);
+      expect(copy.note.length).toBeGreaterThan(0);
+      expect(copy.label).not.toBe(port.label);
+    }
+    expect(SHENZHEN_EXIT_NOTE_ZH.length).toBeGreaterThan(0);
+    expect(SHENZHEN_EXIT_NOTE_ZH).not.toBe(SHENZHEN_EXIT_NOTE);
+    // Port names stay recognisable for travellers.
+    expect(SHENZHEN_EXIT_NOTE_ZH).toContain("罗湖");
+    expect(SHENZHEN_EXIT_NOTE_ZH).toContain("西九龙");
+    expect(CJK.test(EXIT_PORT_ZH.other_land.note)).toBe(true);
   });
 });

@@ -1,12 +1,16 @@
 /**
- * Phase 3a–3e content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet, transit guides/SOPs,\n * itinerary templates, neighbourhood picks, hospital notes and bilingual-card copy.
+ * Phase 3a–3f content overlays: Chinese copy for the static rule / pulse / FAQ records,
+ * troubleshooter trees, eSIM matrix, passport cheat-sheet, transit guides/SOPs,
+ * itinerary templates, neighbourhood picks, hospital notes and bilingual-card copy, plus
+ * the data-layer snippets quoted by the engines (visa notes, holiday windows, overtourism
+ * notes, tax-refund exit ports and the Shenzhen exit note).
  *
  * The English records in `src/data/*.ts` stay the source of truth for the data
  * contract, engines and crawler metadata. UI components opt into the overlay at
  * render time; missing ids fall back to English automatically, so a partial
  * translation can never break a page.
  */
-import type { ComplianceAlert, FaqEntry, PulseUpdate } from "../types/china-travel";
+import type { CityId, ComplianceAlert, FaqEntry, PulseUpdate } from "../types/china-travel";
 
 export interface LocalizedRuleCard {
   title: string;
@@ -988,6 +992,167 @@ export const BILINGUAL_CARD_ZH: Record<string, LocalizedBilingualCardContent> = 
     explain: "点餐前出示并指出对应过敏原；严重过敏建议让酒店也准备一张翻译说明。",
   },
 };
+
+/** Visa entry-note copy (`passportCountry` keys from `src/data/visa.ts`). */
+export const VISA_NOTES_ZH: Record<string, string> = {
+  "US":
+    "美国护照在 57 国 240 小时过境免签名单内，但不享受单方面免签入境。A→中国大陆→A 的往返不符合条件；其中一段行程必须前往第三国/地区（香港和澳门算作第三地）。",
+  "GB":
+    "英国护照享受 30 天单方面免签入境，同时也在 240 小时过境免签（TWOV）名单内。单方面免签窗口目前到 2026-12-31——在该日期之后出行前，请先确认是否已延期。",
+  "CA":
+    "加拿大护照享受 30 天单方面免签入境（窗口目前到 2026-12-31），并在 240 小时过境免签名单内。使用 TWOV 时，后续行程必须前往第三国/地区。",
+  "AU":
+    "澳大利亚在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），也在 57 国过境免签名单内。停留天数从入境次日起计算。",
+  "NZ":
+    "新西兰在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），也在 57 国过境免签名单内。",
+  "FR":
+    "法国适用中国 30 天单方面免签入境（窗口目前到 2026-12-31）。停留天数从入境次日起计算；逾期停留会被严肃处理。",
+  "DE":
+    "德国适用中国 30 天单方面免签入境（窗口目前到 2026-12-31）。停留天数从入境次日起计算。",
+  "IT": "意大利适用中国 30 天单方面免签入境（窗口目前到 2026-12-31）。",
+  "ES": "西班牙适用中国 30 天单方面免签入境（窗口目前到 2026-12-31）。",
+  "JP": "日本在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），也在 57 国过境免签名单内。",
+  "KR": "韩国在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），也在 57 国过境免签名单内。",
+  "SG":
+    "新加坡与中国有互免签证协议（普通护照 30 天），并在 240 小时过境免签名单内。该互免协议独立于目前的单方面免签名单，后者 2026-12-31 到期。",
+  "MY":
+    "马来西亚有互免签证安排（普通护照 30 天），但马来西亚不在 240 小时过境免签名单内——不要按 TWOV 的假设规划长途中国中转。",
+  "TH":
+    "泰国有互免签证安排（普通护照 30 天），但泰国不在 240 小时过境免签名单内——经中国中转不能依赖 TWOV。",
+  "BN":
+    "文莱享受无截止日期的单方面免签入境（30 天），并在 240 小时过境免签名单内。",
+  "SA":
+    "沙特阿拉伯在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），但不在 240 小时过境免签名单内。",
+  "OM":
+    "阿曼在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），但不在 240 小时过境免签名单内。",
+  "KW":
+    "科威特在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），但不在 240 小时过境免签名单内。",
+  "BH":
+    "巴林在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），但不在 240 小时过境免签名单内。",
+  "AE":
+    "阿联酋护照在 57 国 240 小时过境免签名单内（此处未收录单方面免签入境）。后续行程必须前往第三国/地区。",
+  "QA": "卡塔尔在 57 国 240 小时过境免签名单内。后续行程必须前往第三国/地区。",
+  "ID": "印度尼西亚在 57 国 240 小时过境免签名单内。后续行程必须前往第三国/地区。",
+  "VN":
+    "越南已被列入 240 小时过境免签名单（公告自 2026 年起生效）。后续行程必须前往第三国/地区。",
+  "KG":
+    "吉尔吉斯斯坦已被列入 240 小时过境免签名单（公告自 2026 年起生效）。后续行程必须前往第三国/地区。",
+  "PH":
+    "菲律宾护照不在本表收录的 240 小时过境免签名单内。不入境、停留在候机区的 24 小时直接中转仍可能可行；预订两段式行程前请与航司及国家移民管理局（NIA）确认。",
+  "IN":
+    "印度护照不在本表收录的 240 小时过境免签名单内。短时间的不入境中转仍可能可行；订票前请向 NIA 核实口岸资格。",
+  "BR":
+    "巴西在中国 30 天单方面免签名单内（窗口目前到 2026-12-31），也在 57 国 240 小时过境免签名单内。使用 TWOV 时，后续行程必须前往第三国/地区。",
+};
+
+export interface LocalizedHolidayWindow {
+  name: string;
+  crowdNote: string;
+}
+
+/** Holiday-window copy (ids from `src/data/itinerary.ts`); dates stay in the English record. */
+export const HOLIDAY_WINDOW_ZH: Record<string, LocalizedHolidayWindow> = {
+  "spring-festival-2026": {
+    name: "春节（中国农历新年）",
+    crowdNote:
+      "第一次来华旅行最糟糕的窗口：热门线路的高铁票几分钟内售罄，许多家庭餐馆和小店歇业 1–2 周，景区每天都会达到客流上限。",
+  },
+  "labour-day-2026": {
+    name: "劳动节假期",
+    crowdNote:
+      "连续五天的国内出游：提前 14 天（12306 放票窗口）预订高铁和机票，旅游城市的酒店价格预计上涨 30–100%。",
+  },
+  "national-day-2026": {
+    name: "国庆黄金周",
+    crowdNote:
+      "全年最繁忙的出行周。故宫、长城、张家界的预约与高铁票都极其紧张，机场满负荷运行。",
+  },
+  "spring-festival-2027": {
+    name: "春节（中国农历新年）",
+    crowdNote:
+      "2027 年春节是 2 月 6 日。和每年春节窗口一样，会出现票源紧张和店铺歇业。若你的日期与窗口重叠，把行程错开一周，或尽早订好所有安排。",
+  },
+  "labour-day-2027": {
+    name: "劳动节假期",
+    crowdNote: "5 月初是国内出游高峰。锁定交通前先确认国务院的最终放假安排。",
+  },
+  "national-day-2027": {
+    name: "国庆黄金周",
+    crowdNote: "和每年一样面临黄金周压力：窗口一开放就立刻预订景点和火车票。",
+  },
+};
+
+export interface LocalizedOvertravelNote {
+  note: string;
+  recommendation: string;
+}
+
+/** Overtourism copy (`CityId` keys from `OVERTRAVEL_NOTES` in `src/data/itinerary.ts`). */
+export const OVERTRAVEL_ZH: Partial<Record<CityId, LocalizedOvertravelNote>> = {
+  "yunnan": {
+    note:
+      "大理、丽江古城商业化程度很高；明信片上的样子确实存在，但滤镜掩盖了拥挤的人流和密集的纪念品店。",
+    recommendation:
+      "在丽江住一晚看建筑，然后转往沙溪、巍山或虎跳峡一带——那才是人们真正赞不绝口的版本。",
+  },
+  "chongqing": {
+    note:
+      "洪崖洞和长江索道是夜景拍照点，而不是能玩一整天的景点。人流密集，排队约 45–90 分钟。",
+    recommendation:
+      "从千厮门大桥一侧看洪崖洞，清早去坐索道，再给这座城市多留两晚，用来吃美食和体验 3D 街景。",
+  },
+  "zhangjiajie": {
+    note:
+      "百龙天梯和“阿凡达”取景地排队可达 1–2 小时；从张家界市区一日游的旅客会把大量时间耗在景区交通上。",
+    recommendation: "在武陵源住 2 晚，把公园拆成两个整天，赶第一班摆渡车进园。",
+  },
+  "harbin": {
+    note:
+      "冰雪大世界季通常从 12 月下旬开始；气温低至 −20°C 及以下。装备决定这趟旅程是梦幻还是受罪。",
+    recommendation:
+      "抵达前备好保暖内衣、防寒靴和暖手宝；搭配一座更温暖的城市，别让整趟行程都在严寒里。",
+  },
+  "sanya": {
+    note: "三亚是度假城市：海滩大多附属在酒店内，公共海滩各段品质差异很大。",
+    recommendation: "游泳选亚龙湾，图方便选大东海。不要期待这里有可步行的老城区。",
+  },
+  "beijing": {
+    note:
+      "故宫和主要博物馆需提前数天用护照号预约，周一闭馆；排队在开门前就开始了。",
+    recommendation: "日期一确定就立刻预约景点，随身携带实体护照，并把长城单独安排一天。",
+  },
+  "xian": {
+    note: "兵马俑在城外约 1 小时车程；城墙和回民街是市区内轻松可去的亮点。",
+    recommendation: "把兵马俑订在早上第一时段，西安其余时间留给美食和城墙骑行。",
+  },
+};
+
+export interface LocalizedExitPort {
+  label: string;
+  note: string;
+}
+
+/** Tax-refund exit-port copy (ids from `src/data/taxRefund.ts`). */
+export const EXIT_PORT_ZH: Record<string, LocalizedExitPort> = {
+  "mainland_airport": {
+    label: "中国大陆机场出境（如 PVG、PEK、CAN）",
+    note: "海关退税柜台位于国际出发大厅安检之前。比平时提前 30–45 分钟到达。",
+  },
+  "shenzhen_to_hk_land_or_rail": {
+    label: "深圳→香港（陆路或高铁）",
+    note:
+      "只有设有海关退税柜台的指定深圳口岸才能验货。过境前确认具体口岸——一旦进入香港，就无法再办理内地退税。",
+  },
+  "other_land": {
+    label: "其他陆路口岸",
+    note:
+      "并非所有陆路口岸都提供退税海关验核；请提前查询该口岸，或改走机场/深圳指定口岸。",
+  },
+};
+
+/** Extra guidance for the Shenzhen → Hong Kong exit path; port names stay recognisable. */
+export const SHENZHEN_EXIT_NOTE_ZH =
+  "深圳有多个边境口岸（罗湖、福田、皇岗、深圳湾、西九龙高铁）。只有海关设有退税柜台的口岸才能办理退税验核——离开内地前，请先在深圳海关网站核实口岸。";
 
 /** Type-level sanity: every overlay id must exist in the English source. */
 export type OverlayIds = {

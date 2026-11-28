@@ -12,8 +12,10 @@ import {
 import { EXIT_PORTS, SHENZHEN_EXIT_NOTE, TAX_REFUND_POLICY } from "../data/taxRefund";
 import { TROUBLESHOOT_NODES, TROUBLESHOOT_ROOTS } from "../data/troubleshoot";
 import { VISA_ENTRY_RULES } from "../data/visa";
+import { ENGINE_COPY, type EngineI18n } from "./engineI18n";
 import type {
   ChineseHolidayWindow,
+  CityId,
   ComplianceAlert,
   ComplianceCheckInput,
   ComplianceCheckResult,
@@ -40,6 +42,24 @@ const SEVERITY_ORDER: Record<ComplianceAlert["severity"], number> = {
 function intersects<T>(required: T[] | undefined, actual: T[]): boolean {
   if (!required || required.length === 0) return false;
   return required.some((item) => actual.includes(item));
+}
+
+/**
+ * Render one engine template through the injected i18n context, or return the
+ * canonical English sentence when the caller works in English (default).
+ */
+function copy(
+  i18n: EngineI18n | undefined,
+  key: string,
+  params: Record<string, string | number>,
+  english: string
+): string {
+  return i18n ? i18n.t(key, params) : english;
+}
+
+/** Localised city name when an engine i18n context is active, else the data label. */
+function cityName(i18n: EngineI18n | undefined, city: CityId): string {
+  return i18n?.cityName(city) ?? CITY_LABELS[city];
 }
 
 /** All conditions in a trigger must be satisfied; a trigger-less rule always applies. */
@@ -70,9 +90,13 @@ function findVisaRule(passportCountry: string): NationalityVisaRule | undefined 
 /**
  * Deterministic compliance check: visa-free / 240h TWOV eligibility plus every packing,
  * baggage and passport rule whose declarative trigger matches the traveller's input.
+ *
+ * Pass an `EngineI18n` context to localise the generated explanation; without it the
+ * output is the canonical English prose.
  */
 export function evaluateComplianceRules(
-  input: ComplianceCheckInput
+  input: ComplianceCheckInput,
+  i18n?: EngineI18n
 ): ComplianceCheckResult {
   const countryCode = input.passportCountry.trim().toUpperCase() || "??";
   const visaRule = findVisaRule(countryCode);
@@ -90,39 +114,74 @@ export function evaluateComplianceRules(
   const explanation: string[] = [];
   if (!visaRule) {
     explanation.push(
-      `No curated entry rule exists for ${countryCode} passports yet. Assume a visa or manual TWOV verification is required, and check the official NIA guidance before booking flights.`
+      copy(
+        i18n,
+        ENGINE_COPY.visaUnknownPassport,
+        { country: countryCode },
+        `No curated entry rule exists for ${countryCode} passports yet. Assume a visa or manual TWOV verification is required, and check the official NIA guidance before booking flights.`
+      )
     );
   } else {
     if (withinVisaFree) {
       explanation.push(
-        `${countryCode} passports currently have visa-free entry for up to ${visaFreeDays} days, and your ${days}-day stay fits inside that window.`
+        copy(
+          i18n,
+          ENGINE_COPY.visaVisaFree,
+          { country: countryCode, visaFreeDays, days },
+          `${countryCode} passports currently have visa-free entry for up to ${visaFreeDays} days, and your ${days}-day stay fits inside that window.`
+        )
       );
     }
     if (twovEligible) {
       explanation.push(
-        `Your route matches the ${twovHours}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your ${days}-day stay is inside the ${twovHours / 24}-day limit — keep the confirmed onward ticket handy.`
+        copy(
+          i18n,
+          ENGINE_COPY.visaTwov,
+          { twovHours, days, twovDays: twovHours / 24 },
+          `Your route matches the ${twovHours}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your ${days}-day stay is inside the ${twovHours / 24}-day limit — keep the confirmed onward ticket handy.`
+        )
       );
     }
     if (!withinVisaFree && !twovEligible) {
       if (returningToOrigin) {
         explanation.push(
-          "A → China → A round trips do NOT qualify for TWOV. Put a third country/region (Hong Kong and Macau count) on one leg, or apply for a visa."
+          copy(
+            i18n,
+            ENGINE_COPY.visaReturningToOrigin,
+            {},
+            "A → China → A round trips do NOT qualify for TWOV. Put a third country/region (Hong Kong and Macau count) on one leg, or apply for a visa."
+          )
         );
       } else if (days * 24 > twovHours) {
         explanation.push(
-          `Your ${days}-day stay exceeds the ${twovHours}-hour TWOV window. Shorten the trip to ${Math.floor(twovHours / 24)} days or less, or apply for a visa.`
+          copy(
+            i18n,
+            ENGINE_COPY.visaExceedsWindow,
+            { days, twovHours, twovDays: Math.floor(twovHours / 24) },
+            `Your ${days}-day stay exceeds the ${twovHours}-hour TWOV window. Shorten the trip to ${Math.floor(twovHours / 24)} days or less, or apply for a visa.`
+          )
         );
       } else if (!visaRule.twovEligible) {
         explanation.push(
-          "This passport is not on the curated TWOV list, so a 24-hour airside transit is the only no-visa option we can confirm."
+          copy(
+            i18n,
+            ENGINE_COPY.visaNotOnTwovList,
+            {},
+            "This passport is not on the curated TWOV list, so a 24-hour airside transit is the only no-visa option we can confirm."
+          )
         );
       }
     }
-    explanation.push(visaRule.notes);
+    explanation.push(i18n?.visaNote(countryCode) ?? visaRule.notes);
   }
   if (!eligible) {
     explanation.push(
-      "Treat this as “not verified” rather than “refused”: confirm eligibility with NIA and your airline before paying for flights."
+      copy(
+        i18n,
+        ENGINE_COPY.visaVerifyManually,
+        {},
+        "Treat this as “not verified” rather than “refused”: confirm eligibility with NIA and your airline before paying for flights."
+      )
     );
   }
 
@@ -132,7 +191,7 @@ export function evaluateComplianceRules(
 
   return {
     transitVisaEligible: eligible,
-    transitVisaExplanation: explanation.join(" "),
+    transitVisaExplanation: explanation.join(i18n?.sentenceSeparator ?? " "),
     alerts,
     passportChecklist: PASSPORT_SCENARIOS,
   };
@@ -179,7 +238,10 @@ const HOLIDAY_KEYWORDS: Record<
   national_day: "National Day",
 };
 
-function buildHolidayDiagnostics(input: ItineraryInput): ItineraryDiagnostic[] {
+function buildHolidayDiagnostics(
+  input: ItineraryInput,
+  i18n?: EngineI18n
+): ItineraryDiagnostic[] {
   const matched: ChineseHolidayWindow[] = [];
 
   for (const window of CHINESE_HOLIDAY_WINDOWS) {
@@ -205,20 +267,36 @@ function buildHolidayDiagnostics(input: ItineraryInput): ItineraryDiagnostic[] {
     if (!current || window.year > current.year) latestByName.set(window.name, window);
   }
 
-  return [...latestByName.values()].map((window) => ({
-    id: `holiday-${window.id}`,
-    severity: "blocker",
-    title: `Dates overlap ${window.name} ${window.year}`,
-    reason: window.crowdNote,
-    recommendation:
-      "Shift the dates if you can. Otherwise book HSR/flights the moment the 14-day window opens, reserve attractions early (Forbidden City, Great Wall, Zhangjiajie), and keep a flexible refundable hotel.",
-    lastVerified: window.lastVerified,
-    redditRef: ITINERARY_RULES_META.redditRef,
-    officialSourceUrl: window.officialSourceUrl,
-  }));
+  return [...latestByName.values()].map((window) => {
+    const localizedWindow = i18n?.holidayWindow(window.id);
+    return {
+      id: `holiday-${window.id}`,
+      severity: "blocker",
+      title: copy(
+        i18n,
+        ENGINE_COPY.itineraryHolidayTitle,
+        { name: localizedWindow?.name ?? window.name, year: window.year },
+        `Dates overlap ${window.name} ${window.year}`
+      ),
+      reason: localizedWindow?.crowdNote ?? window.crowdNote,
+      recommendation: copy(
+        i18n,
+        ENGINE_COPY.itineraryHolidayRecommendation,
+        {},
+        "Shift the dates if you can. Otherwise book HSR/flights the moment the 14-day window opens, reserve attractions early (Forbidden City, Great Wall, Zhangjiajie), and keep a flexible refundable hotel."
+      ),
+      lastVerified: window.lastVerified,
+      redditRef: ITINERARY_RULES_META.redditRef,
+      officialSourceUrl: window.officialSourceUrl,
+    };
+  });
 }
 
-function buildPaceDiagnostic(input: ItineraryInput, stops: number): ItineraryDiagnostic | null {
+function buildPaceDiagnostic(
+  input: ItineraryInput,
+  stops: number,
+  i18n?: EngineI18n
+): ItineraryDiagnostic | null {
   if (stops <= 0) return null;
   const daysPerStop = input.days / stops;
 
@@ -226,10 +304,24 @@ function buildPaceDiagnostic(input: ItineraryInput, stops: number): ItineraryDia
     return {
       id: "pace-blocker",
       severity: "blocker",
-      title: `Too many cities for ${input.days} days`,
-      reason: `Visiting ${stops} stops in ${input.days} days leaves under ${ITINERARY_PACE_RULE.hardFloorDaysPerStop} days per stop once intercity HSR/flight transfers are counted — this is a "packing, not travelling" itinerary.`,
-      recommendation:
-        "Cut the list to 1 city per 3–4 days and drop the stop you care least about. A first trip is almost always better with 3–4 cities, not 6.",
+      title: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceBlockerTitle,
+        { days: input.days },
+        `Too many cities for ${input.days} days`
+      ),
+      reason: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceBlockerReason,
+        { stops, days: input.days, hardFloor: ITINERARY_PACE_RULE.hardFloorDaysPerStop },
+        `Visiting ${stops} stops in ${input.days} days leaves under ${ITINERARY_PACE_RULE.hardFloorDaysPerStop} days per stop once intercity HSR/flight transfers are counted — this is a "packing, not travelling" itinerary.`
+      ),
+      recommendation: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceBlockerRecommendation,
+        {},
+        "Cut the list to 1 city per 3–4 days and drop the stop you care least about. A first trip is almost always better with 3–4 cities, not 6."
+      ),
       lastVerified: ITINERARY_RULES_META.lastVerified,
       redditRef: ITINERARY_RULES_META.redditRef,
     };
@@ -239,10 +331,24 @@ function buildPaceDiagnostic(input: ItineraryInput, stops: number): ItineraryDia
     return {
       id: "pace-warning",
       severity: "warning",
-      title: "Fairly aggressive pace",
-      reason: `You have ${stops} stops in ${input.days} days (about ${daysPerStop.toFixed(1)} days per stop). Every intercity transfer costs roughly half a day of checking out, stations and checking in.`,
-      recommendation:
-        "Remove one stop, or give the big cities an extra night each. If the itinerary includes Zhangjiajie or Guilin, those deserve two full days on their own.",
+      title: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceWarningTitle,
+        {},
+        "Fairly aggressive pace"
+      ),
+      reason: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceWarningReason,
+        { stops, days: input.days, daysPerStop: daysPerStop.toFixed(1) },
+        `You have ${stops} stops in ${input.days} days (about ${daysPerStop.toFixed(1)} days per stop). Every intercity transfer costs roughly half a day of checking out, stations and checking in.`
+      ),
+      recommendation: copy(
+        i18n,
+        ENGINE_COPY.itineraryPaceWarningRecommendation,
+        {},
+        "Remove one stop, or give the big cities an extra night each. If the itinerary includes Zhangjiajie or Guilin, those deserve two full days on their own."
+      ),
       lastVerified: ITINERARY_RULES_META.lastVerified,
       redditRef: ITINERARY_RULES_META.redditRef,
     };
@@ -251,21 +357,40 @@ function buildPaceDiagnostic(input: ItineraryInput, stops: number): ItineraryDia
   return null;
 }
 
-function buildFamilyWeatherDiagnostic(input: ItineraryInput): ItineraryDiagnostic | null {
+function buildFamilyWeatherDiagnostic(
+  input: ItineraryInput,
+  i18n?: EngineI18n
+): ItineraryDiagnostic | null {
   if (input.groupType !== "family_baby" || !WINTER_MONTHS.includes(input.travelMonth)) {
     return null;
   }
   const northernCities = input.cities.filter((city) => NORTHERN_CITIES.includes(city));
   if (northernCities.length === 0) return null;
 
-  const names = northernCities.map((city) => CITY_LABELS[city]).join(", ");
+  const names = northernCities
+    .map((city) => cityName(i18n, city))
+    .join(i18n?.listSeparator ?? ", ");
   return {
     id: "baby-winter-north",
     severity: "warning",
-    title: `Winter + baby + ${names}`,
-    reason: `You are travelling with an infant/toddler in winter while including ${names}. Beijing/Xi'an/Harbin/Zhangjiajie in winter mean sub-zero stretches, heavy coats and a lot of indoor time; the PRD target for a baby trip is 20–25°C and a gentle transfer rhythm.`,
-    recommendation:
-      "Swap the northern leg for the warm south (Guangzhou, Shenzhen, Hong Kong, Yunnan, Guilin/Yangshuo) or keep the northern leg to 2 nights with an indoor-friendly plan.",
+    title: copy(
+      i18n,
+      ENGINE_COPY.itineraryBabyWinterTitle,
+      { cities: names },
+      `Winter + baby + ${names}`
+    ),
+    reason: copy(
+      i18n,
+      ENGINE_COPY.itineraryBabyWinterReason,
+      { cities: names },
+      `You are travelling with an infant/toddler in winter while including ${names}. Beijing/Xi'an/Harbin/Zhangjiajie in winter mean sub-zero stretches, heavy coats and a lot of indoor time; the PRD target for a baby trip is 20–25°C and a gentle transfer rhythm.`
+    ),
+    recommendation: copy(
+      i18n,
+      ENGINE_COPY.itineraryBabyWinterRecommendation,
+      {},
+      "Swap the northern leg for the warm south (Guangzhou, Shenzhen, Hong Kong, Yunnan, Guilin/Yangshuo) or keep the northern leg to 2 nights with an indoor-friendly plan."
+    ),
     lastVerified: ITINERARY_RULES_META.lastVerified,
     redditRef: ITINERARY_RULES_META.redditRef,
   };
@@ -274,31 +399,42 @@ function buildFamilyWeatherDiagnostic(input: ItineraryInput): ItineraryDiagnosti
 /**
  * Reality-check an itinerary against holidays, pace, family/weather mismatch and
  * overtourism expectations. Returns a feasibility score plus ranked templates.
+ *
+ * Pass an `EngineI18n` context to localise the generated diagnostic prose.
  */
-export function diagnoseItinerary(input: ItineraryInput): ItineraryDiagnosisResult {
+export function diagnoseItinerary(
+  input: ItineraryInput,
+  i18n?: EngineI18n
+): ItineraryDiagnosisResult {
   const days = Math.max(1, input.days);
   const stops = input.plannedStopsCount ?? input.cities.length;
 
   const diagnostics: ItineraryDiagnostic[] = [];
 
-  const pace = buildPaceDiagnostic({ ...input, days }, stops);
+  const pace = buildPaceDiagnostic({ ...input, days }, stops, i18n);
   if (pace) diagnostics.push(pace);
 
-  const holidayDiagnostics = buildHolidayDiagnostics(input);
+  const holidayDiagnostics = buildHolidayDiagnostics(input, i18n);
   diagnostics.push(...holidayDiagnostics);
 
-  const familyWeather = buildFamilyWeatherDiagnostic(input);
+  const familyWeather = buildFamilyWeatherDiagnostic(input, i18n);
   if (familyWeather) diagnostics.push(familyWeather);
 
   for (const city of input.cities) {
     const note = OVERTRAVEL_NOTES[city];
     if (!note) continue;
+    const localizedNote = i18n?.overtravelNote(city);
     diagnostics.push({
       id: `expectation-${city}`,
       severity: note.severity,
-      title: `Expectation check: ${CITY_LABELS[city]}`,
-      reason: note.note,
-      recommendation: note.recommendation,
+      title: copy(
+        i18n,
+        ENGINE_COPY.itineraryExpectationTitle,
+        { city: cityName(i18n, city) },
+        `Expectation check: ${CITY_LABELS[city]}`
+      ),
+      reason: localizedNote?.note ?? note.note,
+      recommendation: localizedNote?.recommendation ?? note.recommendation,
       lastVerified: ITINERARY_RULES_META.lastVerified,
       redditRef: ITINERARY_RULES_META.redditRef,
     });
@@ -330,39 +466,75 @@ export function diagnoseItinerary(input: ItineraryInput): ItineraryDiagnosisResu
 /**
  * Determine departure refund and instant refund eligibility, including the
  * Shenzhen → Hong Kong exit path where port selection decides whether customs can verify.
+ *
+ * Pass an `EngineI18n` context to localise the generated steps/blockers.
  */
-export function evaluateTaxRefund(input: TaxRefundInput): TaxRefundResult {
+export function evaluateTaxRefund(
+  input: TaxRefundInput,
+  i18n?: EngineI18n
+): TaxRefundResult {
   const policy = TAX_REFUND_POLICY;
   const port = EXIT_PORTS.find((option) => option.id === input.exitPort);
+  const localizedPort = port ? i18n?.exitPort(port.id) : undefined;
   const blockers: string[] = [];
   const steps: string[] = [];
 
   const eligibleForDepartureRefund = port?.supportsTaxRefund ?? false;
 
   steps.push(
-    `Spend at least ${policy.minSpendPerStoreRmb} RMB in a single tax-refund-designated store on the same day (“Tax Free” / “退税” sign), and ask for the refund application form plus the official invoice (fapiao) using your physical passport.`
+    copy(
+      i18n,
+      ENGINE_COPY.taxRefundStepThreshold,
+      { minSpend: policy.minSpendPerStoreRmb },
+      `Spend at least ${policy.minSpendPerStoreRmb} RMB in a single tax-refund-designated store on the same day (“Tax Free” / “退税” sign), and ask for the refund application form plus the official invoice (fapiao) using your physical passport.`
+    )
   );
   steps.push(
-    "Keep the goods unused in their original packaging — customs may inspect them on departure, and opened/used items can be refused."
+    copy(
+      i18n,
+      ENGINE_COPY.taxRefundStepKeepGoods,
+      {},
+      "Keep the goods unused in their original packaging — customs may inspect them on departure, and opened/used items can be refused."
+    )
   );
   steps.push(
-    `Claim the departure refund within ${policy.departureRefundMaxDays} days of purchase. The refund is about ${policy.refundRatePct}% VAT minus a ${policy.handlingFeePct}% handling fee, so plan on roughly ${policy.refundRatePct - policy.handlingFeePct}% back.`
+    copy(
+      i18n,
+      ENGINE_COPY.taxRefundStepClaimWindow,
+      {
+        maxDays: policy.departureRefundMaxDays,
+        refundRate: policy.refundRatePct,
+        handlingFee: policy.handlingFeePct,
+        netRate: policy.refundRatePct - policy.handlingFeePct,
+      },
+      `Claim the departure refund within ${policy.departureRefundMaxDays} days of purchase. The refund is about ${policy.refundRatePct}% VAT minus a ${policy.handlingFeePct}% handling fee, so plan on roughly ${policy.refundRatePct - policy.handlingFeePct}% back.`
+    )
   );
   steps.push(
-    `Purchases in ${CITY_LABELS[input.purchaseCity]}: only participating stores issue refundable invoices — confirm before you pay.`
+    copy(
+      i18n,
+      ENGINE_COPY.taxRefundStepCityStores,
+      { city: cityName(i18n, input.purchaseCity) },
+      `Purchases in ${CITY_LABELS[input.purchaseCity]}: only participating stores issue refundable invoices — confirm before you pay.`
+    )
   );
 
   if (port) {
-    steps.push(port.note);
+    steps.push(localizedPort?.note ?? port.note);
     if (!port.supportsTaxRefund) {
       blockers.push(
-        `${port.label} does not support customs refund verification. Reroute via a mainland airport or a designated Shenzhen port, or you will lose the refund.`
+        copy(
+          i18n,
+          ENGINE_COPY.taxRefundUnsupportedPortBlocker,
+          { portLabel: localizedPort?.label ?? port.label },
+          `${port.label} does not support customs refund verification. Reroute via a mainland airport or a designated Shenzhen port, or you will lose the refund.`
+        )
       );
     }
   }
 
   if (input.exitPort === "shenzhen_to_hk_land_or_rail") {
-    steps.push(SHENZHEN_EXIT_NOTE);
+    steps.push(i18n?.shenzhenExitNote() ?? SHENZHEN_EXIT_NOTE);
   }
 
   const instantCardOk =
@@ -372,11 +544,21 @@ export function evaluateTaxRefund(input: TaxRefundInput): TaxRefundResult {
   if (input.wantsInstantRefund) {
     if (!instantCardOk) {
       blockers.push(
-        "Instant tax refund (即买即退) requires a physical credit card that can hold a pre-authorisation guarantee. Foreign cards that live only inside Alipay/WeChat often cannot act as that guarantee — confirm with the store before relying on it."
+        copy(
+          i18n,
+          ENGINE_COPY.taxRefundInstantCardBlocker,
+          {},
+          "Instant tax refund (即买即退) requires a physical credit card that can hold a pre-authorisation guarantee. Foreign cards that live only inside Alipay/WeChat often cannot act as that guarantee — confirm with the store before relying on it."
+        )
       );
     } else {
       steps.push(
-        `Instant refund pays you at the store. You must then leave mainland China within ${policy.instantRefundMaxDays} days through a designated refund port; otherwise the refunded tax is charged back to your pre-authorised card.`
+        copy(
+          i18n,
+          ENGINE_COPY.taxRefundInstantRefundStep,
+          { maxDays: policy.instantRefundMaxDays },
+          `Instant refund pays you at the store. You must then leave mainland China within ${policy.instantRefundMaxDays} days through a designated refund port; otherwise the refunded tax is charged back to your pre-authorised card.`
+        )
       );
     }
   }

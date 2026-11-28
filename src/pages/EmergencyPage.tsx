@@ -16,6 +16,7 @@ import { NEIGHBORHOODS } from "../data/stay";
 import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { EXIT_PORTS } from "../data/taxRefund";
 import { evaluateTaxRefund } from "../lib/engines";
+import { useEngineI18n } from "../lib/useEngineI18n";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type {
   BilingualCard as BilingualCardModel,
@@ -58,6 +59,7 @@ export default function EmergencyPage() {
   const { t } = useTranslation();
   const localized = useLocalizedContent();
   const { city } = useLocalizedLabels();
+  const engineI18n = useEngineI18n();
   const { trip } = useTrip();
   const [tab, setTab] = useState<TabId>("medical");
   const [hospitalCity, setHospitalCity] = useState<CityId | "all">("all");
@@ -70,13 +72,16 @@ export default function EmergencyPage() {
 
   const refund = useMemo(
     () =>
-      evaluateTaxRefund({
-        purchaseCity,
-        exitPort,
-        hasPhysicalCreditCard: hasPhysicalCard,
-        wantsInstantRefund,
-      }),
-    [purchaseCity, exitPort, hasPhysicalCard, wantsInstantRefund]
+      evaluateTaxRefund(
+        {
+          purchaseCity,
+          exitPort,
+          hasPhysicalCreditCard: hasPhysicalCard,
+          wantsInstantRefund,
+        },
+        engineI18n
+      ),
+    [purchaseCity, exitPort, hasPhysicalCard, wantsInstantRefund, engineI18n]
   );
 
   const hospitals = HOSPITALS.filter(

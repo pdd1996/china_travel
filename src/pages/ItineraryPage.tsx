@@ -6,6 +6,7 @@ import SeverityBadge from "../components/SeverityBadge";
 import { useTrip, type HolidayOption } from "../context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS } from "../data/labels";
 import { diagnoseItinerary } from "../lib/engines";
+import { useEngineI18n } from "../lib/useEngineI18n";
 import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type {
@@ -64,9 +65,13 @@ const FEASIBILITY_HINT_KEYS = {
 export default function ItineraryPage() {
   const { t } = useTranslation();
   const localized = useLocalizedContent();
+  const engineI18n = useEngineI18n();
   const { city, month, group } = useLocalizedLabels();
   const { trip, updateTrip, toggleCity, itineraryInput } = useTrip();
-  const diagnosis = useMemo(() => diagnoseItinerary(itineraryInput), [itineraryInput]);
+  const diagnosis = useMemo(
+    () => diagnoseItinerary(itineraryInput, engineI18n),
+    [itineraryInput, engineI18n]
+  );
   const config = FEASIBILITY_CONFIG[diagnosis.feasibilityScore];
   const FeasibilityIcon = config.icon;
   const cityOptions = (Object.keys(CITY_LABELS) as CityId[]).map((value) => ({
