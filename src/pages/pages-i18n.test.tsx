@@ -39,11 +39,14 @@ describe("page chrome i18n (zh-CN)", () => {
     expect(screen.getByText("你的路线与装备")).toBeTruthy();
     // Phase 3a: rule card copy is translated by record id.
     expect(screen.getByText("护照就是你的车票：带原件，不要只带照片")).toBeTruthy();
+    expect(screen.getByText("高铁进站与车站安检（护照就是车票）")).toBeTruthy();
   });
 
   it("renders the survival toolkit in Chinese", async () => {
     await renderInChinese(<SurvivalPage />);
     expect(screen.getByRole("heading", { level: 1, name: "数字生存工具包与故障排查" })).toBeTruthy();
+    expect(screen.getByText("支付宝遇到的是哪类问题？")).toBeTruthy();
+    expect(screen.getByText(/走香港\/新加坡出口的漫游配置/)).toBeTruthy();
   });
 
   it("renders the itinerary planner in Chinese", async () => {

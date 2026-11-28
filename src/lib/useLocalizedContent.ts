@@ -1,9 +1,27 @@
 import { useTranslation } from "react-i18next";
-import { FAQ_ZH, PULSE_ZH, RULE_CARD_ZH } from "../data/content-zh";
-import type { ComplianceAlert, FaqEntry, PulseUpdate } from "../types/china-travel";
+import {
+  ESIM_ZH,
+  FAQ_ZH,
+  PASSPORT_SCENARIOS_ZH,
+  PULSE_ZH,
+  RULE_CARD_ZH,
+  TROUBLESHOOT_ZH,
+} from "../data/content-zh";
+import type {
+  ComplianceAlert,
+  EsimOption,
+  FaqEntry,
+  PulseUpdate,
+  TroubleshootNode,
+} from "../types/china-travel";
+
+interface PassportChecklist {
+  mustCarryOriginal: string[];
+  photoUsuallySuffices: string[];
+}
 
 /**
- * Phase 3a content overlay hook: when the UI locale is zh-CN and a translated
+ * Phase 3a/3b content overlay hook: when the UI locale is zh-CN and a translated
  * record exists, return a copy with Chinese fields; otherwise return the English
  * record untouched (partial translations can never break a page).
  *
@@ -25,6 +43,27 @@ export function useLocalizedContent() {
     faq: (entry: FaqEntry): FaqEntry => {
       const overlay = isZh ? FAQ_ZH[entry.id] : undefined;
       return overlay ? { ...entry, ...overlay } : entry;
+    },
+    passportScenarios: (scenarios: PassportChecklist): PassportChecklist =>
+      isZh ? PASSPORT_SCENARIOS_ZH : scenarios,
+    troubleshoot: (node: TroubleshootNode): TroubleshootNode => {
+      const overlay = isZh ? TROUBLESHOOT_ZH[node.id] : undefined;
+      if (!overlay) return node;
+      return {
+        ...node,
+        questionOrTitle: overlay.questionOrTitle,
+        description: overlay.description ?? node.description,
+        options: node.options?.map((option, index) => ({
+          ...option,
+          label: overlay.options?.[index] ?? option.label,
+        })),
+        resolutionSteps: overlay.resolutionSteps ?? node.resolutionSteps,
+        fallbackTip: overlay.fallbackTip ?? node.fallbackTip,
+      };
+    },
+    esim: (option: EsimOption): EsimOption => {
+      const overlay = isZh ? ESIM_ZH[option.id] : undefined;
+      return overlay ? { ...option, ...overlay } : option;
     },
   };
 }

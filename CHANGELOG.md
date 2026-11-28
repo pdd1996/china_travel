@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] — 2026-11-28
+
+i18n content layer, phase 3b: the survival toolkit's data content is now bilingual.
+
+### Added
+
+- **Chinese copy for all 16 troubleshooter nodes** (Alipay / WeChat / eSIM / bikes & lockers / HSR food): titles, option labels, numbered resolution steps and fallback tips, with option/step length parity enforced by tests.
+- **Chinese copy for all 5 eSIM plans** (plan name + notes) and all 10 passport cheat-sheet bullets.
+- Wired into `/survival` (decision tree + eSIM matrix) and `/rules` (passport cheat-sheet); English records remain canonical and fall back automatically.
+
+### Notes
+
+- Data content still English: itinerary templates/diagnostics, transit SOPs, hospitals/neighbourhoods, visa notes and engine-generated explanations — phase 3c/3d.
+- Test count 90 → 92 (troubleshooter/eSIM/passport parity + zh rendering assertions).
+
 ## [1.5.0] — 2026-11-28
 
 i18n content layer, phase 3a: record-level Chinese overlays for the rule cards, pulse feed and long-tail FAQ.

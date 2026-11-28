@@ -1,5 +1,5 @@
 /**
- * Phase 3a content overlays: Chinese copy for the static rule / pulse / FAQ records.
+ * Phase 3a/3b content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix and the passport cheat-sheet.
  *
  * The English records in `src/data/*.ts` stay the source of truth for the data
  * contract, engines and crawler metadata. UI components opt into the overlay at
@@ -308,6 +308,208 @@ export const FAQ_ZH: Record<string, LocalizedFaqContent> = {
       "高铁站同时是安检口——带实体护照提前 40–60 分钟到。",
     ],
     action: "出发前注册并核验 12306 账号，在车站全程随身携带护照。",
+  },
+};
+
+/** Passport cheat-sheet bullets (index-aligned with `PASSPORT_SCENARIOS`). */
+export const PASSPORT_SCENARIOS_ZH = {
+  mustCarryOriginal: [
+    "高铁进站与车站安检（护照就是车票）",
+    "酒店入住登记（所有酒店都必须为外籍客人登记）",
+    "主要景点与博物馆（故宫、长城、芙蓉镇等）",
+    "天安门广场检查点及北京地铁偶发身份检查",
+    "免税店柜台与机场离境退税核验",
+    "境内航班值机（护照是外国旅客的认可证件）",
+  ],
+  photoUsuallySuffices: [
+    "普通餐饮、酒吧与街头小吃",
+    "商场购物（办理退税时除外）",
+    "非特殊安检区域的城市地铁",
+    "购买 SIM/eSIM 或交通卡充值",
+  ],
+};
+
+export interface LocalizedTroubleshootNode {
+  questionOrTitle: string;
+  description?: string;
+  options?: string[];
+  resolutionSteps?: string[];
+  fallbackTip?: string;
+}
+
+/** Troubleshooter copy (ids from `src/data/troubleshoot.ts`). */
+export const TROUBLESHOOT_ZH: Record<string, LocalizedTroubleshootNode> = {
+  "alipay-root": {
+    questionOrTitle: "支付宝遇到的是哪类问题？",
+    options: [
+      "验证码一直提示“验证失败”",
+      "外卡（Revolut / Visa / Mastercard）绑定或支付失败",
+      "护照实名认证卡住",
+    ],
+  },
+  "alipay-captcha": {
+    questionOrTitle: "修复支付宝“验证失败”验证码循环",
+    resolutionSteps: [
+      "注册或过验证码时关闭所有 VPN/代理——境外出口 IP 很容易触发反机器人失败。",
+      "从酒店 Wi-Fi 切换到移动数据，并确认手机时间设为自动。",
+      "清除支付宝 App 缓存，或出发前用第二台设备完成验证。",
+    ],
+    fallbackTip:
+      "如果出发前仍被卡住，把微信支付设为备选，并随身带 500–1,000 元现金应付第一天交通与餐饮。",
+  },
+  "alipay-card": {
+    questionOrTitle: "支付宝内绑外卡失败时怎么办",
+    resolutionSteps: [
+      "向银行确认境外中国交易未被拦截（Revolut 曾在 2026 年 10 月出现故障）。",
+      "在支付宝和微信支付里各绑一张不同发卡行的 Visa/Mastercard。",
+      "尽量把单笔付款控制在 200 元以下——支付宝/微信在该额度以下免收国际卡手续费。",
+      "若商家拒收卡片，问是否接受你扫他们的支付宝“付款码”，而不是你出示的二维码。",
+    ],
+    fallbackTip:
+      "随身带实体 Visa/Mastercard 和几百元现金；酒店前台也能帮忙叫车。",
+  },
+  "alipay-identity": {
+    questionOrTitle: "护照实名认证一直不通过",
+    resolutionSteps: [
+      "用光线均匀、无眩光的护照资料页照片——反光是最常见的被拒原因。",
+      "严格按护照打印顺序填写姓名，空格也要一致。",
+      "出发前在家完成认证；部分认证流程需要稳定的本国网络。",
+    ],
+    fallbackTip:
+      "酒店前台可协助身份核验；实体卡+现金仍是完整的支付备选。",
+  },
+  "wechat-root": {
+    questionOrTitle: "微信设置卡在哪一步？",
+    options: [
+      "注册需要已有用户扫描我的二维码",
+      "微信支付无法绑定我的外卡",
+      "实名认证要求中国身份证",
+    ],
+  },
+  "wechat-qr": {
+    questionOrTitle: "微信注册被二维码“好友辅助”卡住",
+    resolutionSteps: [
+      "请一位你现实中认识的微信用户（同事、朋友、房东）扫描你的注册二维码——这是唯一受支持的路径。",
+      "不要购买或接受付费“代扫码服务”：违反腾讯规则，双方账号都会被永久封禁。",
+      "尽量出发前注册——网络稳定时辅助流程容易得多。",
+    ],
+    fallbackTip:
+      "日常旅行并不需要微信：支付宝覆盖支付，滴滴可在支付宝内使用，酒店前台可帮忙叫车。把支付宝作为主 App。",
+  },
+  "wechat-pay": {
+    questionOrTitle: "微信支付无法绑定外卡",
+    resolutionSteps: [
+      "在微信 → 我 → 服务 → 钱包 → 银行卡中开启国际卡绑定；旧版本可能隐藏该选项。",
+      "使用 Visa/Mastercard（部分仅银联流程会拒绝 Revolut 虚拟卡）。",
+      "先完成实名认证——身份验证通过前，绑卡通常会静默失败。",
+    ],
+    fallbackTip: "支付宝对外卡更可靠。微信留给通讯，支付用支付宝。",
+  },
+  "wechat-realname": {
+    questionOrTitle: "微信验证时要求中国身份证",
+    resolutionSteps: [
+      "若可选，把验证方式切换为“护照”；部分流程默认走内地身份证路径。",
+      "开始验证前，把 App 语言与地区设为本国。",
+      "如果完全没有护照路径，可能你的 App 版本被区域锁定——从本国商店更新到最新国际版。",
+    ],
+    fallbackTip: "两周行程微信是可选项。支付宝+现金+酒店协助足以覆盖基础需求。",
+  },
+  "esim-root": {
+    questionOrTitle: "eSIM 出了什么问题？",
+    options: [
+      "即使开了 VPN，TikTok 仍无法加载",
+      "有数据，但无法在中国境内续费",
+      "落地后完全没数据",
+    ],
+  },
+  "esim-tiktok": {
+    questionOrTitle: "漫游 eSIM 上 TikTok 被屏蔽",
+    resolutionSteps: [
+      "很多中国旅行 eSIM 走香港/新加坡出口，即使绕过防火墙，TikTok 也会对这些出口 IP 施加自身区域限制。",
+      "先用 YouTube/Instagram 测试：能打开说明 eSIM 正常，问题在 TikTok 自己的区域逻辑。",
+      "尝试用本国出口的 VPN 打开 TikTok，或接受本次行程 TikTok 可能无法使用。",
+    ],
+    fallbackTip:
+      "到达前装好 VPN（中国应用商店不提供多数 VPN App），并保留另一家运营商的 eSIM 作为备份。",
+  },
+  "esim-topup": {
+    questionOrTitle: "在中国大陆境内无法再购买日票",
+    resolutionSteps: [
+      "用漫游连接打开运营商网站（不是 App）——App 内购买在中国有时受地区限制。",
+      "若运营商要求非大陆支付流程，落地前先买好所有套餐/续费。",
+      "向运营商客服聊天索要人工续费链接；很多会发直付 URL。",
+    ],
+    fallbackTip: "酒店和咖啡馆有免费 Wi-Fi；在机场用护照买本地 SIM 是可靠备选。",
+  },
+  "esim-no-data": {
+    questionOrTitle: "eSIM 有信号但落地后没数据",
+    resolutionSteps: [
+      "为 eSIM 线路开启“数据漫游”——漫游配置即使预付费也需要。",
+      "把 eSIM 设为数据线路，并关闭本国 SIM 的“允许蜂窝数据切换”。",
+      "重启手机，然后检查运营商提供的 APN 设置。",
+      "确认套餐激活窗口已开始——部分套餐首次入网才激活。",
+    ],
+    fallbackTip: "机场 Wi-Fi + 本地 SIM 柜台（需护照）是中国境内最快的解决办法。",
+  },
+  "bikes-root": {
+    questionOrTitle: "遇到的是哪种需要中国身份证的问题？",
+    options: ["共享单车要求中国身份证验证", "长期寄存/储物柜要求中国手机号"],
+  },
+  "bikes-id": {
+    questionOrTitle: "共享单车要求中国身份证验证",
+    resolutionSteps: [
+      "在支付宝内打开单车品牌小程序，寻找护照/外国人验证路径——并非所有品牌都支持。",
+      "试试酒店/青旅推荐的品牌；不同城市品牌不同。",
+      "若无品牌接受护照，使用城市公共自行车，或直接步行/地铁——市中心距离都不远。",
+    ],
+    fallbackTip: "完成支付宝身份认证后，滴滴单车和部分美团单车可在支付宝内解锁。",
+  },
+  "locker-phone": {
+    questionOrTitle: "储物柜要求中国手机号",
+    resolutionSteps: [
+      "改用有人值守的行李寄存（火车站行李寄存处、酒店礼宾部），而不是智能柜——它们接受护照。",
+      "请酒店在入住前/退房后寄存行李；几乎所有酒店对住客免费。",
+      "接受护照的第三方寄存 App 存在但各城市不同——到你抵达城市的应用商店查。",
+    ],
+    fallbackTip: "火车站有有人值守的行李寄存处；保留纸质回执并在下班前取回。",
+  },
+  "hsr-food": {
+    questionOrTitle: "给高铁座位点餐（扶手二维码）",
+    resolutionSteps: [
+      "至少在列车到达送餐站前 1.5–2 小时扫描扶手二维码——订单会提前关闭。",
+      "姓名不要带空格（JohnDoe，而不是 John Doe），否则表单会拒绝外国姓名。",
+      "通过小程序付款；餐食会在你选择的车站送到座位。",
+    ],
+    fallbackTip:
+      "一等座免费零食通常只在跨局长途车出现。上车前在车站买好饮料和零食作为备份。",
+  },
+};
+
+/** eSIM matrix copy (ids from `src/data/esim.ts`); provider/brand names stay. */
+export const ESIM_ZH: Record<string, { planName: string; notes: string }> = {
+  "trip-china-travel": {
+    planName: "“China travel”漫游 eSIM",
+    notes:
+      "走香港/新加坡出口的漫游配置：Gmail、地图、Instagram 与 YouTube 通常无需 VPN 即可使用。TikTok 因自身区域限制而不稳定。",
+  },
+  "trip-mainland-5g": {
+    planName: "“中国大陆 5G”本地套餐",
+    notes:
+      "本地网络套餐：在中国境内更便宜更快，但流量仍在防火墙内。需要 Gmail/Google/Instagram 就准备 VPN。通常可在境内加购日票。",
+  },
+  "nomad-china": {
+    planName: "中国/亚太 eSIM",
+    notes:
+      "Instagram/YouTube/Gmail 可经漫游出口使用，但 TikTok 即使开 VPN 也常提示“无网络连接”。保留第二张 eSIM 或酒店 Wi-Fi 作为备选。",
+  },
+  "airalo-china": {
+    planName: "中国 eSIM",
+    notes: "漫游配置；多数 Google 服务无需 VPN 即可加载。各省速度不同。可在境内通过 App 续费。",
+  },
+  "revolut-esim": {
+    planName: "Revolut eSIM（中国包）",
+    notes:
+      "已在用 Revolut 银行时方便，但中国漫游包并非总有货，境内续费受限。TikTok 访问不稳定。",
   },
 };
 

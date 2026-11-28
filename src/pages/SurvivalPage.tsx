@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ESIM_OPTIONS } from "../data/esim";
 import { getTroubleshootNode, getTroubleshootRootNode } from "../lib/engines";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import type { TroubleshootNode } from "../types/china-travel";
 
 const TOPICS = [
@@ -24,6 +25,7 @@ const ESIM_FILTERS = [
 
 export default function SurvivalPage() {
   const { t } = useTranslation();
+  const localized = useLocalizedContent();
   const [topic, setTopic] = useState<TroubleshootNode["topic"]>("alipay");
   const [path, setPath] = useState<string[]>([]);
   const [esimFilter, setEsimFilter] = useState<EsimFilter>("all");
@@ -31,6 +33,7 @@ export default function SurvivalPage() {
   const root = getTroubleshootRootNode(topic);
   const currentId = path.length > 0 ? path[path.length - 1] : root?.id;
   const currentNode = currentId ? getTroubleshootNode(currentId) : undefined;
+  const localizedNode = currentNode ? localized.troubleshoot(currentNode) : undefined;
 
   const esimOptions = useMemo(() => {
     return ESIM_OPTIONS.filter((option) => {
@@ -119,18 +122,18 @@ export default function SurvivalPage() {
             </div>
           ) : null}
 
-          {currentNode ? (
+          {localizedNode ? (
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <h3 className="text-base font-semibold leading-snug text-slate-900">
-                {currentNode.questionOrTitle}
+                {localizedNode.questionOrTitle}
               </h3>
-              {currentNode.description ? (
-                <p className="mt-1 text-sm text-slate-600">{currentNode.description}</p>
+              {localizedNode.description ? (
+                <p className="mt-1 text-sm text-slate-600">{localizedNode.description}</p>
               ) : null}
 
-              {currentNode.options && currentNode.options.length > 0 ? (
+              {localizedNode.options && localizedNode.options.length > 0 ? (
                 <div className="mt-3 space-y-2">
-                  {currentNode.options.map((option) => (
+                  {localizedNode.options.map((option) => (
                     <button
                       key={option.nextNodeId}
                       type="button"
@@ -147,16 +150,16 @@ export default function SurvivalPage() {
               ) : (
                 <div className="mt-3 space-y-3">
                   <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
-                    {(currentNode.resolutionSteps ?? []).map((step) => (
+                    {(localizedNode.resolutionSteps ?? []).map((step) => (
                       <li key={step}>{step}</li>
                     ))}
                   </ol>
-                  {currentNode.fallbackTip ? (
+                  {localizedNode.fallbackTip ? (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
                       <span className="font-semibold">
                         {t("survival.troubleshooter.fallbackPrefix")}
                       </span>
-                      {currentNode.fallbackTip}
+                      {localizedNode.fallbackTip}
                     </div>
                   ) : null}
                 </div>
@@ -164,9 +167,9 @@ export default function SurvivalPage() {
 
               <div className="mt-3 text-xs text-slate-500">
                 {t("survival.troubleshooter.lastVerified", {
-                  date: currentNode.lastVerified,
+                  date: localizedNode.lastVerified,
                 })}
-                {currentNode.redditRef ? ` · r/chinatravel ${currentNode.redditRef}` : ""}
+                {localizedNode.redditRef ? ` · r/chinatravel ${localizedNode.redditRef}` : ""}
               </div>
             </div>
           ) : (
@@ -225,44 +228,47 @@ export default function SurvivalPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {esimOptions.map((option) => (
-                <tr key={option.id} className="align-top">
-                  <td className="px-4 py-3">
-                    <div className="font-medium text-slate-900">{option.provider}</div>
-                    <div className="text-xs text-slate-500">{option.planName}</div>
-                    {option.officialSourceUrl ? (
-                      <a
-                        href={option.officialSourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-1 inline-block text-xs font-medium text-indigo-600 hover:underline"
-                      >
-                        {t("survival.esim.officialSite")}
-                      </a>
-                    ) : null}
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusPill
-                      positive={option.bypassesFirewall}
-                      positiveLabel={t("survival.esim.yes")}
-                      negativeLabel={t("survival.esim.no")}
-                    />
-                  </td>
-                  <td className="px-4 py-3">
-                    <TikTokPill status={option.tiktokWorks} />
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusPill
-                      positive={option.topUpInsideChina}
-                      positiveLabel={t("survival.esim.yes")}
-                      negativeLabel={t("survival.esim.limited")}
-                    />
-                  </td>
-                  <td className="px-4 py-3 text-xs leading-relaxed text-slate-600">
-                    {option.notes}
-                  </td>
-                </tr>
-              ))}
+              {esimOptions.map((option) => {
+                const item = localized.esim(option);
+                return (
+                  <tr key={option.id} className="align-top">
+                    <td className="px-4 py-3">
+                      <div className="font-medium text-slate-900">{option.provider}</div>
+                      <div className="text-xs text-slate-500">{item.planName}</div>
+                      {option.officialSourceUrl ? (
+                        <a
+                          href={option.officialSourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-block text-xs font-medium text-indigo-600 hover:underline"
+                        >
+                          {t("survival.esim.officialSite")}
+                        </a>
+                      ) : null}
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusPill
+                        positive={option.bypassesFirewall}
+                        positiveLabel={t("survival.esim.yes")}
+                        negativeLabel={t("survival.esim.no")}
+                      />
+                    </td>
+                    <td className="px-4 py-3">
+                      <TikTokPill status={option.tiktokWorks} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusPill
+                        positive={option.topUpInsideChina}
+                        positiveLabel={t("survival.esim.yes")}
+                        negativeLabel={t("survival.esim.limited")}
+                      />
+                    </td>
+                    <td className="px-4 py-3 text-xs leading-relaxed text-slate-600">
+                      {item.notes}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

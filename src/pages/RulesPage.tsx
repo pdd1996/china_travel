@@ -61,6 +61,7 @@ export default function RulesPage() {
   const nextOptions = NEXT_IDS.map((value) => ({ value, label: labels.nextRegion(value) }));
 
   const result = useMemo(() => evaluateComplianceRules(complianceInput), [complianceInput]);
+  const passportChecklist = localized.passportScenarios(result.passportChecklist);
 
   const blockerCount = result.alerts.filter((alert) => alert.severity === "blocker").length;
   const handledCount = result.alerts.filter((alert) => trip.checklist[alert.id]).length;
@@ -259,7 +260,7 @@ export default function RulesPage() {
               {t("rules.passportSheet.physical")}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
-              {result.passportChecklist.mustCarryOriginal.map((item) => (
+              {passportChecklist.mustCarryOriginal.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-indigo-400" />
                   <span>{item}</span>
@@ -273,7 +274,7 @@ export default function RulesPage() {
               {t("rules.passportSheet.photo")}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
-              {result.passportChecklist.photoUsuallySuffices.map((item) => (
+              {passportChecklist.photoUsuallySuffices.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-300" />
                   <span>{item}</span>
