@@ -66,6 +66,11 @@ describe("page chrome i18n (zh-CN)", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "国际医院、离境退税与住宿区域" })
     ).toBeTruthy();
+    // Phase 3e: hospital names/notes and bilingual-card copy are localized; the
+    // Chinese "show this to a local" text stays up on the card untouched.
+    expect(screen.getByText("北京协和医院 国际医疗部")).toBeTruthy();
+    expect(screen.getByText("带上护照、支付卡和纸巾/免洗洗手液——公立医院洗手间通常不提供洗手液。")).toBeTruthy();
+    expect(screen.getByText("带我去国际医疗部")).toBeTruthy();
     fireEvent.click(screen.getByRole("tab", { name: /住宿/ }));
     expect(screen.getByText("解放碑")).toBeTruthy();
     expect(screen.getByText("首次来渝首选，步行可达洪崖洞与长江索道")).toBeTruthy();

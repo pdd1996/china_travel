@@ -144,57 +144,60 @@ export default function EmergencyPage() {
             </div>
 
             <div className="mt-3 grid gap-3 md:grid-cols-2">
-              {hospitals.map((hospital) => (
-                <article
-                  key={hospital.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-base font-semibold leading-snug text-slate-900">
-                        {hospital.nameEn}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-slate-500">{hospital.nameZh}</p>
+              {hospitals.map((hospital) => {
+                const content = localized.hospital(hospital);
+                return (
+                  <article
+                    key={hospital.id}
+                    className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-base font-semibold leading-snug text-slate-900">
+                          {content.title}
+                        </h3>
+                        <p className="mt-0.5 text-sm text-slate-500">{content.subtitle}</p>
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+                        <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        {city(hospital.city)}
+                      </span>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
-                      <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      {city(hospital.city)}
-                    </span>
-                  </div>
 
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    <Pill>{t(`emergency.departments.${hospital.departmentType}`)}</Pill>
-                    {hospital.englishSupport ? (
-                      <Pill tone="emerald">{t("emergency.medical.englishSupport")}</Pill>
-                    ) : null}
-                  </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <Pill>{t(`emergency.departments.${hospital.departmentType}`)}</Pill>
+                      {hospital.englishSupport ? (
+                        <Pill tone="emerald">{t("emergency.medical.englishSupport")}</Pill>
+                      ) : null}
+                    </div>
 
-                  <p className="mt-2 text-sm text-slate-600">
-                    {t("emergency.medical.consultFee", { fee: hospital.estimatedConsultFeeRmb })}
-                  </p>
-                  <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                    {hospital.bringYourOwnNote}
-                  </p>
+                    <p className="mt-2 text-sm text-slate-600">
+                      {t("emergency.medical.consultFee", { fee: content.fee })}
+                    </p>
+                    <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+                      {content.note}
+                    </p>
 
-                  <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1">
-                      <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      {t("emergency.lastVerified", { date: hospital.lastVerified })}
-                    </span>
-                    {hospital.officialSourceUrl ? (
-                      <a
-                        href={hospital.officialSourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        {t("emergency.medical.officialSite")}
-                      </a>
-                    ) : null}
-                  </footer>
-                </article>
-              ))}
+                    <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1">
+                        <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        {t("emergency.lastVerified", { date: hospital.lastVerified })}
+                      </span>
+                      {hospital.officialSourceUrl ? (
+                        <a
+                          href={hospital.officialSourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          {t("emergency.medical.officialSite")}
+                        </a>
+                      ) : null}
+                    </footer>
+                  </article>
+                );
+              })}
             </div>
           </div>
 
@@ -223,14 +226,17 @@ export default function EmergencyPage() {
               </div>
             </div>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
-              {cards.map((card) => (
-                <BilingualCard
-                  key={card.id}
-                  englishTitle={card.englishTitle}
-                  englishExplain={card.englishExplain}
-                  chineseText={card.chineseText}
-                />
-              ))}
+              {cards.map((card) => {
+                const content = localized.bilingualCard(card);
+                return (
+                  <BilingualCard
+                    key={card.id}
+                    englishTitle={content.title}
+                    englishExplain={content.explain}
+                    chineseText={content.chineseText}
+                  />
+                );
+              })}
             </div>
           </div>
         </section>

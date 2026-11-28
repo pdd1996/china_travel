@@ -4,6 +4,22 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] — 2026-11-28
+
+i18n content layer, phase 3e: the emergency hub is now fully bilingual.
+
+### Added
+
+- **Chinese copy for all 9 hospitals**: Chinese hospital names, consultation-fee strings and bring-your-own notes; wired into `/emergency` (medical tab) with the English name kept as a subtitle for orientation.
+- **Chinese copy for all 11 bilingual cards**: card titles and explanations switch with the UI language, while the large `chineseText` shown to locals stays canonical Simplified Chinese (red line preserved).
+- `BilingualCard` now tags the explanation paragraph with the active language (`lang="en"` / `lang="zh-CN"`) instead of always `en`.
+- Coverage tests assert hospital/card id parity and that overlays never override `chineseText`.
+
+### Notes
+
+- Remaining: engine-generated explanations (visa-eligibility text, itinerary diagnostics, tax-refund steps) — phase 3f.
+- Test count 96 → 97.
+
 ## [1.8.0] — 2026-11-28
 
 i18n content layer, phase 3d: itinerary templates and neighbourhood picks are now bilingual.

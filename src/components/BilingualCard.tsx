@@ -18,7 +18,8 @@ export default function BilingualCard({
   englishExplain,
   chineseText,
 }: BilingualCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const explainLang = i18n.resolvedLanguage === "zh-CN" ? "zh-CN" : "en";
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -56,7 +57,7 @@ export default function BilingualCard({
           {copied ? t("card.copied") : t("card.copyChinese")}
         </button>
       </div>
-      <p lang="en" className="mt-2 text-sm leading-relaxed text-slate-600">{englishExplain}</p>
+      <p lang={explainLang} className="mt-2 text-sm leading-relaxed text-slate-600">{englishExplain}</p>
       <p lang="zh-CN" className="mt-3 break-words rounded-lg bg-slate-50 p-3 text-xl font-semibold leading-snug text-slate-900">
         {chineseText}
       </p>

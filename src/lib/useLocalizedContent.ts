@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import {
   ATTRACTION_SOP_ZH,
+  BILINGUAL_CARD_ZH,
   ESIM_ZH,
   FAQ_ZH,
+  HOSPITAL_ZH,
   ITINERARY_TEMPLATE_ZH,
   NEIGHBORHOOD_ZH,
   PASSPORT_SCENARIOS_ZH,
@@ -13,9 +15,11 @@ import {
 } from "../data/content-zh";
 import type {
   AttractionSop,
+  BilingualCard,
   ComplianceAlert,
   EsimOption,
   FaqEntry,
+  InternationalHospital,
   ItineraryTemplate,
   NeighborhoodPick,
   PulseUpdate,
@@ -97,6 +101,30 @@ export function useLocalizedContent() {
     neighborhood: (pick: NeighborhoodPick): NeighborhoodPick => {
       const overlay = isZh ? NEIGHBORHOOD_ZH[pick.id] : undefined;
       return overlay ? { ...pick, ...overlay } : pick;
+    },
+    hospital: (hospital: InternationalHospital) => {
+      const overlay = isZh ? HOSPITAL_ZH[hospital.id] : undefined;
+      return overlay
+        ? {
+            title: overlay.name,
+            subtitle: hospital.nameEn,
+            fee: overlay.estimatedConsultFeeRmb,
+            note: overlay.bringYourOwnNote,
+          }
+        : {
+            title: hospital.nameEn,
+            subtitle: hospital.nameZh,
+            fee: hospital.estimatedConsultFeeRmb,
+            note: hospital.bringYourOwnNote,
+          };
+    },
+    bilingualCard: (card: BilingualCard) => {
+      const overlay = isZh ? BILINGUAL_CARD_ZH[card.id] : undefined;
+      return {
+        title: overlay?.title ?? card.englishTitle,
+        explain: overlay?.explain ?? card.englishExplain,
+        chineseText: card.chineseText,
+      };
     },
   };
 }

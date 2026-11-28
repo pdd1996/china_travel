@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { COMPLIANCE_ALERTS, PASSPORT_SCENARIOS } from "./compliance";
 import {
   ATTRACTION_SOP_ZH,
+  BILINGUAL_CARD_ZH,
   ESIM_ZH,
   FAQ_ZH,
+  HOSPITAL_ZH,
   ITINERARY_TEMPLATE_ZH,
   NEIGHBORHOOD_ZH,
   PASSPORT_SCENARIOS_ZH,
@@ -12,6 +14,7 @@ import {
   TRANSFER_GUIDE_ZH,
   TROUBLESHOOT_ZH,
 } from "./content-zh";
+import { BILINGUAL_CARDS, HOSPITALS } from "./emergency";
 import { ESIM_OPTIONS } from "./esim";
 import { FAQ_ENTRIES } from "./faq";
 import { ITINERARY_TEMPLATES } from "./itinerary";
@@ -150,6 +153,28 @@ describe("Chinese content overlays (phase 3a/3b)", () => {
       expect(copy.terrainOrTransitNote.length).toBeGreaterThan(0);
       expect(copy.foreignerCheckInTip.length).toBeGreaterThan(0);
       expect(copy.bestFor).toHaveLength(pick.bestFor.length);
+    }
+  });
+
+  it("covers every hospital and bilingual card, keeping Chinese card text canonical", () => {
+    expect(Object.keys(HOSPITAL_ZH).sort()).toEqual(HOSPITALS.map((hospital) => hospital.id).sort());
+    for (const hospital of HOSPITALS) {
+      const copy = HOSPITAL_ZH[hospital.id];
+      expect(copy.name.length).toBeGreaterThan(0);
+      expect(copy.estimatedConsultFeeRmb.length).toBeGreaterThan(0);
+      expect(copy.bringYourOwnNote.length).toBeGreaterThan(0);
+    }
+
+    expect(Object.keys(BILINGUAL_CARD_ZH).sort()).toEqual(
+      BILINGUAL_CARDS.map((card) => card.id).sort()
+    );
+    for (const card of BILINGUAL_CARDS) {
+      const copy = BILINGUAL_CARD_ZH[card.id];
+      expect(copy.title.length).toBeGreaterThan(0);
+      expect(copy.explain.length).toBeGreaterThan(0);
+      // The Chinese "show this to a local" text is never translated or overridden.
+      expect(Object.keys(copy)).not.toContain("chineseText");
+      expect(card.chineseText.length).toBeGreaterThan(0);
     }
   });
 

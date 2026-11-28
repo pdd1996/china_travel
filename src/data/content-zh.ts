@@ -1,5 +1,5 @@
 /**
- * Phase 3a–3d content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet, transit guides/SOPs,\n * itinerary templates and neighbourhood picks.
+ * Phase 3a–3e content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet, transit guides/SOPs,\n * itinerary templates, neighbourhood picks, hospital notes and bilingual-card copy.
  *
  * The English records in `src/data/*.ts` stay the source of truth for the data
  * contract, engines and crawler metadata. UI components opt into the overlay at
@@ -874,6 +874,118 @@ export const NEIGHBORHOOD_ZH: Record<string, LocalizedNeighborhood> = {
     terrainOrTransitNote:
       "平坦居中；2 号线钟楼站。兵马俑在城外约 1 小时车程——尽量早出发。",
     foreignerCheckInTip: "钟楼周边酒店熟悉外国游客；回民街夜里很吵。",
+  },
+};
+
+export interface LocalizedHospitalContent {
+  name: string;
+  estimatedConsultFeeRmb: string;
+  bringYourOwnNote: string;
+}
+
+export interface LocalizedBilingualCardContent {
+  title: string;
+  explain: string;
+}
+
+/** Hospital copy (ids from `src/data/emergency.ts`); `name` is the Chinese hospital name. */
+export const HOSPITAL_ZH: Record<string, LocalizedHospitalContent> = {
+  "beijing-pumch-ims": {
+    name: "北京协和医院 国际医疗部",
+    estimatedConsultFeeRmb: "300–800 元（自费）",
+    bringYourOwnNote:
+      "带上护照、支付卡和纸巾/免洗洗手液——公立医院洗手间通常不提供洗手液。",
+  },
+  "beijing-united-family": {
+    name: "北京和睦家医院",
+    estimatedConsultFeeRmb: "800–1,500 元（保险直付友好）",
+    bringYourOwnNote:
+      "私立国际医院：提前电话/微信预约，带护照和保险卡以便直付。",
+  },
+  "shanghai-huashan-imc": {
+    name: "复旦大学附属华山医院 国际医疗中心",
+    estimatedConsultFeeRmb: "300–800 元（自费）",
+    bringYourOwnNote: "国际中心有英语工作人员；带护照及既往病历或药盒。",
+  },
+  "shanghai-united-family": {
+    name: "上海和睦家医院",
+    estimatedConsultFeeRmb: "800–1,500 元（保险直付友好）",
+    bringYourOwnNote: "24 小时国际标准急诊；带护照和保险信息。",
+  },
+  "guangzhou-sysu-first": {
+    name: "中山大学附属第一医院 国际医疗部",
+    estimatedConsultFeeRmb: "250–600 元（自费）",
+    bringYourOwnNote:
+      "带护照，直接到国际医疗部前台要求英语分诊，不要排普通队。",
+  },
+  "shenzhen-hku-szh": {
+    name: "香港大学深圳医院",
+    estimatedConsultFeeRmb: "200–500 元（自费）",
+    bringYourOwnNote: "港式管理的公立医院，英语支持强；带护照和既往处方。",
+  },
+  "chengdu-westchina-imc": {
+    name: "四川大学华西医院 国际医疗中心",
+    estimatedConsultFeeRmb: "250–600 元（自费）",
+    bringYourOwnNote: "中国最大医院之一；直接去国际中心，避免在主楼里迷路。",
+  },
+  "chongqing-medical-university-first": {
+    name: "重庆医科大学附属第一医院 国际医疗部",
+    estimatedConsultFeeRmb: "250–600 元（自费）",
+    bringYourOwnNote: "地形多坡：打车到医院门口；国际医疗部会帮你办挂号。",
+  },
+  "sanya-pla-intl": {
+    name: "解放军总医院海南医院（国际医疗部）",
+    estimatedConsultFeeRmb: "200–500 元（自费）",
+    bringYourOwnNote:
+      "随身带纸巾和免洗洗手液；中国公立急诊洗手间通常不提供洗手液。",
+  },
+};
+
+/** Bilingual-card copy (ids from `src/data/emergency.ts`); chineseText stays canonical. */
+export const BILINGUAL_CARD_ZH: Record<string, LocalizedBilingualCardContent> = {
+  "card-intl-hospital": {
+    title: "带我去国际医疗部",
+    explain: "出示给出租车/滴滴司机或医院分诊台，直接去国际部，不用排普通急诊。",
+  },
+  "card-emergency-call": {
+    title: "请帮我拨打 120 急救电话",
+    explain: "不会中文、需要紧急帮助时，出示给酒店员工或路人。",
+  },
+  "card-pharmacy": {
+    title: "药店：我需要肠胃药 / 退烧药",
+    explain: "在药店或医院药房柜台出示，并指出需要的症状。",
+  },
+  "card-taxi-hotel": {
+    title: "带我去这家酒店",
+    explain: "与酒店中文地址一起出示；司机可直接读目的地。",
+  },
+  "card-taxi-hsr": {
+    title: "请带我去高铁站，我赶时间",
+    explain: "赶高铁时使用；车站名可通过酒店地址行用中文说明。",
+  },
+  "card-dietary": {
+    title: "请不要辣、不要香菜",
+    explain: "点餐时出示——避开川渝最常见的两个“惊喜”。",
+  },
+  "card-tax-refund": {
+    title: "申请离境退税单",
+    explain: "在参与退税的柜台出示并带上实体护照，领取退税申请单和发票。",
+  },
+  "card-invoice": {
+    title: "请为这笔消费开发票",
+    explain: "申请退税需要正式发票（发票）；到商店服务台索取。",
+  },
+  "card-lost-passport": {
+    title: "我需要护照丢失报案证明",
+    explain: "在派出所出示——使馆/领馆补办旅行证件前需要报案证明。",
+  },
+  "card-dropoff-entrance": {
+    title: "请把我送到车站/机场进站口，不要路边放下",
+    explain: "有些司机会在大站或机场提前停车；想被送到真正入口时出示。",
+  },
+  "card-food-allergy": {
+    title: "我食物过敏——不要花生 / 海鲜 / 牛奶",
+    explain: "点餐前出示并指出对应过敏原；严重过敏建议让酒店也准备一张翻译说明。",
   },
 };
 
