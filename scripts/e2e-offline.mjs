@@ -12,7 +12,7 @@
  *     bilingual emergency cards;
  *   - no console errors throughout.
  *
- * Usage: npm run build && npm run e2e:offline   (E2E_PORT / CHROME_PATH override)
+ * Usage: npm run build && npm run e2e:offline   (E2E_PORT / E2E_BASE_PATH / CHROME_PATH override)
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -22,7 +22,22 @@ import puppeteer from "puppeteer-core";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.E2E_PORT ?? 4174);
-const BASE = `http://127.0.0.1:${PORT}`;
+const SERVER = `http://127.0.0.1:${PORT}`;
+
+/**
+ * Mirror `vite.config.ts#resolveBase`: GitHub Actions project pages are served
+ * under `/<repo>/`, everything else uses the root base. E2E_BASE_PATH overrides.
+ */
+function resolveBasePath() {
+  const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+  const runningInActions = process.env.GITHUB_ACTIONS === "true";
+  if (!runningInActions || !repoName || repoName.endsWith(".github.io")) return "/";
+  return `/${repoName}/`;
+}
+
+const BASE_PATH = process.env.E2E_BASE_PATH ?? resolveBasePath();
+const BASE = `${SERVER}${BASE_PATH === "/" ? "" : BASE_PATH.replace(/\/$/, "")}`;
+const CACHE_BASE = BASE_PATH === "/" ? "" : BASE_PATH.replace(/\/$/, "");
 const ROUTES = [
   { path: "/", h1: "Pre-Flight & On-Ground Cockpit" },
   { path: "/pulse", h1: "Recent pitfalls & rule updates" },
@@ -140,8 +155,8 @@ async function main() {
       return { status: response.status, json: await response.json() };
     });
     record(manifest?.status === 200, "web manifest fetchable");
-    record(manifest?.json?.start_url === "/", "manifest start_url is /", manifest?.json?.start_url);
-    record(manifest?.json?.scope === "/", "manifest scope is /", manifest?.json?.scope);
+    record(manifest?.json?.start_url === BASE_PATH, `manifest start_url is ${BASE_PATH}`, manifest?.json?.start_url);
+    record(manifest?.json?.scope === BASE_PATH, `manifest scope is ${BASE_PATH}`, manifest?.json?.scope);
     record((manifest?.json?.icons ?? []).length === 3, "manifest ships the 3-icon set");
     const themeColor = await page
       .$eval('meta[name="theme-color"]', (element) => element.content)
@@ -161,7 +176,10 @@ async function main() {
       }
       return urls;
     });
-    const has = (pattern) => cache.some((url) => pattern.test(url));
+    const has = (pattern) =>
+      cache.some((url) =>
+        pattern.test(CACHE_BASE && url.startsWith(CACHE_BASE) ? url.slice(CACHE_BASE.length) || "/" : url)
+      );
     record(has(/^\/index\.html$/), "app shell precached");
     record(has(/\/assets\/locale-en-[^/]+\.js$/), "EN locale pack precached");
     record(has(/\/assets\/locale-zh-CN-[^/]+\.js$/), "zh-CN locale pack precached");

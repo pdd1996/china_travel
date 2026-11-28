@@ -18,6 +18,10 @@ Maintenance release: GitHub Actions upgraded to current majors and a monthly rul
 - GitHub Actions upgraded: `actions/checkout` 4 → **7**, `actions/setup-node` 4 → **7**, `actions/upload-pages-artifact` 3 → **5**, `actions/deploy-pages` 4 → **5** — removes the Node 20 deprecation warnings from CI/deploy runs.
 - Workflow comments corrected to the current eight offline routes.
 
+### Fixed
+
+- `npm run e2e:offline` now mirrors `vite.config.ts`'s base derivation (`GITHUB_ACTIONS` → `/<repo>/`), so the offline gate passes on GitHub-hosted CI for project-page builds and locally for the root base (`E2E_BASE_PATH` override available). Manifest/cache/route assertions are base-aware.
+
 ## [1.3.0] — 2026-11-27
 
 i18n content layer, phase 2: every page's UI chrome now switches between English and 简体中文.
