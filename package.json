@@ -1,7 +1,7 @@
 {
   "name": "china-travel-copilot",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:pwa": "node scripts/verify-pwa.mjs",
-    "e2e:offline": "node scripts/e2e-offline.mjs"
+    "e2e:offline": "node scripts/e2e-offline.mjs",
+    "review:reminder": "node scripts/rule-review-reminder.mjs"
   },
   "dependencies": {
     "i18next": "^27.2.9",

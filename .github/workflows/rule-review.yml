@@ -1,0 +1,34 @@
+name: Rule review reminder
+
+on:
+  schedule:
+    # 03:00 UTC on the 1st of every month (11:00 Beijing time).
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Optional YYYY-MM-DD clock override (testing only)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  reminder:
+    name: Freshness check & reminder issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check rule freshness and open/update reminder
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RULE_REVIEW_TODAY: ${{ inputs.today }}
+        run: node scripts/rule-review-reminder.mjs --open-issue

@@ -4,6 +4,20 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-11-28
+
+Maintenance release: GitHub Actions upgraded to current majors and a monthly rule-review reminder automated.
+
+### Added
+
+- **Monthly rule-review reminder** (`scripts/rule-review-reminder.mjs` + `.github/workflows/rule-review.yml`): runs on the 1st of each month (and on demand), reads `DATASET_LAST_VERIFIED`, flags datasets at ≥90 / ≥180 days, watches hard policy expiries (the 48-country visa-free window on 2026-12-31, Russia's window on 2027-12-31) and opens/updates a `[Rule review]` GitHub issue with a checklist when action is due.
+- `npm run review:reminder` for local runs (`--json`, `--dry-run` supported); SOP §6 documents the loop.
+
+### Changed
+
+- GitHub Actions upgraded: `actions/checkout` 4 → **7**, `actions/setup-node` 4 → **7**, `actions/upload-pages-artifact` 3 → **5**, `actions/deploy-pages` 4 → **5** — removes the Node 20 deprecation warnings from CI/deploy runs.
+- Workflow comments corrected to the current eight offline routes.
+
 ## [1.3.0] — 2026-11-27
 
 i18n content layer, phase 2: every page's UI chrome now switches between English and 简体中文.

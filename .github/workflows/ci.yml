@@ -16,9 +16,9 @@ jobs:
     name: Typecheck, test & build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -40,6 +40,6 @@ jobs:
         run: npm run verify:pwa
 
       # Headless Chrome (preinstalled on ubuntu-latest) drives the built site:
-      # SW takeover + all seven routes render with the network disabled.
+      # SW takeover + all eight routes render with the network disabled.
       - name: Offline PWA E2E
         run: npm run e2e:offline
