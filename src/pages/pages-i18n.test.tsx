@@ -37,6 +37,8 @@ describe("page chrome i18n (zh-CN)", () => {
     await renderInChinese(<RulesPage />);
     expect(screen.getByRole("heading", { level: 1, name: "合规、过境签证与行李雷达" })).toBeTruthy();
     expect(screen.getByText("你的路线与装备")).toBeTruthy();
+    // Phase 3a: rule card copy is translated by record id.
+    expect(screen.getByText("护照就是你的车票：带原件，不要只带照片")).toBeTruthy();
   });
 
   it("renders the survival toolkit in Chinese", async () => {
@@ -64,10 +66,12 @@ describe("page chrome i18n (zh-CN)", () => {
   it("renders the pulse feed in Chinese", async () => {
     await renderInChinese(<PulsePage />);
     expect(screen.getByRole("heading", { level: 1, name: "近期踩坑与规则更新" })).toBeTruthy();
+    expect(screen.getByText("北京无人机新规收紧：持有、存放和过境也禁止")).toBeTruthy();
   });
 
   it("renders the long-tail FAQ in Chinese", async () => {
     await renderInChinese(<FaqPage />);
     expect(screen.getByRole("heading", { level: 1, name: "长尾问答与文化小工具" })).toBeTruthy();
+    expect(screen.getByText("在中国买小米手机带回本国用，值得吗？")).toBeTruthy();
   });
 });

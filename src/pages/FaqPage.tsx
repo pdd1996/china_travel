@@ -19,6 +19,7 @@ import JsonLd from "../components/JsonLd";
 import { FAQ_CATEGORIES, FAQ_ENTRIES } from "../data/faq";
 import { PULSE_REPORT_URL } from "../data/pulse";
 import { getFreshness } from "../lib/freshness";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import type { FaqCategory, FaqEntry } from "../types/china-travel";
 
 const CATEGORY_ICONS: Record<FaqCategory, LucideIcon> = {
@@ -183,6 +184,8 @@ function FilterChip({
 
 function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
   const { t } = useTranslation();
+  const localized = useLocalizedContent();
+  const content = localized.faq(entry);
   const Icon = CATEGORY_ICONS[entry.category];
   const freshness = getFreshness(entry.lastVerified, now);
   const ago =
@@ -212,12 +215,12 @@ function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
       </div>
 
       <h2 className="mt-2 text-base font-semibold leading-snug text-slate-900">
-        {entry.question}
+        {content.question}
       </h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{entry.answer}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{content.answer}</p>
 
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
-        {entry.details.map((detail) => (
+        {content.details.map((detail) => (
           <li key={detail}>{detail}</li>
         ))}
       </ul>
@@ -227,7 +230,7 @@ function FaqCard({ entry, now }: { entry: FaqEntry; now: Date }) {
           <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
             {t("common.whatToDo")}
           </div>
-          <p className="mt-1 text-sm text-slate-800">{entry.action}</p>
+          <p className="mt-1 text-sm text-slate-800">{content.action}</p>
         </div>
       ) : null}
 

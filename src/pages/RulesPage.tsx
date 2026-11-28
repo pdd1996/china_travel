@@ -13,6 +13,7 @@ import {
 } from "../data/labels";
 import { evaluateComplianceRules } from "../lib/engines";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import type {
   CityId,
   ComplianceCheckInput,
@@ -39,6 +40,7 @@ const NIA_URL = "https://www.nia.gov.cn/";
 export default function RulesPage() {
   const { t } = useTranslation();
   const labels = useLocalizedLabels();
+  const localized = useLocalizedContent();
   const {
     trip,
     updateTrip,
@@ -231,16 +233,19 @@ export default function RulesPage() {
           </span>
         </div>
 
-        {result.alerts.map((alert) => (
-          <RuleCard
-            key={alert.id}
-            {...alert}
-            acknowledged={Boolean(trip.checklist[alert.id])}
-            onToggleAcknowledged={() =>
-              setChecklistItem(alert.id, !trip.checklist[alert.id])
-            }
-          />
-        ))}
+        {result.alerts.map((alert) => {
+          const card = localized.rule(alert);
+          return (
+            <RuleCard
+              key={alert.id}
+              {...card}
+              acknowledged={Boolean(trip.checklist[alert.id])}
+              onToggleAcknowledged={() =>
+                setChecklistItem(alert.id, !trip.checklist[alert.id])
+              }
+            />
+          );
+        })}
       </section>
 
       <section>

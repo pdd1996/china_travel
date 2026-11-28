@@ -18,6 +18,7 @@ import { useTrip } from "../context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS } from "../data/labels";
 import { PULSE_UPDATES } from "../data/pulse";
 import { diagnoseItinerary, evaluateComplianceRules } from "../lib/engines";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type { CityId, TravelGroupType } from "../types/china-travel";
 
@@ -28,6 +29,7 @@ const LATEST_UPDATES = [...PULSE_UPDATES]
 export default function HomePage() {
   const { t } = useTranslation();
   const labels = useLocalizedLabels();
+  const localized = useLocalizedContent();
   const cityOptions = (Object.keys(CITY_LABELS) as CityId[]).map((value) => ({
     value,
     label: labels.city(value),
@@ -166,23 +168,26 @@ export default function HomePage() {
         </div>
         <RuleFreshnessNotice className="mt-3" />
         <ul className="mt-3 grid gap-2 sm:grid-cols-3">
-          {LATEST_UPDATES.map((update) => (
-            <li key={update.id}>
-              <Link
-                to="/pulse"
-                className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-shadow hover:shadow-md"
-              >
-                <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-                  <time dateTime={update.date}>{update.date}</time>
-                  <span aria-hidden="true">·</span>
-                  <span>{update.city ? labels.city(update.city) : t("common.nationwide")}</span>
-                </span>
-                <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-slate-900">
-                  {update.title}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {LATEST_UPDATES.map((update) => {
+            const item = localized.pulse(update);
+            return (
+              <li key={update.id}>
+                <Link
+                  to="/pulse"
+                  className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                    <time dateTime={update.date}>{update.date}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{update.city ? labels.city(update.city) : t("common.nationwide")}</span>
+                  </span>
+                  <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-slate-900">
+                    {item.title}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

@@ -13,6 +13,7 @@ import RuleFreshnessNotice from "../components/RuleFreshnessNotice";
 import SeverityBadge from "../components/SeverityBadge";
 import { PULSE_CATEGORIES, PULSE_REPORT_URL, PULSE_UPDATES } from "../data/pulse";
 import { getFreshness } from "../lib/freshness";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type { PulseCategory, PulseUpdate } from "../types/china-travel";
 
@@ -160,6 +161,8 @@ function FilterChip({
 function PulseCard({ update }: { update: PulseUpdate }) {
   const { t } = useTranslation();
   const { city } = useLocalizedLabels();
+  const localized = useLocalizedContent();
+  const content = localized.pulse(update);
   const verified = getFreshness(update.lastVerified);
   const ago =
     verified.days <= 0
@@ -179,14 +182,14 @@ function PulseCard({ update }: { update: PulseUpdate }) {
         <SeverityBadge severity={update.severity} className="ml-auto" />
       </div>
 
-      <h3 className="mt-2 text-base font-semibold leading-snug text-slate-900">{update.title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{update.summary}</p>
+      <h3 className="mt-2 text-base font-semibold leading-snug text-slate-900">{content.title}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{content.summary}</p>
 
       <div className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
           {t("common.whatToDo")}
         </div>
-        <p className="mt-1 text-sm text-slate-800">{update.action}</p>
+        <p className="mt-1 text-sm text-slate-800">{content.action}</p>
       </div>
 
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">

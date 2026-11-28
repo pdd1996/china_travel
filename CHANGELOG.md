@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-11-28
+
+i18n content layer, phase 3a: record-level Chinese overlays for the rule cards, pulse feed and long-tail FAQ.
+
+### Added
+
+- **Content overlay architecture** (`src/data/content-zh.ts` + `src/lib/useLocalizedContent.ts`): English records stay canonical (engines, JSON-LD, tests); the UI swaps in Chinese copy by record id when the locale is zh-CN, falling back to English for any record without an overlay.
+- **Chinese copy for 32 records**: all 9 compliance rule cards (title/summary/action), all 13 pulse entries (title/summary/action) and all 10 FAQ entries (question/answer/details/action).
+- **Coverage tests** (`src/data/content-zh.test.ts`): every source id has non-empty Chinese copy, no orphan ids, FAQ detail-list length parity; zh page tests assert the translated rules/pulse/FAQ content renders.
+
+### Notes
+
+- Pages wired so far: `/rules` rule cards, `/pulse` feed, cockpit "latest updates", `/faq` cards. The FAQ JSON-LD stays English for crawlers by design.
+- Remaining data content (visa notes, troubleshooter trees, eSIM matrix, itinerary templates/diagnostics, transit SOPs, hospitals/neighbourhoods) is phase 3b; engines' generated explanations remain English.
+
 ## [1.4.0] — 2026-11-28
 
 Maintenance release: GitHub Actions upgraded to current majors and a monthly rule-review reminder automated.
