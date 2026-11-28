@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] — 2026-11-28
+
+i18n content layer, phase 3c: transit content is now bilingual.
+
+### Added
+
+- **Chinese copy for all 4 hub-transfer guides** (Guangzhou Baiyun→North Station, HKIA SkyPier→Shekou, PVG→downtown, Guilin→Yangshuo): hub names, numbered steps and common pitfalls, with step/pitfall parity enforced by tests.
+- **Chinese copy for all 4 attraction SOPs** (Mutianyu, Zhangjiajie/Wulingyuan, Yangshuo/Li River, Forbidden City): attraction names, booking rules, transport options (mode/cost/pros/cons) and pro tips; option/tip length parity enforced.
+- Wired into `/transit`; English records stay canonical and fall back automatically.
+
+### Notes
+
+- Still English: itinerary templates, emergency hospitals/neighbourhoods, stay data, and engine-generated explanations (phase 3d/3e).
+- Test count 92 → 94.
+
 ## [1.6.0] — 2026-11-28
 
 i18n content layer, phase 3b: the survival toolkit's data content is now bilingual.

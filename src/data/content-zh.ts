@@ -1,5 +1,5 @@
 /**
- * Phase 3a/3b content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix and the passport cheat-sheet.
+ * Phase 3a/3b/3c content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet and transit guides/SOPs.
  *
  * The English records in `src/data/*.ts` stay the source of truth for the data
  * contract, engines and crawler metadata. UI components opt into the overlay at
@@ -510,6 +510,194 @@ export const ESIM_ZH: Record<string, { planName: string; notes: string }> = {
     planName: "Revolut eSIM（中国包）",
     notes:
       "已在用 Revolut 银行时方便，但中国漫游包并非总有货，境内续费受限。TikTok 访问不稳定。",
+  },
+};
+
+export interface LocalizedTransferGuide {
+  fromHub: string;
+  toHub: string;
+  steps: string[];
+  commonPitfalls: string[];
+}
+
+export interface LocalizedAttractionSop {
+  attractionName: string;
+  bookingRule: string;
+  transportOptions: {
+    mode: string;
+    estimatedCostRmb: string;
+    pros: string;
+    cons: string;
+  }[];
+  proTips: string[];
+}
+
+/** Hub-transfer copy (ids from `src/data/transit.ts`). */
+export const TRANSFER_GUIDE_ZH: Record<string, LocalizedTransferGuide> = {
+  "guangzhou-baiyun-to-north-station": {
+    fromHub: "广州白云机场（CAN）",
+    toHub: "广州北站（高铁）",
+    steps: [
+      "落地、过边检、取行李——国际到达在白云机场预留 60–90 分钟。",
+      "从机场南坐地铁 3 号线到嘉禾望岗，换 2 号线到广州北站（门到站台约 60–70 分钟）。",
+      "预留 30 分钟过车站安检并找站台；高铁闸机开车前 5 分钟关闭。",
+    ],
+    commonPitfalls: [
+      "若航班延误，3.5 小时衔接（落地到发车）会很紧：仅边检就可能花一小时。",
+      "广州北站不是广州南站——去武汉/长沙的大部分长途高铁从南站发车。",
+      "机场打车遇堵可能 40–70 分钟；地铁往往更快、更可预测。",
+    ],
+  },
+  "hkia-skypier-shekou": {
+    fromHub: "香港国际机场（HKIA）海天客运码头",
+    toHub: "深圳蛇口邮轮中心",
+    steps: [
+      "抵达后先找海天码头渡轮柜台（在边检之前）——渡轮是独立的中转通道。",
+      "在线或到海天码头柜台购票；出示护照和后续行程凭证。",
+      "渡轮约 30 分钟到蛇口；蛇口入境很快，但末班船在傍晚较早时段。",
+    ],
+    commonPitfalls: [
+      "部分船班难以搜到，因为该航线作为“中转”产品而非普通渡轮销售——搜索“HKIA SkyPier to Shekou”。",
+      "船班稀疏；长途航班延误后不要指望赶上末班船。",
+      "托运行李：值机时确认行李是否直挂到渡轮，否则需在香港提取。",
+    ],
+  },
+  "pudong-line2-peak": {
+    fromHub: "上海浦东机场（PVG）",
+    toHub: "上海市区（2 号线）",
+    steps: [
+      "国际到达在浦东机场的边检+行李通常需 45–75 分钟。",
+      "地铁 2 号线从浦东机场到市区，但需在广兰路换乘；非高峰时段便宜且可预测。",
+      "行李多时，机场磁悬浮到龙阳路再换 2 号线更快，但仍要上下楼梯和换乘。",
+    ],
+    commonPitfalls: [
+      "16:50 落地正好撞上 17:30–19:00 高峰：2 号线车厢很挤，拖 28 英寸箱子穿人群很痛苦。",
+      "2 号线没有行李架；若带两个大箱，考虑 19:30 后再走或打车。",
+      "磁悬浮约 21:40 停运——深夜到达不要依赖它。",
+    ],
+  },
+  "guilin-station-to-yangshuo": {
+    fromHub: "桂林站 / 桂林北站",
+    toHub: "阳朔",
+    steps: [
+      "从桂林北站打车（约 1 小时，120–180 元）或到汽车站坐直达旅游大巴。",
+      "阳朔高铁站其实在阳朔县城外约 40 分钟车程——从车站再换接驳车或打车需 25–40 分钟。",
+      "若订漓江游船，确认是从桂林出发（顺流 4 小时到阳朔）还是从阳朔出发。",
+    ],
+    commonPitfalls: [
+      "阳朔高铁站离县城很远，不要订过紧的后续衔接。",
+      "游船+高铁组合听起来高效，但游船靠泊在阳朔县城，不在高铁站。",
+      "大巴收班比你预期早；天黑后到达请提前安排住宿接站。",
+    ],
+  },
+};
+
+/** Attraction SOP copy (ids from `src/data/transit.ts`); prices keep the RMB numbers. */
+export const ATTRACTION_SOP_ZH: Record<string, LocalizedAttractionSop> = {
+  "mutianyu-sop": {
+    attractionName: "慕田峪长城",
+    bookingRule: "提前用护照号在线预订门票+缆车/滑道票，并携带实体护照在闸机扫描。",
+    transportOptions: [
+      {
+        mode: "清晨滴滴（北京市区 5:30–6:30 出发）",
+        estimatedCostRmb: "单程 220–320 元",
+        pros: "赶在旅游大巴前到达；在市区当天叫车方便；返程也可再叫一辆滴滴。",
+        cons: "车程约 80 分钟；司机可能提出等待 4 小时并包往返议价。",
+      },
+      {
+        mode: "直达旅游大巴（如 BusDa）",
+        estimatedCostRmb: "往返 80–120 元",
+        pros: "预算友好，发车时间固定。",
+        cons: "想赶日出/早到则不够灵活。",
+      },
+      {
+        mode: "包车+司机一日",
+        estimatedCostRmb: "全天 800–1,050 元",
+        pros: "可把慕田峪与金山岭或古北口串联，返程完全无不确定性。",
+        cons: "最贵的选项；务必事先谈好总价。",
+      },
+    ],
+    proTips: [
+      "若滴滴司机提出等待并送回，先谈好总价（多点一日约 800–1,050 元），或返程直接重新叫车。",
+      "缆车当天晚些会售罄——与门票一起预订。",
+      "带水和零食；山顶价格很贵。",
+    ],
+  },
+  "zhangjiajie-sop": {
+    attractionName: "张家界国家森林公园（武陵源）",
+    bookingRule: "提前分别购买多日门票与百龙天梯票；外国游客入园以护照为准。",
+    transportOptions: [
+      {
+        mode: "住武陵源 + 景区摆渡车",
+        estimatedCostRmb: "门票约 230 元 + 天梯约 75 元",
+        pros: "在旅行团之前步行到闸口；景区摆渡车含在门票内。",
+        cons: "武陵源酒店舒适度不如张家界市区。",
+      },
+      {
+        mode: "从张家界市区一日游",
+        estimatedCostRmb: "单程滴滴约 40–60 元",
+        pros: "市区住宿和餐饮选择更多。",
+        cons: "单程 40 分钟加排队；会错过最好的清晨时段。",
+      },
+    ],
+    proTips: [
+      "把公园拆成两个整天：袁家界+杨家界一天，天子山次日。",
+      "百龙天梯排队可达 1–2 小时；赶第一班摆渡车。",
+      "玻璃桥和天门山另算——票和位置都不同。",
+    ],
+  },
+  "yangshuo-sop": {
+    attractionName: "阳朔与漓江",
+    bookingRule: "提前预订漓江游船（桂林→阳朔）；遇龙河竹筏通常通过客栈安排。",
+    transportOptions: [
+      {
+        mode: "漓江游船（桂林→阳朔，约 4 小时）",
+        estimatedCostRmb: "约 215–450 元，视船型",
+        pros: "经典喀斯特风光，船上含午餐。",
+        cons: "上午固定发船；游船靠泊阳朔县城，不在高铁站。",
+      },
+      {
+        mode: "遇龙河竹筏",
+        estimatedCostRmb: "每筏约 200–280 元",
+        pros: "更安静、更私密，容易安排进行程。",
+        cons: "看天气；大雨时停筏。",
+      },
+      {
+        mode: "自行车/电动车乡间环线",
+        estimatedCostRmb: "约 50–100 元/天",
+        pros: "看村庄、稻田和月亮山的最佳方式。",
+        cons: "乡道路窄；避免夜间骑行。",
+      },
+    ],
+    proTips: [
+      "西街最热闹也最商业化——住远 10 分钟换安静夜晚。",
+      "阳朔高铁站离县城 40 分钟；晚到请预订接站。",
+      "漂流避开雨季（5–6 月）；水会变浑，部分线路关闭。",
+    ],
+  },
+  "forbidden-city-sop": {
+    attractionName: "故宫（故宫博物院）",
+    bookingRule:
+      "分时门票提前 7 天在故宫官方微信小程序放票，很快售罄；携带订票时使用的实体护照。",
+    transportOptions: [
+      {
+        mode: "地铁 1 号线到天安门东 + 步行",
+        estimatedCostRmb: "约 4 元",
+        pros: "最便宜也最可预测；穿过天安门广场本身就是体验。",
+        cons: "广场安检慢；不需要的包留在酒店。",
+      },
+      {
+        mode: "滴滴/出租车到东门",
+        estimatedCostRmb: "约 30–60 元",
+        pros: "时间紧时能靠近入口。",
+        cons: "天安门周边常封路，往往还是要走一段。",
+      },
+    ],
+    proTips: [
+      "周一闭馆；门票对应具体日期和入场时段。",
+      "从南边午门进，北边出到景山公园看经典宫殿屋顶视角。",
+      "订 08:30 第一场，在旅行团到达前看完主要大殿。",
+    ],
   },
 };
 

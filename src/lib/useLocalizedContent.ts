@@ -1,17 +1,21 @@
 import { useTranslation } from "react-i18next";
 import {
+  ATTRACTION_SOP_ZH,
   ESIM_ZH,
   FAQ_ZH,
   PASSPORT_SCENARIOS_ZH,
   PULSE_ZH,
   RULE_CARD_ZH,
+  TRANSFER_GUIDE_ZH,
   TROUBLESHOOT_ZH,
 } from "../data/content-zh";
 import type {
+  AttractionSop,
   ComplianceAlert,
   EsimOption,
   FaqEntry,
   PulseUpdate,
+  TransitTransferGuide,
   TroubleshootNode,
 } from "../types/china-travel";
 
@@ -64,6 +68,14 @@ export function useLocalizedContent() {
     esim: (option: EsimOption): EsimOption => {
       const overlay = isZh ? ESIM_ZH[option.id] : undefined;
       return overlay ? { ...option, ...overlay } : option;
+    },
+    transferGuide: (guide: TransitTransferGuide): TransitTransferGuide => {
+      const overlay = isZh ? TRANSFER_GUIDE_ZH[guide.id] : undefined;
+      return overlay ? { ...guide, ...overlay } : guide;
+    },
+    attractionSop: (sop: AttractionSop): AttractionSop => {
+      const overlay = isZh ? ATTRACTION_SOP_ZH[sop.id] : undefined;
+      return overlay ? { ...sop, ...overlay } : sop;
     },
   };
 }

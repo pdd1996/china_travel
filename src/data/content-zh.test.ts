@@ -1,16 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { COMPLIANCE_ALERTS, PASSPORT_SCENARIOS } from "./compliance";
 import {
+  ATTRACTION_SOP_ZH,
   ESIM_ZH,
   FAQ_ZH,
   PASSPORT_SCENARIOS_ZH,
   PULSE_ZH,
   RULE_CARD_ZH,
+  TRANSFER_GUIDE_ZH,
   TROUBLESHOOT_ZH,
 } from "./content-zh";
 import { ESIM_OPTIONS } from "./esim";
 import { FAQ_ENTRIES } from "./faq";
 import { PULSE_UPDATES } from "./pulse";
+import { ATTRACTION_SOPS, TRANSFER_GUIDES } from "./transit";
 import { TROUBLESHOOT_NODES } from "./troubleshoot";
 
 describe("Chinese content overlays (phase 3a/3b)", () => {
@@ -86,6 +89,38 @@ describe("Chinese content overlays (phase 3a/3b)", () => {
     expect(PASSPORT_SCENARIOS_ZH.photoUsuallySuffices).toHaveLength(
       PASSPORT_SCENARIOS.photoUsuallySuffices.length
     );
+  });
+
+  it("covers every transfer guide with step/pitfall parity", () => {
+    expect(Object.keys(TRANSFER_GUIDE_ZH).sort()).toEqual(
+      TRANSFER_GUIDES.map((guide) => guide.id).sort()
+    );
+    for (const guide of TRANSFER_GUIDES) {
+      const copy = TRANSFER_GUIDE_ZH[guide.id];
+      expect(copy.fromHub.length).toBeGreaterThan(0);
+      expect(copy.toHub.length).toBeGreaterThan(0);
+      expect(copy.steps).toHaveLength(guide.steps.length);
+      expect(copy.commonPitfalls).toHaveLength(guide.commonPitfalls.length);
+    }
+  });
+
+  it("covers every attraction SOP with option/tip parity", () => {
+    expect(Object.keys(ATTRACTION_SOP_ZH).sort()).toEqual(
+      ATTRACTION_SOPS.map((sop) => sop.id).sort()
+    );
+    for (const sop of ATTRACTION_SOPS) {
+      const copy = ATTRACTION_SOP_ZH[sop.id];
+      expect(copy.attractionName.length).toBeGreaterThan(0);
+      expect(copy.bookingRule.length).toBeGreaterThan(0);
+      expect(copy.transportOptions).toHaveLength(sop.transportOptions.length);
+      for (const option of copy.transportOptions) {
+        expect(option.mode.length).toBeGreaterThan(0);
+        expect(option.estimatedCostRmb.length).toBeGreaterThan(0);
+        expect(option.pros.length).toBeGreaterThan(0);
+        expect(option.cons.length).toBeGreaterThan(0);
+      }
+      expect(copy.proTips).toHaveLength(sop.proTips.length);
+    }
   });
 
   it("keeps overlay copy distinct from the English source (not a copy-paste)", () => {

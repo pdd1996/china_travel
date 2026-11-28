@@ -57,6 +57,8 @@ describe("page chrome i18n (zh-CN)", () => {
   it("renders the transit playbooks in Chinese", async () => {
     await renderInChinese(<TransitPage />);
     expect(screen.getByRole("heading", { level: 1, name: "枢纽换乘与景区交通 SOP" })).toBeTruthy();
+    expect(screen.getByText(/广州白云机场（CAN）/)).toBeTruthy();
+    expect(screen.getByText("落地、过边检、取行李——国际到达在白云机场预留 60–90 分钟。")).toBeTruthy();
   });
 
   it("renders the emergency hub in Chinese", async () => {
