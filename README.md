@@ -1,6 +1,6 @@
 # china_travel
 
-> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot） · **v1.5.0**
+> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot） · **v1.6.0**
 
 面向来华外国自由行游客的静态工具站：行程体检与反 AI 幻觉校验、合规与禁带自检、数字基建（支付/通讯）救生包、跨城枢纽换乘 SOP、国际医院与离境退税向导。
 
@@ -18,6 +18,7 @@
 - [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
 - [x] **Batch 8**：PWA 安装引导（Chromium `beforeinstallprompt` / iOS 手动提示）+ 质量门禁（离线 E2E 入库并接入 CI、Lighthouse 审计与 a11y/CLS/SEO 修复）
 - [x] **Batch 9**：P2 长尾内容——`/faq` 文化轻工具与长尾 FAQ（购物/电子、语言、小众目的地、夜生活、实用问答）+ 2 张双语卡 + 离线契约 7→8 路由
+- [x] **Batch 16 / v1.6.0**：i18n Phase 3b——故障排查树 16 个节点、eSIM 矩阵 5 个方案、护照速查 10 条内容中文覆盖（选项/步骤长度由测试守护）
 - [x] **Batch 15 / v1.5.0**：i18n Phase 3a——规则卡 / Pulse / FAQ 共 32 条内容记录按 id 叠加中文（英文数据保持 canonical + 缺省回退），新增覆盖度与中文渲染测试
 - [x] **Batch 14 / v1.4.0**：工程收尾——GitHub Actions 升到 checkout@v7 / setup-node@v7 / upload-pages-artifact@v5 / deploy-pages@v5（消除 Node 20 弃用提示）+ 每月规则复检提醒工作流（自动 Issue + 2026-12-31 免签到期监控）
 - [x] **Batch 13 / v1.3.0**：i18n 内容层 Phase 2——7 个页面的 UI chrome、分类标签与共享标签（城市/月份/人群/装备/交通）全量 EN/中文切换 + 7 条中文页面冒烟测试
@@ -31,8 +32,8 @@
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next  
 离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker · 安装引导 + 离线 E2E  
 发布：OG/Twitter 分享卡 · canonical · JSON-LD（WebSite / WebApplication / FAQPage）· robots.txt + sitemap.xml  
-测试：vitest · jsdom · Testing Library（90 cases）+ puppeteer-core 离线 E2E（32 checks）  
-界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）；**全站 UI chrome、分类/城市/月份等标签已双语化**（Phase 1+2），**规则卡 / Pulse / FAQ 共 32 条内容记录已有中文覆盖**（Phase 3a）；签证备注、故障树、eSIM、行程模板、医院等其余数据仍为英文（Phase 3b）
+测试：vitest · jsdom · Testing Library（92 cases）+ puppeteer-core 离线 E2E（32 checks）  
+界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）；**全站 UI chrome、分类/城市/月份等标签已双语化**（Phase 1+2），**规则卡 / Pulse / FAQ / 故障树 / eSIM / 护照速查共 63 条内容记录已有中文覆盖**（Phase 3a+3b）；签证备注、行程模板、换乘 SOP、医院与住宿等其余数据及引擎解释文本仍为英文（Phase 3c/3d）
 
 ## 本地开发
 
@@ -104,12 +105,12 @@ PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
 - **双语卡补充**：新增「送到车站/机场进站口」与「食物过敏（花生/海鲜/牛奶）」两张可出示卡片（全局急救抽屉可用）。
 - **离线**：`/faq` 纳入 PWA 离线契约（第 8 条路由），断网后可读；正文中的外链（官方来源/Reddit）需要网络。
 
-## 分享、SEO 与发版（v1.5.0）
+## 分享、SEO 与发版（v1.6.0）
 
 - **分享卡片**：`public/og-image.png`（1200×630，品牌渐变 + 星标），`index.html` 内配置 `og:*` / `twitter:summary_large_image`，粘贴链接到 Reddit / WhatsApp / Telegram 即有预览图。
 - **SEO 基建**：canonical、`WebSite` + `WebApplication` JSON-LD（静态）、`/faq` 的 `FAQPage` JSON-LD（运行时注入）、`robots.txt` 与 8 条路由的 `sitemap.xml`；线上 Lighthouse SEO **100**。
 - **收录与发帖**：Google Search Console / Bing 提交 sitemap 与验证方式、社交卡片校验、Reddit 发帖清单、UTM 约定与发版流程见 [docs/发布与SEO.md](docs/发布与SEO.md)。
-- **版本管理**：[CHANGELOG.md](CHANGELOG.md) 按 Keep a Changelog 维护，当前 `v1.5.0`。
+- **版本管理**：[CHANGELOG.md](CHANGELOG.md) 按 Keep a Changelog 维护，当前 `v1.6.0`。
 - **已知边界**：GitHub Pages 对深链直开返回 `404.html`（内容为 SPA 外壳），Google 可渲染；若需 200 状态码与更稳的 SEO，可后续引入预渲染/SSG。当前未接入任何分析埋点。
 
 ## 目录
@@ -121,7 +122,7 @@ PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
 | `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`、`faq.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
 | `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物 + 分享/SEO 元信息校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
 | `public/` | PWA 图标（192/512/maskable）、`apple-touch-icon`、`og-image.png`、`robots.txt`、`sitemap.xml` |
-| `CHANGELOG.md` | 版本记录（Keep a Changelog），当前 v1.5.0 |
+| `CHANGELOG.md` | 版本记录（Keep a Changelog），当前 v1.6.0 |
 
 ## 数据来源与版权
 
