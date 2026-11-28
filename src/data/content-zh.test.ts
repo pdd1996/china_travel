@@ -4,6 +4,8 @@ import {
   ATTRACTION_SOP_ZH,
   ESIM_ZH,
   FAQ_ZH,
+  ITINERARY_TEMPLATE_ZH,
+  NEIGHBORHOOD_ZH,
   PASSPORT_SCENARIOS_ZH,
   PULSE_ZH,
   RULE_CARD_ZH,
@@ -12,7 +14,9 @@ import {
 } from "./content-zh";
 import { ESIM_OPTIONS } from "./esim";
 import { FAQ_ENTRIES } from "./faq";
+import { ITINERARY_TEMPLATES } from "./itinerary";
 import { PULSE_UPDATES } from "./pulse";
+import { NEIGHBORHOODS } from "./stay";
 import { ATTRACTION_SOPS, TRANSFER_GUIDES } from "./transit";
 import { TROUBLESHOOT_NODES } from "./troubleshoot";
 
@@ -120,6 +124,32 @@ describe("Chinese content overlays (phase 3a/3b)", () => {
         expect(option.cons.length).toBeGreaterThan(0);
       }
       expect(copy.proTips).toHaveLength(sop.proTips.length);
+    }
+  });
+
+  it("covers every itinerary template with route-highlight parity", () => {
+    expect(Object.keys(ITINERARY_TEMPLATE_ZH).sort()).toEqual(
+      ITINERARY_TEMPLATES.map((template) => template.id).sort()
+    );
+    for (const template of ITINERARY_TEMPLATES) {
+      const copy = ITINERARY_TEMPLATE_ZH[template.id];
+      expect(copy.title.length).toBeGreaterThan(0);
+      expect(copy.honestCaveat.length).toBeGreaterThan(0);
+      expect(copy.highlights).toHaveLength(template.route.length);
+    }
+  });
+
+  it("covers every neighbourhood with tag-list parity", () => {
+    expect(Object.keys(NEIGHBORHOOD_ZH).sort()).toEqual(
+      NEIGHBORHOODS.map((pick) => pick.id).sort()
+    );
+    for (const pick of NEIGHBORHOODS) {
+      const copy = NEIGHBORHOOD_ZH[pick.id];
+      expect(copy.areaName.length).toBeGreaterThan(0);
+      expect(copy.vibe.length).toBeGreaterThan(0);
+      expect(copy.terrainOrTransitNote.length).toBeGreaterThan(0);
+      expect(copy.foreignerCheckInTip.length).toBeGreaterThan(0);
+      expect(copy.bestFor).toHaveLength(pick.bestFor.length);
     }
   });
 

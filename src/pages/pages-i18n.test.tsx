@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
@@ -66,6 +66,9 @@ describe("page chrome i18n (zh-CN)", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "国际医院、离境退税与住宿区域" })
     ).toBeTruthy();
+    fireEvent.click(screen.getByRole("tab", { name: /住宿/ }));
+    expect(screen.getByText("解放碑")).toBeTruthy();
+    expect(screen.getByText("首次来渝首选，步行可达洪崖洞与长江索道")).toBeTruthy();
   });
 
   it("renders the pulse feed in Chinese", async () => {

@@ -13,6 +13,7 @@ import { useTrip } from "../context/TripContext";
 import { BILINGUAL_CARDS, HOSPITALS } from "../data/emergency";
 import { CITY_LABELS } from "../data/labels";
 import { NEIGHBORHOODS } from "../data/stay";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { EXIT_PORTS } from "../data/taxRefund";
 import { evaluateTaxRefund } from "../lib/engines";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
@@ -55,6 +56,7 @@ const ALL_CITIES = Object.keys(CITY_LABELS) as CityId[];
 
 export default function EmergencyPage() {
   const { t } = useTranslation();
+  const localized = useLocalizedContent();
   const { city } = useLocalizedLabels();
   const { trip } = useTrip();
   const [tab, setTab] = useState<TabId>("medical");
@@ -381,50 +383,53 @@ export default function EmergencyPage() {
           </div>
 
           <div className="mt-3 grid gap-3 md:grid-cols-2">
-            {neighborhoods.map((pick) => (
-              <article
-                key={pick.id}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-semibold leading-snug text-slate-900">
-                    {pick.areaName}
-                  </h3>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    {city(pick.city)}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-slate-600">{pick.vibe}</p>
+            {neighborhoods.map((pick) => {
+              const item = localized.neighborhood(pick);
+              return (
+                <article
+                  key={pick.id}
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-base font-semibold leading-snug text-slate-900">
+                      {item.areaName}
+                    </h3>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      {city(pick.city)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-600">{item.vibe}</p>
 
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {pick.bestFor.map((tag) => (
-                    <Pill key={tag}>{tag}</Pill>
-                  ))}
-                </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {item.bestFor.map((tag) => (
+                      <Pill key={tag}>{tag}</Pill>
+                    ))}
+                  </div>
 
-                <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                  <span className="font-semibold text-slate-700">
-                    {t("emergency.stay.terrainLabel")}{" "}
-                  </span>
-                  {pick.terrainOrTransitNote}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  <span className="font-semibold text-slate-700">
-                    {t("emergency.stay.foreignGuestLabel")}{" "}
-                  </span>
-                  {pick.foreignerCheckInTip}
-                </p>
+                  <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+                    <span className="font-semibold text-slate-700">
+                      {t("emergency.stay.terrainLabel")}{" "}
+                    </span>
+                    {item.terrainOrTransitNote}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <span className="font-semibold text-slate-700">
+                      {t("emergency.stay.foreignGuestLabel")}{" "}
+                    </span>
+                    {item.foreignerCheckInTip}
+                  </p>
 
-                <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t("emergency.lastVerified", { date: pick.lastVerified })}
-                  </span>
-                  {pick.redditRef ? <span>r/chinatravel {pick.redditRef}</span> : null}
-                </footer>
-              </article>
-            ))}
+                  <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1">
+                      <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("emergency.lastVerified", { date: pick.lastVerified })}
+                    </span>
+                    {pick.redditRef ? <span>r/chinatravel {pick.redditRef}</span> : null}
+                  </footer>
+                </article>
+              );
+            })}
           </div>
         </section>
       ) : null}

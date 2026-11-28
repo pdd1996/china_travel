@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] — 2026-11-28
+
+i18n content layer, phase 3d: itinerary templates and neighbourhood picks are now bilingual.
+
+### Added
+
+- **Chinese copy for all 6 itinerary templates**: titles, per-stop route highlights (aligned with the route order) and honest caveats, wired into `/itinerary`.
+- **Chinese copy for all 10 neighbourhood picks**: area names, vibe, best-for tags, terrain/transit notes and foreign-guest check-in tips, wired into the `/emergency` stay tab.
+- Coverage tests assert route-highlight and tag-list parity; zh page test opens the stay tab and asserts Chinese neighbourhood content.
+
+### Notes
+
+- Still English: emergency hospital notes, bilingual-card English titles/explanations, and engine-generated explanations (phase 3e).
+- Test count 94 → 96.
+
 ## [1.7.0] — 2026-11-28
 
 i18n content layer, phase 3c: transit content is now bilingual.

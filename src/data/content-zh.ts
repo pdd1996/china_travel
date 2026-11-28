@@ -1,5 +1,5 @@
 /**
- * Phase 3a/3b/3c content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet and transit guides/SOPs.
+ * Phase 3a–3d content overlays: Chinese copy for the static rule / pulse / FAQ records,\n * troubleshooter trees, eSIM matrix, passport cheat-sheet, transit guides/SOPs,\n * itinerary templates and neighbourhood picks.
  *
  * The English records in `src/data/*.ts` stay the source of truth for the data
  * contract, engines and crawler metadata. UI components opt into the overlay at
@@ -698,6 +698,182 @@ export const ATTRACTION_SOP_ZH: Record<string, LocalizedAttractionSop> = {
       "从南边午门进，北边出到景山公园看经典宫殿屋顶视角。",
       "订 08:30 第一场，在旅行团到达前看完主要大殿。",
     ],
+  },
+};
+
+export interface LocalizedItineraryTemplate {
+  title: string;
+  honestCaveat: string;
+  highlights: string[];
+}
+
+export interface LocalizedNeighborhood {
+  areaName: string;
+  vibe: string;
+  bestFor: string[];
+  terrainOrTransitNote: string;
+  foreignerCheckInTip: string;
+}
+
+/** Itinerary template copy (ids from `src/data/itinerary.ts`); highlights follow route order. */
+export const ITINERARY_TEMPLATE_ZH: Record<string, LocalizedItineraryTemplate> = {
+  "city-break-3d": {
+    title: "单城入门：上海（3 天）",
+    highlights: ["外滩、法租界，地铁与机场衔接方便"],
+    honestCaveat: "三天只够玩上海。不要硬加北京——国内航班和转场会吃掉一整天。",
+  },
+  "classic-triangle-7d": {
+    title: "经典三角快线：北京 + 西安 + 上海（7 天）",
+    highlights: [
+      "故宫 + 慕田峪长城（护照预约）",
+      "兵马俑 + 城墙",
+      "外滩 + 离境枢纽",
+    ],
+    honestCaveat:
+      "一周内两段长途高铁/航班。对熟练旅客可行，若还想夜生活就很痛苦。",
+  },
+  "golden-triangle-panda-10d": {
+    title: "金三角 + 熊猫（10 天）",
+    highlights: [
+      "慕田峪长城 + 故宫 + 胡同",
+      "兵马俑 + 回民街美食",
+      "熊猫基地 + 川菜",
+      "外滩 + 方便离境",
+    ],
+    honestCaveat:
+      "首次来华性价比最高的形态：四站、节奏不赶，每段转场都是直达高铁或航班。",
+  },
+  "classic-first-timer-14d": {
+    title: "经典金三角 + 熊猫/山水（14 天）",
+    highlights: [
+      "慕田峪长城 + 故宫（护照预约）",
+      "兵马俑 + 城墙",
+      "熊猫 + 川菜",
+      "外滩 + 法租界 + 离境枢纽",
+    ],
+    honestCaveat:
+      "避开春节（2 月）和 5 月 1–5 日劳动节窗口，那时高铁票几分钟售罄。",
+  },
+  "warm-south-family-14d": {
+    title: "温暖南方：珠三角与喀斯特（亲子/冬季友好，14 天）",
+    highlights: [
+      "落地轻松、英语友好的缓冲",
+      "粤菜 + 温和冬季",
+      "漓江、遇龙河与慢节奏乡野",
+      "现代交通返回香港",
+    ],
+    honestCaveat:
+      "带着幼儿时，这比硬塞北京 + 张家界 + 哈尔滨轻松得多。冬季气温约 15–25°C。",
+  },
+  "deep-china-28d": {
+    title: "深度中国环线（28 天）：西南 + 长江 + 北方",
+    highlights: [
+      "昆明、大理、沙溪、虎跳峡",
+      "熊猫 + 川菜 + 周边一日游",
+      "3D 城市、火锅、夜景",
+      "武陵源景区，两个整天",
+      "漓江游船 + 阳朔乡野",
+      "兵马俑 + 城墙",
+      "长城 + 故宫 + 离境",
+    ],
+    honestCaveat:
+      "这么多区域至少需要一个月。只有三周就砍云南或张家界——别砍北京。",
+  },
+};
+
+/** Neighbourhood picker copy (ids from `src/data/stay.ts`). */
+export const NEIGHBORHOOD_ZH: Record<string, LocalizedNeighborhood> = {
+  "cq-jiefangbei": {
+    areaName: "解放碑",
+    vibe: "首次来渝首选，步行可达洪崖洞与长江索道",
+    bestFor: ["首次来渝", "2–3 天短住"],
+    terrainOrTransitNote:
+      "到处是陡峭的 3D 楼梯与电梯：拖重行李就选靠近地铁 1/2/6 号线出口的酒店。",
+    foreignerCheckInTip:
+      "在携程筛选支持外宾的酒店，抵达前确认可办理护照登记。",
+  },
+  "cq-guanyinqiao": {
+    areaName: "观音桥",
+    vibe: "潮流夜生活、本地美食街、年轻人多",
+    bestFor: ["夜生活", "年轻旅客", "性价比"],
+    terrainOrTransitNote:
+      "平坦的步行广场核心，地铁 3/9 号线可快速到重庆北站和市中心。",
+    foreignerCheckInTip: "这一带的连锁酒店通常能顺利接待外籍护照。",
+  },
+  "bj-wangfujing": {
+    areaName: "王府井 / 东城",
+    vibe: "步行可达故宫、天安门与经典胡同",
+    bestFor: ["首次来京", "历史", "短住"],
+    terrainOrTransitNote:
+      "平坦好走；地铁 1/8 号线覆盖主要景点。天安门广场附近安检会拖慢脚步。",
+    foreignerCheckInTip:
+      "预订明确标注“涉外接待”的酒店；小型精品酒店有时无法为外籍客人登记。",
+  },
+  "bj-sanlitun": {
+    areaName: "三里屯 / 朝阳",
+    vibe: "国际餐饮、酒吧与年轻外籍社群",
+    bestFor: ["夜生活", "餐饮", "回头客"],
+    terrainOrTransitNote:
+      "步行到不了故宫（地铁/打车约 30–40 分钟），但出门就是美食与夜生活。",
+    foreignerCheckInTip: "国际品牌酒店与服务式公寓是顺利入住的最稳选择。",
+  },
+  "sh-jingan": {
+    areaName: "静安 / 法租界一侧",
+    vibe: "梧桐街道、咖啡馆、精品购物、步行可达夜生活",
+    bestFor: ["情侣", "咖啡馆与酒吧", "慢旅行"],
+    terrainOrTransitNote:
+      "平坦且非常适合步行；地铁 2/7/10 号线可快速到外滩。林荫街道让 28 英寸箱子也能步行搞定。",
+    foreignerCheckInTip: "多数中端国际连锁接待外宾；预算型房源要看清细则。",
+  },
+  "sh-peoples-square": {
+    areaName: "人民广场 / 南京路",
+    vibe: "交通最便利、博物馆集中、经典首访基地",
+    bestFor: ["首次来沪", "交通便利", "预算"],
+    terrainOrTransitNote:
+      "换乘最强的地铁枢纽（1/2/8 号线）；南京路步行街平坦。晚上人很多。",
+    foreignerCheckInTip:
+      "先问酒店能否为外籍客人登记——部分老牌国营酒店可以，部分不行。",
+  },
+  "cd-chunxi": {
+    areaName: "春熙路 / 太古里",
+    vibe: "市中心活力、到处是美食、地铁方便",
+    bestFor: ["首次来蓉", "吃货", "夜生活"],
+    terrainOrTransitNote:
+      "平坦好走；2/3 号线在春熙路交汇。清晨打车去熊猫基地很便宜。",
+    foreignerCheckInTip: "太古里周边的国际连锁酒店接待护照很可靠。",
+  },
+  "cd-kuanzhai": {
+    areaName: "宽窄巷子 / 武侯",
+    vibe: "更慢、更传统的院落街巷与茶馆",
+    bestFor: ["文化", "情侣", "安静夜晚"],
+    terrainOrTransitNote:
+      "平坦街巷；4 号线覆盖宽窄巷子，3 号线到武侯一侧。夜生活比春熙路少。",
+    foreignerCheckInTip:
+      "院落精品酒店很有味道，但预订前先确认外籍客人登记政策。",
+  },
+  "sy-yalong-bay": {
+    areaName: "亚龙湾",
+    vibe: "度假海滩、海水平静、适合家庭",
+    bestFor: ["家庭", "度假住宿", "游泳"],
+    terrainOrTransitNote:
+      "度假酒店带分散：酒店之外基本需要车或滴滴。距三亚机场 30–40 分钟。",
+    foreignerCheckInTip: "大型度假品牌通常能接待外宾；旺季确认接机。",
+  },
+  "sy-dadonghai": {
+    areaName: "大东海",
+    vibe: "公共海滩方便、餐厅与商店步行可达",
+    bestFor: ["预算", "步行便利", "短住"],
+    terrainOrTransitNote:
+      "海滩与餐饮街可步行；比亚龙湾更近市区和机场，但更吵更拥挤。",
+    foreignerCheckInTip: "中端酒店接待外籍客人较多；付押金前再确认。",
+  },
+  "xa-belltower": {
+    areaName: "钟楼 / 回民街",
+    vibe: "市中心、美食街与城墙都在步行范围",
+    bestFor: ["首次来西安", "吃货", "短住"],
+    terrainOrTransitNote:
+      "平坦居中；2 号线钟楼站。兵马俑在城外约 1 小时车程——尽量早出发。",
+    foreignerCheckInTip: "钟楼周边酒店熟悉外国游客；回民街夜里很吵。",
   },
 };
 

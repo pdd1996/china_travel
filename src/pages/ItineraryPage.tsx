@@ -6,6 +6,7 @@ import SeverityBadge from "../components/SeverityBadge";
 import { useTrip, type HolidayOption } from "../context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS } from "../data/labels";
 import { diagnoseItinerary } from "../lib/engines";
+import { useLocalizedContent } from "../lib/useLocalizedContent";
 import { useLocalizedLabels } from "../lib/useLocalizedLabels";
 import type {
   CityId,
@@ -62,6 +63,7 @@ const FEASIBILITY_HINT_KEYS = {
 
 export default function ItineraryPage() {
   const { t } = useTranslation();
+  const localized = useLocalizedContent();
   const { city, month, group } = useLocalizedLabels();
   const { trip, updateTrip, toggleCity, itineraryInput } = useTrip();
   const diagnosis = useMemo(() => diagnoseItinerary(itineraryInput), [itineraryInput]);
@@ -270,53 +272,56 @@ export default function ItineraryPage() {
         </div>
 
         <div className="mt-3 grid gap-4 lg:grid-cols-2">
-          {diagnosis.recommendedTemplates.map((template) => (
-            <article
-              key={template.id}
-              className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <h3 className="text-base font-semibold leading-snug text-slate-900">
-                  {template.title}
-                </h3>
-                <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-                  {t("itinerary.templateDays", { count: template.days })}
-                </span>
-              </div>
+          {diagnosis.recommendedTemplates.map((template) => {
+            const content = localized.itineraryTemplate(template);
+            return (
+              <article
+                key={template.id}
+                className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h3 className="text-base font-semibold leading-snug text-slate-900">
+                    {content.title}
+                  </h3>
+                  <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                    {t("itinerary.templateDays", { count: template.days })}
+                  </span>
+                </div>
 
-              <ul className="mt-3 space-y-2 text-sm">
-                {template.route.map((stop) => (
-                  <li key={`${template.id}-${stop.city}`} className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" aria-hidden="true" />
-                    <div>
-                      <div className="font-medium text-slate-800">
-                        {city(stop.city)}{" "}
-                        <span className="text-xs font-normal text-slate-500">
-                          · {t("itinerary.nights", { count: stop.nights })}
-                        </span>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {content.route.map((stop) => (
+                    <li key={`${template.id}-${stop.city}`} className="flex items-start gap-2">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" aria-hidden="true" />
+                      <div>
+                        <div className="font-medium text-slate-800">
+                          {city(stop.city)}{" "}
+                          <span className="text-xs font-normal text-slate-500">
+                            · {t("itinerary.nights", { count: stop.nights })}
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-500">{stop.highlight}</div>
                       </div>
-                      <div className="text-xs text-slate-500">{stop.highlight}</div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                <span className="font-semibold">{t("itinerary.honestCaveatLabel")}</span>
-                {template.honestCaveat}
-              </p>
+                <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                  <span className="font-semibold">{t("itinerary.honestCaveatLabel")}</span>
+                  {content.honestCaveat}
+                </p>
 
-              <div className="mt-auto pt-3">
-                <button
-                  type="button"
-                  onClick={() => applyTemplate(template)}
-                  className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-                >
-                  {t("itinerary.useRoute")}
-                </button>
-              </div>
-            </article>
-          ))}
+                <div className="mt-auto pt-3">
+                  <button
+                    type="button"
+                    onClick={() => applyTemplate(template)}
+                    className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                  >
+                    {t("itinerary.useRoute")}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

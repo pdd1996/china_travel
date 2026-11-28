@@ -3,6 +3,8 @@ import {
   ATTRACTION_SOP_ZH,
   ESIM_ZH,
   FAQ_ZH,
+  ITINERARY_TEMPLATE_ZH,
+  NEIGHBORHOOD_ZH,
   PASSPORT_SCENARIOS_ZH,
   PULSE_ZH,
   RULE_CARD_ZH,
@@ -14,6 +16,8 @@ import type {
   ComplianceAlert,
   EsimOption,
   FaqEntry,
+  ItineraryTemplate,
+  NeighborhoodPick,
   PulseUpdate,
   TransitTransferGuide,
   TroubleshootNode,
@@ -76,6 +80,23 @@ export function useLocalizedContent() {
     attractionSop: (sop: AttractionSop): AttractionSop => {
       const overlay = isZh ? ATTRACTION_SOP_ZH[sop.id] : undefined;
       return overlay ? { ...sop, ...overlay } : sop;
+    },
+    itineraryTemplate: (template: ItineraryTemplate): ItineraryTemplate => {
+      const overlay = isZh ? ITINERARY_TEMPLATE_ZH[template.id] : undefined;
+      if (!overlay) return template;
+      return {
+        ...template,
+        title: overlay.title,
+        honestCaveat: overlay.honestCaveat,
+        route: template.route.map((stop, index) => ({
+          ...stop,
+          highlight: overlay.highlights[index] ?? stop.highlight,
+        })),
+      };
+    },
+    neighborhood: (pick: NeighborhoodPick): NeighborhoodPick => {
+      const overlay = isZh ? NEIGHBORHOOD_ZH[pick.id] : undefined;
+      return overlay ? { ...pick, ...overlay } : pick;
     },
   };
 }
