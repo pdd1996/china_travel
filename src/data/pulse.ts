@@ -179,10 +179,10 @@ export const PULSE_UPDATES: PulseUpdate[] = [
     severity: "warning",
     title: "30-day visa-free entry for most countries runs only to 2026-12-31",
     summary:
-      "The 50-country unilateral visa-free list gives ordinary-passport holders 30 days, but most windows currently expire on 2026-12-31 (Russia is covered to 2027-12-31 and Brunei has no end date). No extension had been published as of 2026-11-27.",
+      "The 50-country unilateral visa-free list gives ordinary-passport holders 30 days, but 48 of those windows expire on 2026-12-31 (Russia runs to 2027-12-31, Brunei is open-ended). Re-verified against MFA/NIA on 2026-11-29: no extension had been published — the 2025-11-03 MFA notice remains the latest, and both official notice lists showed nothing newer.",
     action:
-      "If you are travelling after 2026-12-31, check MFA/NIA for an extension before booking flights — otherwise plan for a visa or a TWOV route.",
-    lastVerified: "2026-11-27",
+      "If you are travelling after 2026-12-31, do not book non-refundable flights on the visa-free assumption: check MFA/NIA for an extension first, or plan for a visa. The 240-hour transit visa-free (TWOV) route has no end date and is the fallback if your routing allows a third-country leg.",
+    lastVerified: "2026-11-29",
     officialSourceUrl:
       "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
   },

@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] — 2026-11-29
+
+Second rule-review cycle: the 2026-12-31 unilateral visa-free window was re-verified and is still unextended.
+
+### Changed
+
+- **Visa dataset re-verified (2026-11-29)**: MFA's notice list (latest entry 2026-11-26) and NIA's policy pages show no renewal beyond 2026-12-31 — 48 of the 50 unilateral visa-free windows still expire on that date (Russia runs to 2027-12-31, Brunei is open-ended), and the 240-hour TWOV programme is unchanged (57 countries / 65 ports / 24 provinces). `DATASET_LAST_VERIFIED.visa` bumped to 2026-11-29; no visa facts changed.
+- **Pulse entry refreshed**: `visa-free-window-2026` now states the 48/50 split, the re-verification date and a TWOV fallback, in both English and Chinese.
+- **Watch-item precision**: the monthly rule-review reminder now names the 48-of-50 split and the Russia/Brunei exceptions; the review SOP records this second cycle and the follow-up plan.
+
+### Notes
+
+- Issue #1 (`[Rule review] 2026-12`) stays open as the tracker until an extension is published or the window expires; if it expires unextended, the affected passports flip to visa-required and a blocker-level pulse is published.
+- Data-only refresh: test count unchanged at 114.
+
 ## [1.10.0] — 2026-11-28
 
 i18n content layer, phase 3f: engine-generated explanations are now bilingual — the last English-only content on the site.

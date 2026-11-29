@@ -28,7 +28,7 @@ export const WATCH_ITEMS = [
     date: "2026-12-31",
     daysBefore: 30,
     label:
-      "The 50-country unilateral 30-day visa-free window (48 countries) expires — re-verify with MFA/NIA and update visa.ts + pulse",
+      "The 30-day unilateral visa-free window for 48 of the 50 listed countries expires — re-verify with MFA/NIA and update visa.ts + pulse (Russia runs to 2027-12-31, Brunei is open-ended)",
     source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
   },
   {
