@@ -1,6 +1,6 @@
 # china_travel
 
-> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot） · **v1.10.0**
+> **China Travel Copilot** — 一站式来华旅行决策与实操工具站（Pre-Flight & On-Ground Copilot） · **v1.11.0**
 
 面向来华外国自由行游客的静态工具站：行程体检与反 AI 幻觉校验、合规与禁带自检、数字基建（支付/通讯）救生包、跨城枢纽换乘 SOP、国际医院与离境退税向导。
 
@@ -18,6 +18,7 @@
 - [x] **Batch 7**：Phase 3「最近踩坑」情报页 `/pulse` + 规则时效自动提示（90/180 天阈值）+ GitHub Issue 投稿与复核流程
 - [x] **Batch 8**：PWA 安装引导（Chromium `beforeinstallprompt` / iOS 手动提示）+ 质量门禁（离线 E2E 入库并接入 CI、Lighthouse 审计与 a11y/CLS/SEO 修复）
 - [x] **Batch 9**：P2 长尾内容——`/faq` 文化轻工具与长尾 FAQ（购物/电子、语言、小众目的地、夜生活、实用问答）+ 2 张双语卡 + 离线契约 7→8 路由
+- [x] **Batch 21 / v1.11.0**：规则复核第二轮——2026-12-31 单方面免签窗口（50 国名单中 48 国到期）经 MFA/NIA 官方核验仍未延期，`visa` 数据集复核日期刷新 + `/pulse` 条目更新（48/50 拆分、官方核验时点、TWOV 兜底），`WATCH_ITEMS` 与复核 SOP 细化
 - [x] **Batch 20 / v1.10.0**：i18n Phase 3f——引擎动态解释文本（签证资格说明 / 行程诊断理由 / 退税步骤与阻断项）接入 i18n 模板（`engines.*` 26 条）+ 引擎引用的数据文案中文覆盖（签证备注 27 / 节假日 6 / 过度旅游 7 / 离境口岸 3 + 深圳口岸说明），默认英文输出逐字节不变；中文模式全站内容级完整
 - [x] **Batch 19 / v1.9.0**：i18n Phase 3e——医院 9 条（中文院名/费用/随身提示）与双语卡 11 条（标题/说明）中文覆盖；出示给本地人的中文大字保持 canonical
 - [x] **Batch 18 / v1.8.0**：i18n Phase 3d——行程模板 6 条（标题/途经亮点/玩法提示）与住宿片区 10 条（氛围/适合人群/地形/外宾登记）中文覆盖
@@ -96,7 +97,7 @@ PRD Phase 3 第 1 项「“最近踩坑”实时规则短讯」以零后端方�
 
 - **`/pulse` 情报页**（`src/pages/PulsePage.tsx`）：按类别筛选的近期踩坑短讯，每条包含日期、城市、类别、severity、一句话结论、“怎么做”、逐条溯源（官方来源 / r/chinatravel 原帖）；社区报告但尚无官方公告时标记 `Community reported · pending official notice`。
 - **首页「Latest pitfalls & rule updates」模块**：展示最新 3 条 + 规则库时效提示，点击进入完整 feed。
-- **规则时效自动提示**（`src/lib/freshness.ts`）：`src/data/verified.ts` 按 **9 个数据集**分别维护复核日期，界面显示“最旧数据集日期”（保守口径）+ “Re-checked since …”已复核数据集列表；≤90 天显示 Fresh，90–179 天显示“Due for re-check”，≥180 天显示“Possibly out of date”红色警告。规则卡片（`RuleCard`）显示各自的“Last verified · N days ago”。首轮复核（2026-11-27）已更新 visa / taxRefund 数据集与 2 条 compliance 规则，详见 [CHANGELOG](CHANGELOG.md) 与 [复核 SOP](docs/规则复核与踩坑收录流程.md)。
+- **规则时效自动提示**（`src/lib/freshness.ts`）：`src/data/verified.ts` 按 **9 个数据集**分别维护复核日期，界面显示“最旧数据集日期”（保守口径）+ “Re-checked since …”已复核数据集列表；≤90 天显示 Fresh，90–179 天显示“Due for re-check”，≥180 天显示“Possibly out of date”红色警告。规则卡片（`RuleCard`）显示各自的“Last verified · N days ago”。首轮复核（2026-11-27）已更新 visa / taxRefund 数据集与 2 条 compliance 规则；第二轮（2026-11-29）复核 2026-12-31 单方面免签窗口，官方仍未发布延期，`visa` 数据集刷新并在 `/pulse` 提示 48/50 国到期与 TWOV 兜底。详见 [CHANGELOG](CHANGELOG.md) 与 [复核 SOP](docs/规则复核与踩坑收录流程.md)。
 - **社区回馈闭环（零后端）**：投稿走 [.github/ISSUE_TEMPLATE/rule-report.yml](.github/ISSUE_TEMPLATE/rule-report.yml) GitHub Issue 表单；维护者按 [docs/规则复核与踩坑收录流程.md](docs/规则复核与踩坑收录流程.md) 在 48 小时内判定、核对官方来源、更新 `src/data/pulse.ts` 与复核日期；部署后已安装用户通过 PWA 新版本提示获得更新。
 - **数据扩展**：新增更新只需编辑 `src/data/pulse.ts`（数据结构 `PulseUpdate`，见 `src/types/china-travel.ts`），无需改页面逻辑。
 
@@ -109,12 +110,12 @@ PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
 - **双语卡补充**：新增「送到车站/机场进站口」与「食物过敏（花生/海鲜/牛奶）」两张可出示卡片（全局急救抽屉可用）。
 - **离线**：`/faq` 纳入 PWA 离线契约（第 8 条路由），断网后可读；正文中的外链（官方来源/Reddit）需要网络。
 
-## 分享、SEO 与发版（v1.10.0）
+## 分享、SEO 与发版（v1.11.0）
 
 - **分享卡片**：`public/og-image.png`（1200×630，品牌渐变 + 星标），`index.html` 内配置 `og:*` / `twitter:summary_large_image`，粘贴链接到 Reddit / WhatsApp / Telegram 即有预览图。
 - **SEO 基建**：canonical、`WebSite` + `WebApplication` JSON-LD（静态）、`/faq` 的 `FAQPage` JSON-LD（运行时注入）、`robots.txt` 与 8 条路由的 `sitemap.xml`；线上 Lighthouse SEO **100**。
 - **收录与发帖**：Google Search Console / Bing 提交 sitemap 与验证方式、社交卡片校验、Reddit 发帖清单、UTM 约定与发版流程见 [docs/发布与SEO.md](docs/发布与SEO.md)。
-- **版本管理**：[CHANGELOG.md](CHANGELOG.md) 按 Keep a Changelog 维护，当前 `v1.10.0`。
+- **版本管理**：[CHANGELOG.md](CHANGELOG.md) 按 Keep a Changelog 维护，当前 `v1.11.0`。
 - **已知边界**：GitHub Pages 对深链直开返回 `404.html`（内容为 SPA 外壳），Google 可渲染；若需 200 状态码与更稳的 SEO，可后续引入预渲染/SSG。当前未接入任何分析埋点。
 
 ## 目录
@@ -126,7 +127,7 @@ PRD 最后一个可选增量，以 `/faq` 页面 + 内容数据落地：
 | `src/` | 应用代码：`types/` 类型契约、`lib/` 规则引擎 + 时效工具、`data/` 知识库（含 `pulse.ts`、`faq.ts`）、`context/`、`components/`、`pages/`、`i18n/` + `locales/`、`pwa/`（离线契约、SW 注册与状态） |
 | `scripts/` | 构建期校验与 E2E：`verify-pwa.mjs`（产物 + 分享/SEO 元信息校验）、`e2e-offline.mjs`（headless Chrome 离线门禁） |
 | `public/` | PWA 图标（192/512/maskable）、`apple-touch-icon`、`og-image.png`、`robots.txt`、`sitemap.xml` |
-| `CHANGELOG.md` | 版本记录（Keep a Changelog），当前 v1.10.0 |
+| `CHANGELOG.md` | 版本记录（Keep a Changelog），当前 v1.11.0 |
 
 ## 数据来源与版权
 
