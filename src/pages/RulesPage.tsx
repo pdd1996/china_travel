@@ -202,7 +202,7 @@ export default function RulesPage() {
             aria-hidden="true"
           />
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
               {t("rules.eligibility.eyebrow")}
             </div>
             <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
@@ -217,7 +217,7 @@ export default function RulesPage() {
               href={NIA_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
+              className="mt-2 inline-flex items-center gap-1 py-1 text-sm font-medium text-indigo-700 hover:underline"
             >
               {t("rules.eligibility.verify")}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

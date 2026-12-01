@@ -4,6 +4,21 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] — 2026-12-01
+
+Performance release: route-level code splitting restores the Lighthouse mobile baseline after the i18n content growth, plus two accessibility fixes on `/rules`.
+
+### Changed
+
+- **Route-level code splitting** (`src/App.tsx` + `src/components/PageFallback.tsx`): the cockpit stays in the entry chunk and the other seven pages load as `React.lazy` chunks behind a Suspense fallback inside the app shell. Entry JS drops **228.7 KB → 149.0 KB raw** (72.4 → 53.6 KB gzip); the Service Worker precaches all 23 chunks, so the offline contract is unchanged (all eight routes still render offline).
+- **`/rules` accessibility**: eligibility eyebrow contrast raised (slate-500 → slate-600), the NIA verification link now has a 24px tap height, and the rule-card “Handled” checkbox is 24px — `/rules` Accessibility **92 → 100** (all eight routes now score 100).
+- Docs: `docs/发布与SEO.md` header refreshed (v1.0.0 → v1.12.0); the Lighthouse baseline recorded in the architecture doc.
+
+### Notes
+
+- Lighthouse (mobile preset, local production build, 2026-12-01): home Performance **86 → 91**, `/rules` Accessibility **92 → 100**, SEO 100, CLS 0, TBT 230 ms. The pre-split live GitHub Pages baseline was Performance 76; the online re-check is recorded after deployment. Best Practices 81 locally is the known local security-software http injection.
+- Test count unchanged (114); `verify:pwa` 35 checks (23 precached URLs); offline E2E 32/32.
+
 ## [1.11.0] — 2026-11-29
 
 Second rule-review cycle: the 2026-12-31 unilateral visa-free window was re-verified and is still unextended.

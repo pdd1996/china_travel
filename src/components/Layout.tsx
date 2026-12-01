@@ -9,7 +9,7 @@ import {
   TrainFront,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { BILINGUAL_CARDS } from "../data/emergency";
@@ -17,6 +17,7 @@ import { SUPPORTED_LOCALES, normalizeLocale, setAppLocale } from "../i18n";
 import BilingualCard from "./BilingualCard";
 import InstallPrompt from "./InstallPrompt";
 import OfflineBanner from "./OfflineBanner";
+import PageFallback from "./PageFallback";
 
 const NAV_ITEMS = [
   { to: "/", key: "cockpit" as const, icon: Compass, end: true },
@@ -130,7 +131,9 @@ export default function Layout() {
       <InstallPrompt />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:pb-10">
-        <Outlet />
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 pb-24 text-center text-xs text-slate-500 md:pb-4">

@@ -92,7 +92,7 @@ export default function RuleCard({
               checked={Boolean(acknowledged)}
               onChange={onToggleAcknowledged}
               aria-label={t("ruleCard.markHandled", { title })}
-              className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-6 w-6 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
             {t("ruleCard.handled")}
           </label>

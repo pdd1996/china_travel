@@ -1,14 +1,21 @@
+import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { TripContextProvider } from "./context/TripContext";
-import EmergencyPage from "./pages/EmergencyPage";
-import FaqPage from "./pages/FaqPage";
 import HomePage from "./pages/HomePage";
-import ItineraryPage from "./pages/ItineraryPage";
-import PulsePage from "./pages/PulsePage";
-import RulesPage from "./pages/RulesPage";
-import SurvivalPage from "./pages/SurvivalPage";
-import TransitPage from "./pages/TransitPage";
+
+/**
+ * Route-level code splitting: the cockpit (landing route) stays in the entry chunk,
+ * every other page is loaded on demand. All chunks are precached by the Service
+ * Worker, so offline navigation keeps working (see `src/pwa/offline.ts`).
+ */
+const PulsePage = lazy(() => import("./pages/PulsePage"));
+const RulesPage = lazy(() => import("./pages/RulesPage"));
+const SurvivalPage = lazy(() => import("./pages/SurvivalPage"));
+const ItineraryPage = lazy(() => import("./pages/ItineraryPage"));
+const TransitPage = lazy(() => import("./pages/TransitPage"));
+const EmergencyPage = lazy(() => import("./pages/EmergencyPage"));
+const FaqPage = lazy(() => import("./pages/FaqPage"));
 
 /**
  * GitHub Pages serves the app under /<repo>/ (see vite.config.ts), local dev at "/".
