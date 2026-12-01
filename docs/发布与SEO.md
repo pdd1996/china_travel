@@ -1,6 +1,6 @@
 # 发布、分享与收录指引
 
-> 适用于当前线上版本 **v1.0.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
+> 适用于当前线上版本 **v1.12.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
 
 ---
 
@@ -29,7 +29,7 @@
 
 - 静态：`index.html` 内嵌 `WebSite` + `WebApplication` JSON-LD。
 - 动态：`/faq` 由 React 在客户端注入 `FAQPage` JSON-LD（Googlebot 会执行 JS；若后续发现 FAQ 富摘要不收录，可改为预渲染 `/faq`）。
-- 深链注意：GitHub Pages 对 `/china_travel/<route>` 直开返回 `404.html`（内容为 SPA 外壳）。Google 通常能渲染，但若对状态码敏感，可后续引入预渲染/SSG 将 8 条路由输出为静态 HTML。
+- 深链注意：GitHub Pages 对 `/china_travel/<route>` 直开返回 `404.html`（内容为 SPA 外壳）。Google 通常能渲染，但若对状态码敏感，可后续引入预渲染/SSG 将 8 条路由输出为静态 HTML。同一限制下 Lighthouse 线上审计只对首页（200）有效，逐页审计请用本地 `npm run build && npm run preview`。
 
 ## 4. 发布/发帖清单（Reddit 等）
 

@@ -16,7 +16,7 @@ Performance release: route-level code splitting restores the Lighthouse mobile b
 
 ### Notes
 
-- Lighthouse (mobile preset, local production build, 2026-12-01): home Performance **86 → 91**, `/rules` Accessibility **92 → 100**, SEO 100, CLS 0, TBT 230 ms. The pre-split live GitHub Pages baseline was Performance 76; the online re-check is recorded after deployment. Best Practices 81 locally is the known local security-software http injection.
+- Lighthouse (mobile preset, 2026-12-01): local production build home Performance **86 → 91**, `/rules` Accessibility **92 → 100** (all eight routes now 100), SEO 100, CLS 0, TBT 710 → 230 ms. Live GitHub Pages re-check on the same preset: **Performance 76 → 81**, Accessibility 100, Best Practices 100, SEO 100. Best Practices 81 locally is the known local security-software http injection.
 - Test count unchanged (114); `verify:pwa` 35 checks (23 precached URLs); offline E2E 32/32.
 
 ## [1.11.0] — 2026-11-29
