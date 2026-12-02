@@ -43,3 +43,40 @@ jobs:
       # SW takeover + all eight routes render with the network disabled.
       - name: Offline PWA E2E
         run: npm run e2e:offline
+
+  content-eval:
+    name: Rule-fact eval (main's ruler)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # The ruler must not be editable by the code it grades: agents may fix
+      # src/data/**, but touching eval/, tests, scripts/ or CI needs a human
+      # "allow-eval-change" label.
+      - name: Diff-scope guard
+        run: node scripts/check-diff-scope.mjs --base origin/main
+        env:
+          ALLOW_EVAL_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'allow-eval-change') }}
+
+      # Grade the PR with main's assertions, so a branch that weakens eval/
+      # cannot pass its own exam.
+      - name: Restore assertions from main
+        run: |
+          if git cat-file -e origin/main:eval 2>/dev/null; then
+            git checkout origin/main -- eval/
+          else
+            echo "eval/ not on main yet — grading with the PR's own assertions"
+          fi
+
+      - name: Rule-fact assertions
+        run: npm run eval:rules

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "nia.twov",
+    "dataset": "visa",
+    "label": "国家移民管理局 · 过境免签政策（240h 名单：57 国 / 65 口岸 / 24 省）",
+    "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+    "claim": "src/data/visa.ts：240h TWOV 为 57 国 / 65 口岸 / 24 省（页面日期 2026-08-20）"
+  },
+  {
+    "id": "nia.visa-free-list",
+    "dataset": "visa",
+    "label": "国家移民管理局 · 单方面免签国家名单（50 国 / 30 天）",
+    "url": "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html",
+    "claim": "src/data/visa.ts：50 国 30 天单方面免签，48 国窗口至 2026-12-31，俄罗斯 2027-12-31，文莱无截止日"
+  },
+  {
+    "id": "mfa.visa-free-notice",
+    "dataset": "visa",
+    "label": "外交部 · 关于延长单方面免签政策的通知（2025-11-03）",
+    "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+    "claim": "单方面免签延期至 2026-12-31 24:00；瑞典 2025-11-10 起免签"
+  }
+]

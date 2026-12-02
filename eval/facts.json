@@ -1,0 +1,92 @@
+[
+  {
+    "id": "taxrefund.threshold-200",
+    "dataset": "taxRefund",
+    "statement": "离境退税起退点为 200 元（同一店铺同日消费）",
+    "expected": 200,
+    "officialSourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "taxrefund.rate-11",
+    "dataset": "taxRefund",
+    "statement": "退税率 11%，另扣手续费 2%",
+    "expected": 11,
+    "officialSourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "taxrefund.departure-90d",
+    "dataset": "taxRefund",
+    "statement": "离境退税：购物后 90 天内出境",
+    "expected": 90,
+    "officialSourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "taxrefund.instant-28d",
+    "dataset": "taxRefund",
+    "statement": "即买即退：境内退税后 28 天内出境（需信用卡预授权）",
+    "expected": 28,
+    "officialSourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "visa.gb.visa-free-30d",
+    "dataset": "visa",
+    "statement": "英国护照单方面免签 30 天，同时适用 240 小时过境免签",
+    "expected": 30,
+    "officialSourceUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+    "verifiedAt": "2026-11-29",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "visa.us.twov-240h",
+    "dataset": "visa",
+    "statement": "美国护照无单方面免签，但适用 240 小时（10 天）过境免签",
+    "expected": 240,
+    "officialSourceUrl": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+    "verifiedAt": "2026-11-29",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "compliance.beijing-drone-ban",
+    "dataset": "compliance",
+    "statement": "北京全市禁带无人机（含中转、存放、运输），2026-11-15 生效，罚款 500–5,000 元",
+    "expected": "blocker",
+    "officialSourceUrl": "https://www.bjrd.gov.cn/rdzl/dfxfgk/dfxfg/202609/t20260913_4861613.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "blocker",
+    "holdout": false
+  },
+  {
+    "id": "compliance.powerbank-3c",
+    "dataset": "compliance",
+    "statement": "境内航班充电宝需清晰 3C 标识；100/160Wh 容量上限（2025-06-28 起）",
+    "expected": "warning",
+    "officialSourceUrl": "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "pulse.source-required",
+    "dataset": "pulse",
+    "statement": "每条 /pulse 更新必须有 date、lastVerified，且至少一个 officialSourceUrl 或 redditRef",
+    "expected": "all-entries",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-11-27",
+    "severity": "medium",
+    "holdout": false
+  }
+]
