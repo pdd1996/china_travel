@@ -138,7 +138,7 @@ export function evaluateComplianceRules(
           i18n,
           ENGINE_COPY.visaTwov,
           { twovHours, days, twovDays: twovHours / 24 },
-          `Your route matches the ${twovHours}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your ${days}-day stay is inside the ${twovHours / 24}-day limit — keep the confirmed onward ticket handy.`
+          `Your route matches the ${twovHours}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your ${days}-day stay is inside the ${twovHours / 24}-day limit — keep the confirmed onward ticket handy. Within those ${twovHours} hours you may travel between the permitted stay areas of the 24 provinces/regions, but each province only allows the cities/areas listed by NIA.`
         )
       );
     }

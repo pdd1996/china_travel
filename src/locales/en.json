@@ -462,7 +462,7 @@
     "visa": {
       "unknownPassport": "No curated entry rule exists for {{country}} passports yet. Assume a visa or manual TWOV verification is required, and check the official NIA guidance before booking flights.",
       "visaFree": "{{country}} passports currently have visa-free entry for up to {{visaFreeDays}} days, and your {{days}}-day stay fits inside that window.",
-      "twov": "Your route matches the {{twovHours}}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your {{days}}-day stay is inside the {{twovDays}}-day limit — keep the confirmed onward ticket handy.",
+      "twov": "Your route matches the {{twovHours}}-hour transit visa-free (TWOV) pattern: you arrive from a third region and leave to a different third region. Your {{days}}-day stay is inside the {{twovDays}}-day limit — keep the confirmed onward ticket handy. Within those {{twovHours}} hours you may travel between the permitted stay areas of the 24 provinces/regions, but each province only allows the cities/areas listed by NIA.",
       "returningToOrigin": "A → China → A round trips do NOT qualify for TWOV. Put a third country/region (Hong Kong and Macau count) on one leg, or apply for a visa.",
       "exceedsWindow": "Your {{days}}-day stay exceeds the {{twovHours}}-hour TWOV window. Shorten the trip to {{twovDays}} days or less, or apply for a visa.",
       "notOnTwovList": "This passport is not on the curated TWOV list, so a 24-hour airside transit is the only no-visa option we can confirm.",

@@ -1,23 +1,29 @@
 #!/usr/bin/env node
 /**
- * Official-source watcher — prototype for the agent-loop plan (P2 "sentinel").
+ * Official-source watcher — "sentinel" prototype for the agent loop (P2).
  *
- * Reads the fixed official entry points in `eval/sources.json`, fetches each
- * page, normalises the text (drops scripts/styles/tags/entities), and compares
- * it with the last snapshot in `eval/.snapshots/<id>.json`.
+ * Reads the fixed official entry points in `eval/sources.json` and compares the
+ * live page with the last snapshot in `eval/.snapshots/<id>.json`.
  *
- * This script is deterministic on purpose: it does NOT call an LLM. When a page
- * changes it only produces evidence + an issue draft; deciding whether the change
- * actually alters a rule is the agent's job (with a human confirmation for
- * policy changes).
+ * Official pages hide their substance in different places, so we fingerprint
+ * three things:
+ *   1. normalised page text (announcement prose);
+ *   2. content images >= 100 KB (e.g. NIA's 65-port table is a single ~820 KB PNG);
+ *   3. downloadable attachments (.pdf/.wps/.doc/.xls/.zip — e.g. MFA's country list).
+ *
+ * The script is deterministic on purpose: it does NOT call an LLM. When
+ * something changes it only produces evidence + an issue draft; deciding
+ * whether the change actually alters a rule is the agent's job (with a human
+ * confirming policy changes).
  *
  * Usage:
- *   node scripts/watch-sources.mjs                     # check, report unchanged/changed
- *   node scripts/watch-sources.mjs --init              # write baseline snapshots
- *   node scripts/watch-sources.mjs --simulate-change <id>  # demo: pretend <id> changed
- *   node scripts/watch-sources.mjs --json              # machine-readable report
+ *   node scripts/watch-sources.mjs                          # check (text + assets)
+ *   node scripts/watch-sources.mjs --init                   # write baseline snapshots
+ *   node scripts/watch-sources.mjs --simulate-change <id>   # demo: pretend text changed
+ *   node scripts/watch-sources.mjs --simulate-image-change <id>  # demo: pretend an image changed
+ *   node scripts/watch-sources.mjs --json                   # machine-readable report
  *
- * Exit codes: 0 = all unchanged, 2 = at least one page changed, 1 = fetch error.
+ * Exit codes: 0 = all unchanged, 2 = at least one source changed, 1 = page fetch error.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -30,6 +36,12 @@ const SNAPSHOT_DIR = join(ROOT, "eval", ".snapshots");
 const USER_AGENT = "china-travel-copilot-watch/0.1 (+https://github.com/pdd1996/china_travel)";
 const FETCH_TIMEOUT_MS = 25_000;
 const MAX_DIFF_LINES = 8;
+const MAX_IMAGES = 20;
+const MAX_ATTACHMENTS = 10;
+const MAX_ASSET_BYTES = 25 * 1024 * 1024;
+/** NIA/MFA logos and icons are < 40 KB; the 65-port table is ~820 KB. */
+const MIN_CONTENT_IMAGE_BYTES = 100_000;
+const ATTACHMENT_EXT = /\.(pdf|wps|docx?|xlsx?|pptx?|zip|rar|7z|csv)(?:[?#].*)?$/i;
 
 const ENTITIES = {
   "&nbsp;": " ",
@@ -50,6 +62,10 @@ function snapshotPath(id) {
 
 function loadJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error);
 }
 
 function decodeEntities(text) {
@@ -74,8 +90,8 @@ export function normaliseHtml(html) {
     .join("\n");
 }
 
-export function sha256(text) {
-  return createHash("sha256").update(text, "utf8").digest("hex");
+export function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
 }
 
 /** Added/removed lines between the snapshot text and the live text. */
@@ -90,10 +106,48 @@ export function diffLines(oldText, newText) {
   };
 }
 
+/** Added/removed/changed assets, identified by URL; `contentOnly` ignores page chrome (logos). */
+export function diffAssets(previous = [], current = [], { contentOnly = false } = {}) {
+  const pick = (list) => list.filter((item) => !contentOnly || item.content);
+  const before = new Map(pick(previous).map((item) => [item.url, item]));
+  const after = new Map(pick(current).map((item) => [item.url, item]));
+  return {
+    added: [...after.keys()].filter((url) => !before.has(url)),
+    removed: [...before.keys()].filter((url) => !after.has(url)),
+    changed: [...after.keys()].filter(
+      (url) => before.has(url) && before.get(url).hash !== after.get(url).hash
+    ),
+  };
+}
+
 function clip(lines, limit) {
   const kept = lines.slice(0, limit);
   if (lines.length > limit) kept.push(`…（其余 ${lines.length - limit} 行省略）`);
   return kept;
+}
+
+function resolveUrl(raw, pageUrl) {
+  if (!raw || /^(data:|javascript:|mailto:|#)/i.test(raw.trim())) return null;
+  try {
+    const url = new URL(raw.trim(), pageUrl);
+    return /^https?:$/.test(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function extractImageUrls(html, pageUrl) {
+  const urls = [...html.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)]
+    .map((match) => resolveUrl(match[1], pageUrl))
+    .filter(Boolean);
+  return [...new Set(urls)].slice(0, MAX_IMAGES);
+}
+
+function extractAttachmentUrls(html, pageUrl) {
+  const urls = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)]
+    .map((match) => resolveUrl(match[1], pageUrl))
+    .filter((url) => url && ATTACHMENT_EXT.test(url));
+  return [...new Set(urls)].slice(0, MAX_ATTACHMENTS);
 }
 
 async function fetchPage(url) {
@@ -110,28 +164,108 @@ async function fetchPage(url) {
   return response.text();
 }
 
+async function fetchAsset(url) {
+  const response = await fetch(url, {
+    headers: { accept: "*/*", "user-agent": USER_AGENT },
+    redirect: "follow",
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length > MAX_ASSET_BYTES) throw new Error(`too large (${bytes.length} bytes)`);
+  return bytes;
+}
+
+/** Fingerprint the page's content images and downloadable attachments. */
+async function fingerprintAssets(pageUrl, html) {
+  const images = [];
+  const attachments = [];
+  const warnings = [];
+
+  for (const url of extractImageUrls(html, pageUrl)) {
+    try {
+      const bytes = await fetchAsset(url);
+      images.push({
+        url,
+        bytes: bytes.length,
+        hash: sha256(bytes),
+        content: bytes.length >= MIN_CONTENT_IMAGE_BYTES,
+      });
+    } catch (error) {
+      warnings.push({ kind: "image", url, message: errorMessage(error) });
+    }
+  }
+  for (const url of extractAttachmentUrls(html, pageUrl)) {
+    try {
+      const bytes = await fetchAsset(url);
+      attachments.push({ url, bytes: bytes.length, hash: sha256(bytes) });
+    } catch (error) {
+      warnings.push({ kind: "attachment", url, message: errorMessage(error) });
+    }
+  }
+  return { images, attachments, warnings };
+}
+
+function assetCount(diff) {
+  return (diff?.added.length ?? 0) + (diff?.removed.length ?? 0) + (diff?.changed.length ?? 0);
+}
+
 function issueDraft(source, report) {
   const title = `[Source change] ${source.dataset} — ${source.label}`;
+  const what = [
+    report.textChanged ? "**正文**变化" : null,
+    assetCount(report.imageDiff) > 0 ? "**内容图片**变化" : null,
+    assetCount(report.attachmentDiff) > 0 ? "**附件**变化" : null,
+  ].filter(Boolean);
+
   const added = clip(report.added, MAX_DIFF_LINES)
     .map((line) => `> + ${line}`)
     .join("\n");
   const removed = clip(report.removed, MAX_DIFF_LINES)
     .map((line) => `> - ${line}`)
     .join("\n");
+  const imageLines = [
+    ...report.imageDiff.changed.map((url) => `> - 内容图变化：${url}`),
+    ...report.imageDiff.added.map((url) => `> - 新增内容图：${url}`),
+    ...report.imageDiff.removed.map((url) => `> - 移除内容图：${url}`),
+  ].join("\n");
+  const attachmentLines = [
+    ...report.attachmentDiff.changed.map((url) => `> - 附件变化：${url}`),
+    ...report.attachmentDiff.added.map((url) => `> - 新增附件：${url}`),
+    ...report.attachmentDiff.removed.map((url) => `> - 移除附件：${url}`),
+  ].join("\n");
+
   const body = [
-    "由 `scripts/watch-sources.mjs` 自动生成：官方页面内容与上次快照不一致。",
+    `由 \`scripts/watch-sources.mjs\` 自动生成：${what.join("、") || "页面变化"}。`,
     "",
     `- **来源**：${source.label}`,
     `- **URL**：${source.url}`,
     `- **检测时间**：${report.fetchedAt}`,
-    `- **上次快照**：\`${report.previousHash ?? "（无，首次运行）"}\`${report.previousFetchedAt ? `（${report.previousFetchedAt}）` : ""}`,
-    `- **当前哈希**：\`${report.currentHash}\``,
+    `- **上次快照**：${report.previousFetchedAt ?? "（无，首次运行）"}`,
+    `- **正文哈希**：\`${report.currentHash}\`${report.previousHash ? `（上次 \`${report.previousHash}\`）` : ""}`,
     "",
-    "### 变化的正文片段（新增）",
-    "",
-    added || "（无新增行）",
-    ...(removed ? ["", "### 消失的正文片段", "", removed] : []),
-    "",
+    ...(report.textChanged
+      ? [
+          "### 变化的正文片段（新增）",
+          "",
+          added || "（无新增行）",
+          ...(removed ? ["", "### 消失的正文片段", "", removed] : []),
+          "",
+        ]
+      : []),
+    ...(assetCount(report.imageDiff) > 0
+      ? [
+          "### 变化的内容图片（≥100 KB，页面里的表格/图片可能更新了）",
+          "",
+          imageLines,
+          "",
+          "> 图片内容机器读不了，**必须人工打开图片核对**（例如口岸表、名单表）。",
+          "",
+        ]
+      : []),
+    ...(assetCount(report.attachmentDiff) > 0
+      ? ["### 变化的附件（附件里的名单可能更新了）", "", attachmentLines, ""]
+      : []),
     "### 仓库当前表述",
     "",
     source.claim,
@@ -139,6 +273,7 @@ function issueDraft(source, report) {
     "### 复核清单（交给 Agent）",
     "",
     `- [ ] 打开原文核实：变化是否影响 \`${source.dataset}\` 的事实（名单 / 数量 / 日期 / 口岸）`,
+    "- [ ] 图片或附件有变化时，先人工打开确认内容，再判断是否需要改数据",
     "- [ ] 对照 `src/data/*.ts`、`content-zh.ts` 与 `pulse.ts` 的现行表述",
     "- [ ] 产出变更方案；政策类不确定项打 `needs-official-confirmation`，不自行下结论",
     "- [ ] 不修改 `eval/`、测试与 CI；全部通过后开 PR，由人终审",
@@ -146,26 +281,34 @@ function issueDraft(source, report) {
   return { title, body };
 }
 
-function formatReport(reports, errors, { changed, simulatedId }) {
+function formatReport(reports, errors, { changed, simulatedId, simulatedImageId }) {
+  const demo = simulatedId
+    ? ` · 【演示：模拟 ${simulatedId} 正文变化】`
+    : simulatedImageId
+      ? ` · 【演示：模拟 ${simulatedImageId} 图片变化】`
+      : "";
   const lines = [
     "=== 官方来源巡检（scripts/watch-sources.mjs） ===",
-    `快照目录: eval/.snapshots/ · 来源数: ${reports.length}${simulatedId ? ` · 【演示：模拟 ${simulatedId} 发生变化】` : ""}`,
+    `快照目录: eval/.snapshots/ · 来源数: ${reports.length}${demo}`,
     "",
   ];
   for (const report of reports) {
     const icon = { unchanged: "✅", changed: "⚠️", "first-run": "·" }[report.status];
-    lines.push(`${icon} ${report.id.padEnd(24)} ${report.dataset.padEnd(9)} ${report.status.padEnd(10)} ${report.currentHash.slice(0, 12)}  ${report.fetchedAt}`);
+    const assets = `图${report.images.length}/附件${report.attachments.length}`;
+    lines.push(
+      `${icon} ${report.id.padEnd(24)} ${report.dataset.padEnd(9)} ${report.status.padEnd(10)} ${report.currentHash.slice(0, 12)}  ${assets}  ${report.fetchedAt}`
+    );
   }
   lines.push("");
   const firstRun = reports.filter((report) => report.status === "first-run").length;
   if (changed.length === 0) {
     lines.push(
       firstRun > 0
-        ? `结论：首次运行，已写入 ${firstRun} 个基准快照；无需开 Issue。`
-        : "结论：所有来源内容与上次快照一致，无需开 Issue。"
+        ? `结论：首次运行，已写入 ${firstRun} 个基准快照（含正文 + 内容图 + 附件）；无需开 Issue。`
+        : "结论：所有来源的正文、内容图与附件均与上次快照一致，无需开 Issue。"
     );
   } else {
-    lines.push(`结论：${changed.length} 个来源内容变化 → 应自动开 Issue 交给 Agent 核实。`, "");
+    lines.push(`结论：${changed.length} 个来源发生变化 → 应自动开 Issue 交给 Agent 核实。`, "");
     for (const report of changed) {
       lines.push(`--- Issue 草稿：${report.id} ---`);
       lines.push(`标题: ${report.draft.title}`);
@@ -173,8 +316,17 @@ function formatReport(reports, errors, { changed, simulatedId }) {
       lines.push("");
     }
   }
+  const warnings = reports.flatMap((report) =>
+    report.assetWarnings.map((warning) => ({ id: report.id, ...warning }))
+  );
+  if (warnings.length > 0) {
+    lines.push("资产抓取警告（不影响正文判定，但该资产本次无法比对）：");
+    for (const warning of warnings) {
+      lines.push(`  ⚠ ${warning.id} [${warning.kind}] ${warning.url} — ${warning.message}`);
+    }
+  }
   if (errors.length > 0) {
-    lines.push("抓取失败：");
+    lines.push("页面抓取失败：");
     for (const error of errors) lines.push(`  ✗ ${error.id} — ${error.message}`);
   }
   return lines.join("\n");
@@ -185,6 +337,8 @@ async function main() {
   const args = new Set(argv.filter((arg) => arg.startsWith("--")));
   const simulateIndex = argv.indexOf("--simulate-change");
   const simulatedId = simulateIndex >= 0 ? argv[simulateIndex + 1] : null;
+  const simulateImageIndex = argv.indexOf("--simulate-image-change");
+  const simulatedImageId = simulateImageIndex >= 0 ? argv[simulateImageIndex + 1] : null;
   const sources = loadJson(SOURCES_PATH);
   const reports = [];
   const errors = [];
@@ -197,13 +351,15 @@ async function main() {
       const html = await fetchPage(source.url);
       const text = normaliseHtml(html);
       const currentHash = sha256(text);
+      const assets = await fingerprintAssets(source.url, html);
       const path = snapshotPath(source.id);
       const previous = existsSync(path) ? loadJson(path) : null;
 
-      // Demo-only: pretend the page used to be different, without touching files.
+      // Demo-only: pretend the snapshot used to be different, without touching files.
       let oldText = previous?.text;
       let previousHash = previous?.hash;
       let previousFetchedAt = previous?.fetchedAt;
+      let previousImages = previous?.images;
       if (simulatedId === source.id && previous) {
         oldText = previous.text
           .split("\n")
@@ -212,8 +368,28 @@ async function main() {
         previousHash = sha256(oldText);
         previousFetchedAt = "2026-11-29T00:00:00.000Z · 模拟";
       }
+      if (simulatedImageId === source.id && Array.isArray(previous?.images)) {
+        const target = previous.images.find((image) => image.content) ?? previous.images[0];
+        if (target) {
+          previousImages = previous.images.map((image) =>
+            image.url === target.url ? { ...image, hash: sha256("simulated-image-change") } : image
+          );
+          previousFetchedAt = `${previousFetchedAt ?? "（旧快照）"} · 图片模拟`;
+        }
+      }
 
-      const status = oldText == null ? "first-run" : oldText === text ? "unchanged" : "changed";
+      const textChanged = oldText != null && oldText !== text;
+      const hasAssetBaseline = Boolean(previous && Array.isArray(previous.images));
+      const imageDiff = hasAssetBaseline
+        ? diffAssets(previousImages, assets.images, { contentOnly: true })
+        : { added: [], removed: [], changed: [] };
+      const attachmentDiff = hasAssetBaseline
+        ? diffAssets(previous.attachments, assets.attachments)
+        : { added: [], removed: [], changed: [] };
+      const assetsChanged = assetCount(imageDiff) > 0 || assetCount(attachmentDiff) > 0;
+      const status =
+        previous == null ? "first-run" : textChanged || assetsChanged ? "changed" : "unchanged";
+
       const report = {
         id: source.id,
         dataset: source.dataset,
@@ -224,14 +400,22 @@ async function main() {
         currentHash,
         previousHash,
         previousFetchedAt,
+        textChanged,
         added: [],
         removed: [],
+        images: assets.images,
+        attachments: assets.attachments,
+        assetWarnings: assets.warnings,
+        imageDiff,
+        attachmentDiff,
       };
 
       if (status === "changed") {
-        const diff = diffLines(oldText, text);
-        report.added = diff.added;
-        report.removed = diff.removed;
+        if (textChanged) {
+          const diff = diffLines(oldText, text);
+          report.added = diff.added;
+          report.removed = diff.removed;
+        }
         report.draft = issueDraft(source, report);
       }
       reports.push(report);
@@ -239,18 +423,30 @@ async function main() {
       if (args.has("--init")) {
         writeFileSync(
           path,
-          `${JSON.stringify({ id: source.id, url: source.url, fetchedAt, hash: currentHash, text }, null, 2)}\n`
+          `${JSON.stringify(
+            {
+              id: source.id,
+              url: source.url,
+              fetchedAt,
+              hash: currentHash,
+              text,
+              images: assets.images,
+              attachments: assets.attachments,
+            },
+            null,
+            2
+          )}\n`
         );
       }
     } catch (error) {
-      errors.push({ id: source.id, message: error instanceof Error ? error.message : String(error) });
+      errors.push({ id: source.id, message: errorMessage(error) });
     }
   }
 
   const changed = reports.filter((report) => report.status === "changed");
   const output = args.has("--json")
-    ? JSON.stringify({ simulatedId, reports, errors }, null, 2)
-    : formatReport(reports, errors, { changed, simulatedId });
+    ? JSON.stringify({ simulatedId, simulatedImageId, reports, errors }, null, 2)
+    : formatReport(reports, errors, { changed, simulatedId, simulatedImageId });
   console.log(output);
 
   if (errors.length > 0) process.exitCode = 1;
@@ -258,6 +454,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  console.error(errorMessage(error));
   process.exit(1);
 });
