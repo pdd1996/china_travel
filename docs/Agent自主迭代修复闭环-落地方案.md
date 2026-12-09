@@ -344,6 +344,7 @@ rule-report → triaged → agent:design → agent:review → agent:implement �
 ### P2 外循环（1~2 人日）
 
 - 定时任务扩展：月度 reminder 已有；增加"政策窗口 30 天前"提醒（`WATCH_ITEMS` 已支持）+ 事件触发（新 issue 出现即入队）；
+- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 3 个官方入口（正文 / 内容图 / 附件指纹），变化时自动开 `[Source change]` issue——用于兜住 2026-12-31 免签窗口这类"公告可能月中发布"的期限；
 - 分诊 Agent 接 Issue 列表（GitHub API 或 `gh` CLI），自动贴标签、建子任务；
 - **验收**：模拟 3 类 issue（visa 可修 / 政策待确认 / 越界）走通分诊。
 

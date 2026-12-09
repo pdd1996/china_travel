@@ -1,0 +1,41 @@
+name: Official source watch
+
+# Weekly "sentinel" for the curated rule data: fingerprints the official entry
+# points in eval/sources.json (page text + content images + attachments) and opens
+# a [Source change] issue when one of them changes. Deciding whether the change
+# actually alters a rule stays an agent + human job — this workflow only reports.
+#
+# Weekly (not monthly) on purpose: the 2026-12-31 unilateral visa-free window is
+# the next hard policy deadline, and an extension announced mid-December must be
+# noticed before the monthly rule-review run on the 1st.
+
+on:
+  schedule:
+    # Mondays 02:00 UTC (10:00 Beijing time).
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch-sources
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Fingerprint official sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check sources against committed snapshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/watch-sources.mjs --open-issue

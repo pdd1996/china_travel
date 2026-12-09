@@ -22,11 +22,17 @@
  *   node scripts/watch-sources.mjs --simulate-change <id>   # demo: pretend text changed
  *   node scripts/watch-sources.mjs --simulate-image-change <id>  # demo: pretend an image changed
  *   node scripts/watch-sources.mjs --json                   # machine-readable report
+ *   node scripts/watch-sources.mjs --open-issue             # open a [Source change] issue when changed (Actions)
+ *   node scripts/watch-sources.mjs --dry-run                # with --open-issue: show what would be opened
  *
- * Exit codes: 0 = all unchanged, 2 = at least one source changed, 1 = page fetch error.
+ * The weekly `watch-sources.yml` workflow runs this with `--open-issue`; it is
+ * still safe to run by hand (default mode only reports).
+ *
+ * Exit codes: 0 = all unchanged (or changes handled via --open-issue),
+ *             2 = at least one source changed, 1 = page fetch / issue error.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -150,7 +156,9 @@ function extractAttachmentUrls(html, pageUrl) {
   return [...new Set(urls)].slice(0, MAX_ATTACHMENTS);
 }
 
-async function fetchPage(url) {
+const FETCH_ATTEMPTS = 3;
+
+async function fetchPageOnce(url) {
   const response = await fetch(url, {
     headers: { accept: "text/html,application/xhtml+xml,*/*", "user-agent": USER_AGENT },
     redirect: "follow",
@@ -162,6 +170,22 @@ async function fetchPage(url) {
     throw new Error(`unexpected content-type: ${contentType}`);
   }
   return response.text();
+}
+
+/** Scheduled runs go through the public internet, so retry transient failures. */
+async function fetchPage(url) {
+  let lastError;
+  for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      return await fetchPageOnce(url);
+    } catch (error) {
+      lastError = error;
+      if (attempt < FETCH_ATTEMPTS) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1_000));
+      }
+    }
+  }
+  throw new Error(`fetch failed after ${FETCH_ATTEMPTS} attempts: ${errorMessage(lastError)}`);
 }
 
 async function fetchAsset(url) {
@@ -281,6 +305,61 @@ function issueDraft(source, report) {
   return { title, body };
 }
 
+const ISSUE_TITLE_PREFIX = "[Source change]";
+
+async function githubRequest(path, { method = "GET", token, body } = {}) {
+  const response = await fetch(`https://api.github.com${path}`, {
+    method,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+      "User-Agent": "china-travel-copilot-watch",
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!response.ok) {
+    throw new Error(
+      `GitHub API ${method} ${path} failed: ${response.status} ${await response.text()}`
+    );
+  }
+  return response.json();
+}
+
+/**
+ * One open issue per changed source — a weekly re-run must not create duplicates.
+ * The snapshot baseline is refreshed deliberately (with `--init`) inside the fix PR,
+ * so until then the same change keeps being reported; that is why we dedupe.
+ */
+async function openOrUpdateIssue(report) {
+  const token = process.env.GITHUB_TOKEN;
+  const repository = process.env.GITHUB_REPOSITORY;
+  if (!token || !repository) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY are required");
+
+  const [owner, repo] = repository.split("/");
+  const title = `${ISSUE_TITLE_PREFIX} ${report.dataset} — ${report.label}`;
+  const body = [
+    report.draft.body,
+    "",
+    "---",
+    "_`.github/workflows/watch-sources.yml` 每周自动巡检生成；变化证据见上方 diff。核实并合并内容修复后，请在同一次 PR 里运行 `node scripts/watch-sources.mjs --init` 刷新 `eval/.snapshots/` 基线，否则下周会重复报同一变化。_",
+  ].join("\n");
+
+  const openIssues = await githubRequest(`/repos/${owner}/${repo}/issues?state=open&per_page=100`, {
+    token,
+  });
+  const existing = openIssues.find((issue) => issue.title === title);
+  if (existing) return { action: "already-open", number: existing.number, url: existing.html_url };
+
+  const created = await githubRequest(`/repos/${owner}/${repo}/issues`, {
+    method: "POST",
+    token,
+    body: { title, body },
+  });
+  return { action: "created", number: created.number, url: created.html_url };
+}
+
 function formatReport(reports, errors, { changed, simulatedId, simulatedImageId }) {
   const demo = simulatedId
     ? ` · 【演示：模拟 ${simulatedId} 正文变化】`
@@ -339,6 +418,8 @@ async function main() {
   const simulatedId = simulateIndex >= 0 ? argv[simulateIndex + 1] : null;
   const simulateImageIndex = argv.indexOf("--simulate-image-change");
   const simulatedImageId = simulateImageIndex >= 0 ? argv[simulateImageIndex + 1] : null;
+  const openIssue = args.has("--open-issue");
+  const dryRun = args.has("--dry-run");
   const sources = loadJson(SOURCES_PATH);
   const reports = [];
   const errors = [];
@@ -448,9 +529,29 @@ async function main() {
     ? JSON.stringify({ simulatedId, simulatedImageId, reports, errors }, null, 2)
     : formatReport(reports, errors, { changed, simulatedId, simulatedImageId });
   console.log(output);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${output}\n`);
+
+  if (changed.length > 0 && !args.has("--init")) {
+    if (dryRun) {
+      console.log(
+        `\n[dry-run] 将开/更新 ${changed.length} 个 Issue：${changed.map((report) => report.id).join(", ")}`
+      );
+    } else if (openIssue) {
+      for (const report of changed) {
+        try {
+          const result = await openOrUpdateIssue(report);
+          console.log(
+            `[Source change] ${report.id}: ${result.action}${result.url ? ` ${result.url}` : ""}`
+          );
+        } catch (error) {
+          errors.push({ id: report.id, message: `issue: ${errorMessage(error)}` });
+        }
+      }
+    }
+  }
 
   if (errors.length > 0) process.exitCode = 1;
-  else if (changed.length > 0 && !args.has("--init")) process.exitCode = 2;
+  else if (changed.length > 0 && !args.has("--init") && !openIssue) process.exitCode = 2;
 }
 
 main().catch((error) => {
