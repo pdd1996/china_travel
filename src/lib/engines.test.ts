@@ -106,6 +106,46 @@ describe("evaluateComplianceRules", () => {
     });
     expect(result.alerts.some((item) => item.id === "powerbank-3c")).toBe(false);
   });
+
+  it("warns when a passport's visa-free policy window is about to close", () => {
+    const result = evaluateComplianceRules(
+      { ...baseCompliance, passportCountry: "FR", stayDays: 10 },
+      undefined,
+      new Date("2028-12-10T00:00:00Z")
+    );
+    expect(result.transitVisaExplanation).toContain("2028-12-31");
+    expect(result.transitVisaExplanation).toContain("21 days");
+    expect(result.transitVisaExplanation).toMatch(/Verify an extension/);
+  });
+
+  it("warns after the policy window closed without changing curated eligibility facts", () => {
+    const result = evaluateComplianceRules(
+      { ...baseCompliance, passportCountry: "FR", stayDays: 10 },
+      undefined,
+      new Date("2029-01-05T00:00:00Z")
+    );
+    expect(result.transitVisaExplanation).toContain("closed on 2028-12-31");
+    // The curated data still carries 30 days until a human updates it.
+    expect(result.transitVisaEligible).toBe(true);
+  });
+
+  it("does not show the policy-window warning for an unaffected passport or an open window", () => {
+    const unaffected = evaluateComplianceRules(
+      { ...baseCompliance, passportCountry: "US" },
+      undefined,
+      new Date("2028-12-10T00:00:00Z")
+    );
+    expect(unaffected.transitVisaExplanation).not.toMatch(/Heads-up/);
+
+    const stillOpen = evaluateComplianceRules(
+      { ...baseCompliance, passportCountry: "FR", stayDays: 10 },
+      undefined,
+      new Date("2028-01-01T00:00:00Z")
+    );
+    // The curated note still mentions the 2028 window date; the runtime warning
+    // must not be added while the window is open.
+    expect(stillOpen.transitVisaExplanation).not.toMatch(/Heads-up/);
+  });
 });
 
 describe("diagnoseItinerary", () => {
