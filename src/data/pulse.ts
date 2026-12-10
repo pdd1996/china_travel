@@ -13,6 +13,20 @@ import type { PulseCategory, PulseUpdate } from "../types/china-travel";
  */
 export const PULSE_UPDATES: PulseUpdate[] = [
   {
+    id: "visa-free-window-extension-2028",
+    date: "2026-12-10",
+    category: "visa",
+    severity: "tip",
+    title: "30-day unilateral visa-free entry extended to 2028-12-31 for 49 of 50 countries",
+    summary:
+      "MFA's 2026-12-01 notice extends the unilateral visa-free policy for 49 of the 50 listed countries to 2028-12-31 24:00: ordinary-passport holders can enter for business, tourism, family visits, exchanges or transit for up to 30 days without a visa. Brunei remains open-ended, and the notice attaches the authoritative 49-country list — check it for countries such as Russia that previously had a separate window.",
+    action:
+      "For trips before 2028-12-31 no visa is needed for listed countries if you stay 30 days or less; still check the official 49-country list before booking. The 240-hour TWOV route is unchanged.",
+    lastVerified: "2026-12-10",
+    officialSourceUrl:
+      "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
+  },
+  {
     id: "drone-rail-security",
     date: "2026-11-25",
     city: "beijing",
@@ -171,20 +185,6 @@ export const PULSE_UPDATES: PulseUpdate[] = [
       "Check your passport on the official 57-country list before planning a TWOV itinerary, and confirm the arrival port is one of the 65 designated ports.",
     lastVerified: "2026-11-27",
     officialSourceUrl: "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-  },
-  {
-    id: "visa-free-window-2026",
-    date: "2026-11-27",
-    category: "visa",
-    severity: "warning",
-    title: "30-day visa-free entry for most countries runs only to 2026-12-31",
-    summary:
-      "The 50-country unilateral visa-free list gives ordinary-passport holders 30 days, but 48 of those windows expire on 2026-12-31 (Russia runs to 2027-12-31, Brunei is open-ended). Re-verified against MFA/NIA on 2026-11-29: no extension had been published — the 2025-11-03 MFA notice remains the latest, and both official notice lists showed nothing newer.",
-    action:
-      "If you are travelling after 2026-12-31, do not book non-refundable flights on the visa-free assumption: check MFA/NIA for an extension first, or plan for a visa. The 240-hour transit visa-free (TWOV) route has no end date and is the fallback if your routing allows a third-country leg.",
-    lastVerified: "2026-11-29",
-    officialSourceUrl:
-      "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
   },
   {
     id: "tax-refund-threshold-200",

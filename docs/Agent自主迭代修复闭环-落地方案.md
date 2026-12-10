@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | PR 质量门禁 | `.github/workflows/ci.yml` | `typecheck` / `test` / `build` / `verify:pwa` / `e2e:offline` 五连 |
 | 部署门禁 | `.github/workflows/deploy.yml` | push main 再跑一遍验证并部署 Pages |
-| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2026-12-31 等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
+| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2028-12-31 免签延期窗口等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
 | 用户反馈入口 | `.github/ISSUE_TEMPLATE/rule-report.yml` | 必填范围/类别/问题/官方来源；声明不发布未核实报告 |
 | 复核 SOP | `docs/规则复核与踩坑收录流程.md` | 48h 响应、确认/待官方确认/驳回三分支、发布步骤、按数据集复核周期 |
 | 数据单一事实源 | `src/data/verified.ts` | 9 个数据集复核日期；最旧/最新/已刷新口径 |
@@ -344,7 +344,7 @@ rule-report → triaged → agent:design → agent:review → agent:implement �
 ### P2 外循环（1~2 人日）
 
 - 定时任务扩展：月度 reminder 已有；增加"政策窗口 30 天前"提醒（`WATCH_ITEMS` 已支持）+ 事件触发（新 issue 出现即入队）；
-- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 3 个官方入口（正文 / 内容图 / 附件指纹），变化时自动开 `[Source change]` issue——用于兜住 2026-12-31 免签窗口这类"公告可能月中发布"的期限；
+- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 5 个官方入口（正文 / 内容图 / 附件指纹；2026-12-10 补入 MFA 通知公告列表页与 2026-12-01 延期公告页），变化时自动开 `[Source change]` issue。**教训**：原 3 个入口不含 MFA 列表页，2026-12-01 的首发延期公告直到 12-10 人工复核才被发现——"具体通知页"不等于"公告发布渠道"；
 - 分诊 Agent 接 Issue 列表（GitHub API 或 `gh` CLI），自动贴标签、建子任务；
 - **验收**：模拟 3 类 issue（visa 可修 / 政策待确认 / 越界）走通分诊。
 
@@ -376,6 +376,11 @@ rule-report → triaged → agent:design → agent:review → agent:implement �
 1. **仓库是否保持公开**：公开 → holdout 用 L0+L1，暂不做 L2；想真隔离 → 建私有 `china-travel-eval` 仓库。
 2. **Agent 运行环境**：DSH 会话 / 定时任务（推荐，本机可用）vs GitHub Actions + 模型密钥（需额外配置）。
 3. **PR 合并策略**：是否接受"Agent 开 PR、人 merge"；是否允许 Agent 直接 push（不建议）。
+
+> **决策记录（2026-12-10，维护者确认采用本文建议）**
+> 1. 仓库保持 **PUBLIC**（现状），holdout 采用 L0+L1，暂不做 L2 私有仓库；
+> 2. 运行环境：P1 用 **DSH 会话 + 人监督**；Actions 只跑确定性任务（哨兵 / 提醒 / 标签 / 门禁）；模型密钥暂不进 Actions；
+> 3. 合并策略：**Agent 只开 PR、人 merge**，不直接 push main。注意此前全部提交都是直推 main、CI（仅在 PR 触发）从未真正拦截过合并——第一次 PR 才是门禁真正生效的时刻。
 
 ---
 
@@ -469,7 +474,22 @@ package.json          + "eval:rules": "vitest run eval/visible eval/regressions"
 docs/Agent自主迭代修复闭环-落地方案.md（本文）
 ```
 
-> 备注：P0 的评测种子已按本文落地（见附录 D），代码尚未提交。
+> 备注：P0 的评测种子已按本文落地并提交（b28e697，2026-12-02）；2026-12-10 的机制补齐见附录 E。
+
+---
+
+## 附录 E：P0 机制补齐（2026-12-10）
+
+| 文件 | 内容 |
+| --- | --- |
+| `.github/workflows/ci.yml` | `allow-eval-change` 不再只是绕过 diff 守卫：带标签时**跳过**“从 main 恢复 eval”，PR 用自己的新断言判分；不带标签仍用 main 的尺子。新增 `eval-score` 基线步骤与判分口径说明。 |
+| `scripts/check-diff-scope.mjs` | 用 `git diff --name-status` 区分新增/修改：**新增** `eval/regressions/**.test.ts` 放行（关闭 issue 必须沉淀回归断言）；`eval/.snapshots/**` 与 `eval/facts.json` 作为基线/元数据放行并在输出中提示；其余 `eval/`、测试、CI、scripts 仍需人工标签。 |
+| `scripts/eval-score.mjs` + `eval/eval-score.json` | best-so-far 基线：全部断言通过 + 每条 fact 都有 `[fact:<id>]` 标签 + 基线里的 fact id 不得静默删除。CI 的 `content-eval` 每个 PR 都跑。 |
+| `eval/visible/facts.test.ts` + `eval/facts.json` | 断言注册表按 15 条 fact 对齐，新增“注册表完整性 / verifiedAt 不得早于数据集日期”契约测试；新增 `compliance.dataset-date-consistency` 不变量。 |
+| GitHub 标签 | 建立状态机标签：`rule-report`、`triaged`、`agent:design`、`agent:review`、`agent:implement`、`agent:verify`、`ready-to-merge`、`needs-human`、`needs-official-confirmation`、`needs-human-data`、`allow-eval-change`，另加 `rule-review` / `source-change` 两个外循环入口标签；issue 表单与两个脚本已按新标签名接线。 |
+| `docs/规则复核与踩坑收录流程.md` | 明确“数据集日期 = 全量复核日期；部分复核只更新条目日期”，消除附录 D 暴露的语义矛盾。 |
+
+> 2026-12-10 的 CI 结构限制：`npm test`（vitest 默认 include）仍会跑 `eval/visible` 的断言；`eval:rules` 已收敛为 `visible + regressions`，将来若引入私有 holdout 不会从本地命令泄漏。
 
 ---
 
@@ -486,3 +506,5 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 | `scripts/watch-sources.mjs` + `eval/sources.json` | 官方来源巡检原型（P2 哨兵，已可运行） |
 
 已知问题（评测工作顺带暴露，待确认）：`src/data/compliance.ts` 中 `beijing-drone-ban`、`powerbank-3c` 两条的 `lastVerified` 为 `2026-11-27`，而 `DATASET_LAST_VERIFIED.compliance` 仍是 `2026-10-28`。按《规则复核与踩坑收录流程》SOP，条目更新后数据集日期应同步；确认后可修正数据并补一条一致性断言。
+
+> **2026-12-10 处理结论**：这不是数据错误，而是“数据集日期”语义未写清——`DATASET_LAST_VERIFIED` 表示**全量复核**日期，部分条目复核只更新条目级 `lastVerified` 是预期行为。已按此口径修正 SOP §3/§4，并新增 `compliance.dataset-date-consistency` 不变量（条目级 `lastVerified` ≥ 数据集日期）；`compliance` 的 9 条全量复核定在 2027-01 季度批次，届时统一 bump 数据集日期。
