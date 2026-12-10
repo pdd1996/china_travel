@@ -47,6 +47,13 @@ jobs:
   content-eval:
     name: Rule-fact eval (main's ruler)
     runs-on: ubuntu-latest
+    # "allow-eval-change" is a human-only label. It is the one escape hatch that
+    # lets a PR legitimately change assertions (e.g. the 2026-12-31 visa-free
+    # window expiring) AND be graded with its own updated eval/. Without it,
+    # grading always uses origin/main's eval/ — the ruler must not be editable by
+    # the thing being graded.
+    env:
+      ALLOW_EVAL_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'allow-eval-change') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,17 +67,17 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      # The ruler must not be editable by the code it grades: agents may fix
-      # src/data/**, but touching eval/, tests, scripts/ or CI needs a human
-      # "allow-eval-change" label.
+      # Agents may fix src/data/**, but touching eval/, tests, scripts/ or CI needs
+      # a human "allow-eval-change" label. Additions under eval/regressions/ and
+      # metadata-only updates (eval/.snapshots, eval/facts.json) are pre-allowed.
       - name: Diff-scope guard
         run: node scripts/check-diff-scope.mjs --base origin/main
-        env:
-          ALLOW_EVAL_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'allow-eval-change') }}
 
       # Grade the PR with main's assertions, so a branch that weakens eval/
-      # cannot pass its own exam.
+      # cannot pass its own exam. When a maintainer approved an assertion change
+      # with the label, the PR's own eval/ is the ruler for this run.
       - name: Restore assertions from main
+        if: env.ALLOW_EVAL_CHANGE != 'true'
         run: |
           if git cat-file -e origin/main:eval 2>/dev/null; then
             git checkout origin/main -- eval/
@@ -78,5 +85,19 @@ jobs:
             echo "eval/ not on main yet — grading with the PR's own assertions"
           fi
 
+      - name: Explain which ruler is graded
+        run: |
+          if [ "$ALLOW_EVAL_CHANGE" = "true" ]; then
+            echo "allow-eval-change label present: grading with the PR's updated eval/ (maintainer-approved assertion change)."
+          else
+            echo "No allow-eval-change label: grading with origin/main's eval/."
+          fi
+
       - name: Rule-fact assertions
         run: npm run eval:rules
+
+      # best-so-far discipline (plan §5.3): every assertion passes, every fact id
+      # in eval/facts.json is covered by a tagged assertion, and the baseline may
+      # never silently lose a fact id.
+      - name: Eval score vs baseline
+        run: node scripts/eval-score.mjs
