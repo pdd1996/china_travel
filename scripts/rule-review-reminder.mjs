@@ -21,6 +21,8 @@ import { fileURLToPath } from "node:url";
 const AGING_DAYS = 90;
 const STALE_DAYS = 180;
 const ISSUE_TITLE_PREFIX = "[Rule review]";
+/** Intake label consumed by the triage state machine (plan §6.1). */
+const ISSUE_LABEL = "rule-review";
 
 /** Time-sensitive policy windows that are not captured by dataset review dates. */
 export const WATCH_ITEMS = [
@@ -173,14 +175,14 @@ async function openOrUpdateIssue(report) {
     const updated = await githubRequest(`/repos/${owner}/${repo}/issues/${existing.number}`, {
       method: "PATCH",
       token,
-      body: { title, body },
+      body: { title, body, labels: [ISSUE_LABEL] },
     });
     return { action: "updated", number: updated.number, url: updated.html_url };
   }
   const created = await githubRequest(`/repos/${owner}/${repo}/issues`, {
     method: "POST",
     token,
-    body: { title, body },
+    body: { title, body, labels: [ISSUE_LABEL] },
   });
   return { action: "created", number: created.number, url: created.html_url };
 }
