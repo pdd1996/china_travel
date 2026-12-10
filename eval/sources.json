@@ -11,13 +11,27 @@
     "dataset": "visa",
     "label": "国家移民管理局 · 单方面免签国家名单（50 国 / 30 天）",
     "url": "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html",
-    "claim": "src/data/visa.ts：50 国 30 天单方面免签，48 国窗口至 2026-12-31，俄罗斯 2027-12-31，文莱无截止日"
+    "claim": "src/data/visa.ts：NIA 名单页（2026-02-17）为 50 国 / 30 天；窗口日期以 MFA 2026-12-01 延期通知（至 2028-12-31 24:00）为准"
   },
   {
     "id": "mfa.visa-free-notice",
     "dataset": "visa",
-    "label": "外交部 · 关于延长单方面免签政策的通知（2025-11-03）",
+    "label": "外交部 · 关于延长单方面免签政策的通知（2025-11-03，历史通知）",
     "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
-    "claim": "单方面免签延期至 2026-12-31 24:00；瑞典 2025-11-10 起免签"
+    "claim": "历史通知：单方面免签延期至 2026-12-31 24:00；瑞典 2025-11-10 起免签（已被 2026-12-01 通知延长）"
+  },
+  {
+    "id": "mfa.notice-list",
+    "dataset": "visa",
+    "label": "外交部 · 通知公告列表（新的免签/延期公告首发位置）",
+    "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/",
+    "claim": "2026-12-01《关于延长单方面免签政策的通知》即在此列表首发；列表出现新的免签/签证公告时必须人工核实并更新 visa.ts"
+  },
+  {
+    "id": "mfa.visa-free-extension-2026",
+    "dataset": "visa",
+    "label": "外交部 · 关于延长单方面免签政策的通知（2026-12-01，49 国延至 2028-12-31）",
+    "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
+    "claim": "49/50 国 30 天单方面免签延期至 2028-12-31 24:00；官方名单见通知附件（文莱无截止日期）"
   }
 ]

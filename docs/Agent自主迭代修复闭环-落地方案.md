@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | PR 质量门禁 | `.github/workflows/ci.yml` | `typecheck` / `test` / `build` / `verify:pwa` / `e2e:offline` 五连 |
 | 部署门禁 | `.github/workflows/deploy.yml` | push main 再跑一遍验证并部署 Pages |
-| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2026-12-31 等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
+| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2028-12-31 免签延期窗口等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
 | 用户反馈入口 | `.github/ISSUE_TEMPLATE/rule-report.yml` | 必填范围/类别/问题/官方来源；声明不发布未核实报告 |
 | 复核 SOP | `docs/规则复核与踩坑收录流程.md` | 48h 响应、确认/待官方确认/驳回三分支、发布步骤、按数据集复核周期 |
 | 数据单一事实源 | `src/data/verified.ts` | 9 个数据集复核日期；最旧/最新/已刷新口径 |
@@ -344,7 +344,7 @@ rule-report → triaged → agent:design → agent:review → agent:implement �
 ### P2 外循环（1~2 人日）
 
 - 定时任务扩展：月度 reminder 已有；增加"政策窗口 30 天前"提醒（`WATCH_ITEMS` 已支持）+ 事件触发（新 issue 出现即入队）；
-- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 3 个官方入口（正文 / 内容图 / 附件指纹），变化时自动开 `[Source change]` issue——用于兜住 2026-12-31 免签窗口这类"公告可能月中发布"的期限；
+- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 5 个官方入口（正文 / 内容图 / 附件指纹；2026-12-10 补入 MFA 通知公告列表页与 2026-12-01 延期公告页），变化时自动开 `[Source change]` issue。**教训**：原 3 个入口不含 MFA 列表页，2026-12-01 的首发延期公告直到 12-10 人工复核才被发现——"具体通知页"不等于"公告发布渠道"；
 - 分诊 Agent 接 Issue 列表（GitHub API 或 `gh` CLI），自动贴标签、建子任务；
 - **验收**：模拟 3 类 issue（visa 可修 / 政策待确认 / 越界）走通分诊。
 

@@ -98,7 +98,7 @@ PRD Phase 3 第 1 项「“最近踩坑”实时规则短讯」以零后端方�
 
 - **`/pulse` 情报页**（`src/pages/PulsePage.tsx`）：按类别筛选的近期踩坑短讯，每条包含日期、城市、类别、severity、一句话结论、“怎么做”、逐条溯源（官方来源 / r/chinatravel 原帖）；社区报告但尚无官方公告时标记 `Community reported · pending official notice`。
 - **首页「Latest pitfalls & rule updates」模块**：展示最新 3 条 + 规则库时效提示，点击进入完整 feed。
-- **规则时效自动提示**（`src/lib/freshness.ts`）：`src/data/verified.ts` 按 **9 个数据集**分别维护复核日期，界面显示“最旧数据集日期”（保守口径）+ “Re-checked since …”已复核数据集列表；≤90 天显示 Fresh，90–179 天显示“Due for re-check”，≥180 天显示“Possibly out of date”红色警告。规则卡片（`RuleCard`）显示各自的“Last verified · N days ago”。首轮复核（2026-11-27）已更新 visa / taxRefund 数据集与 2 条 compliance 规则；第二轮（2026-11-29）复核 2026-12-31 单方面免签窗口，官方仍未发布延期，`visa` 数据集刷新并在 `/pulse` 提示 48/50 国到期与 TWOV 兜底。详见 [CHANGELOG](CHANGELOG.md) 与 [复核 SOP](docs/规则复核与踩坑收录流程.md)。
+- **规则时效自动提示**（`src/lib/freshness.ts`）：`src/data/verified.ts` 按 **9 个数据集**分别维护复核日期，界面显示“最旧数据集日期”（保守口径）+ “Re-checked since …”已复核数据集列表；≤90 天显示 Fresh，90–179 天显示“Due for re-check”，≥180 天显示“Possibly out of date”红色警告。规则卡片（`RuleCard`）显示各自的“Last verified · N days ago”。首轮复核（2026-11-27）已更新 visa / taxRefund 数据集与 2 条 compliance 规则；第二轮（2026-11-29）复核时官方仍未发布延期；第三轮（2026-12-10）在外交部通知公告列表发现 **2026-12-01 延期公告**（法国等 49 国延至 2028-12-31 24:00），`visa` 数据集与 `/pulse` 已更新，Issue #1 关闭。详见 [CHANGELOG](CHANGELOG.md) 与 [复核 SOP](docs/规则复核与踩坑收录流程.md)。
 - **社区回馈闭环（零后端）**：投稿走 [.github/ISSUE_TEMPLATE/rule-report.yml](.github/ISSUE_TEMPLATE/rule-report.yml) GitHub Issue 表单；维护者按 [docs/规则复核与踩坑收录流程.md](docs/规则复核与踩坑收录流程.md) 在 48 小时内判定、核对官方来源、更新 `src/data/pulse.ts` 与复核日期；部署后已安装用户通过 PWA 新版本提示获得更新。
 - **数据扩展**：新增更新只需编辑 `src/data/pulse.ts`（数据结构 `PulseUpdate`，见 `src/types/china-travel.ts`），无需改页面逻辑。
 
