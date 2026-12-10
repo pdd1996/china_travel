@@ -2,6 +2,7 @@ import { BadgeCheck, ClipboardCheck, ExternalLink } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import ChoiceChips from "../components/ChoiceChips";
+import PolicyWindowBanner from "../components/PolicyWindowBanner";
 import RuleCard from "../components/RuleCard";
 import { useTrip } from "../context/TripContext";
 import {
@@ -81,6 +82,8 @@ export default function RulesPage() {
         <h1 className="text-2xl font-bold text-slate-900">{t("rules.title")}</h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-600">{t("rules.intro")}</p>
       </header>
+
+      <PolicyWindowBanner />
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">

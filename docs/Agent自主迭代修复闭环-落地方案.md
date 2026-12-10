@@ -508,3 +508,14 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 已知问题（评测工作顺带暴露，待确认）：`src/data/compliance.ts` 中 `beijing-drone-ban`、`powerbank-3c` 两条的 `lastVerified` 为 `2026-11-27`，而 `DATASET_LAST_VERIFIED.compliance` 仍是 `2026-10-28`。按《规则复核与踩坑收录流程》SOP，条目更新后数据集日期应同步；确认后可修正数据并补一条一致性断言。
 
 > **2026-12-10 处理结论**：这不是数据错误，而是“数据集日期”语义未写清——`DATASET_LAST_VERIFIED` 表示**全量复核**日期，部分条目复核只更新条目级 `lastVerified` 是预期行为。已按此口径修正 SOP §3/§4，并新增 `compliance.dataset-date-consistency` 不变量（条目级 `lastVerified` ≥ 数据集日期）；`compliance` 的 9 条全量复核定在 2027-01 季度批次，届时统一 bump 数据集日期。
+
+---
+
+## 附录 F：运行时政策窗口保护（2026-12-10）
+
+- **动机**：零后端静态站 + PWA 缓存，12-31 / 2028-12-31 这类政策截止日不能只写在文案里；发版一旦晚于截止日，旧客户端会继续显示“免签”。
+- `src/data/policyWindows.ts`：把官方公告的截止时间变成可计算字段（`endsAt`，北京时间 24:00 = UTC 16:00），提供 `getPolicyWindowState` / `getActivePolicyWindowWarnings` / `getPassportPolicyWindowWarning`；窗口对象现在指向 **2028-12-31**（MFA 2026-12-01 延期后）。
+- `PolicyWindowBanner` 渲染在首页与 `/rules`：窗口进入 30 天倒计时显示 amber 警告，过期后显示 rose“已结束，请核实”；中英双语并链接官方通知。
+- `evaluateComplianceRules(input, i18n?, now?)` 对受影响护照追加“到期临近 / 已过期”的核实提示；`now` 可注入，测试用固定日期（2028-12-10 / 2029-01-05 / 2028-01-01）。
+- 该机制不判断政策，只提示核实；若下一次官方公告再延期，只需更新 `policyWindows.ts` 的 `endsAt` 与 `sources.json` 快照。
+- 2026-12-31 的原始应急链路（到期未延期 → 数据 flip + blocker pulse）因 2026-12-01 延期公告**不再需要**，但同一机制保留给 2028-12-31 及未来的政策窗口。
