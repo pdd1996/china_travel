@@ -2,6 +2,12 @@ name: CI
 
 on:
   pull_request:
+    # `opened` alone is not enough: labels attached by `gh pr create --label`
+    # (or by a maintainer right after opening) arrive in a follow-up API call,
+    # so the create event usually carries no labels and the diff guard would
+    # report ALLOW_EVAL_CHANGE=false. Re-running on `labeled`/`unlabeled` makes
+    # the human approval label effective without an extra empty commit.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
