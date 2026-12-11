@@ -12,8 +12,10 @@
     "test:watch": "vitest",
     "verify:pwa": "node scripts/verify-pwa.mjs",
     "e2e:offline": "node scripts/e2e-offline.mjs",
-    "eval:rules": "vitest run eval/",
+    "eval:rules": "vitest run eval/visible eval/regressions",
+    "eval:score": "node scripts/eval-score.mjs",
     "watch:sources": "node scripts/watch-sources.mjs",
+    "triage:issue": "node scripts/triage-issue.mjs",
     "check:diff": "node scripts/check-diff-scope.mjs",
     "check:diff:worktree": "node scripts/check-diff-scope.mjs --worktree",
     "review:reminder": "node scripts/rule-review-reminder.mjs"

@@ -5,7 +5,7 @@
  * Reads the per-dataset review dates from `src/data/verified.ts`, classifies each
  * dataset (fresh ≤90d / due for re-check 90–179d / stale ≥180d), and checks the
  * hard policy expiry dates that a China travel guide must re-verify (e.g. the
- * 2026-12-31 visa-free window).
+ * 2028-12-31 visa-free extension).
  *
  * Usage:
  *   node scripts/rule-review-reminder.mjs            # human summary + step summary
@@ -21,21 +21,24 @@ import { fileURLToPath } from "node:url";
 const AGING_DAYS = 90;
 const STALE_DAYS = 180;
 const ISSUE_TITLE_PREFIX = "[Rule review]";
+/** Intake label consumed by the triage state machine (plan §6.1). */
+const ISSUE_LABEL = "rule-review";
 
 /** Time-sensitive policy windows that are not captured by dataset review dates. */
 export const WATCH_ITEMS = [
   {
-    date: "2026-12-31",
+    date: "2028-12-31",
     daysBefore: 30,
     label:
-      "The 30-day unilateral visa-free window for 48 of the 50 listed countries expires — re-verify with MFA/NIA and update visa.ts + pulse (Russia runs to 2027-12-31, Brunei is open-ended)",
-    source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+      "The 30-day unilateral visa-free window for 49 of the 50 listed countries expires — re-verify with MFA/NIA and update visa.ts + pulse (Brunei is open-ended; MFA notice 2026-12-01 extended it to 2028-12-31 24:00)",
+    source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   },
   {
     date: "2027-12-31",
     daysBefore: 30,
-    label: "Russia's unilateral 30-day visa-free window expires",
-    source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+    label:
+      "Russia's earlier unilateral visa-free window (2027-12-31) — confirm against the 2026-12-01 extension's 49-country list whether it was superseded (the list is authoritative)",
+    source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   },
 ];
 
@@ -173,14 +176,14 @@ async function openOrUpdateIssue(report) {
     const updated = await githubRequest(`/repos/${owner}/${repo}/issues/${existing.number}`, {
       method: "PATCH",
       token,
-      body: { title, body },
+      body: { title, body, labels: [ISSUE_LABEL] },
     });
     return { action: "updated", number: updated.number, url: updated.html_url };
   }
   const created = await githubRequest(`/repos/${owner}/${repo}/issues`, {
     method: "POST",
     token,
-    body: { title, body },
+    body: { title, body, labels: [ISSUE_LABEL] },
   });
   return { action: "created", number: created.number, url: created.html_url };
 }

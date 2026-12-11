@@ -40,12 +40,22 @@
     "holdout": false
   },
   {
+    "id": "taxrefund.official-source-and-date",
+    "dataset": "taxRefund",
+    "statement": "离境退税条目引用税务总局官方来源（chinatax.gov.cn），且 lastVerified 与 taxRefund 数据集复核日期一致",
+    "expected": "chinatax.gov.cn + date-sync",
+    "officialSourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+    "verifiedAt": "2026-11-27",
+    "severity": "high",
+    "holdout": false
+  },
+  {
     "id": "visa.gb.visa-free-30d",
     "dataset": "visa",
     "statement": "英国护照单方面免签 30 天，同时适用 240 小时过境免签",
     "expected": 30,
     "officialSourceUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "severity": "high",
     "holdout": false
   },
@@ -55,7 +65,17 @@
     "statement": "美国护照无单方面免签，但适用 240 小时（10 天）过境免签",
     "expected": 240,
     "officialSourceUrl": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "visa.entry-source-and-date",
+    "dataset": "visa",
+    "statement": "每个护照条目的 officialSourceUrl 为 https 官方链接，且 lastVerified 与 visa 数据集复核日期一致",
+    "expected": "all-entries",
+    "officialSourceUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
+    "verifiedAt": "2026-12-10",
     "severity": "high",
     "holdout": false
   },
@@ -80,12 +100,52 @@
     "holdout": false
   },
   {
+    "id": "compliance.rule-metadata",
+    "dataset": "compliance",
+    "statement": "每条 compliance 规则都有 https 官方来源，严重级为 blocker/warning/tip",
+    "expected": "all-entries",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-10",
+    "severity": "high",
+    "holdout": false
+  },
+  {
+    "id": "compliance.dataset-date-consistency",
+    "dataset": "compliance",
+    "statement": "每条 compliance 规则的 lastVerified 不早于 DATASET_LAST_VERIFIED.compliance（部分复核只更新条目日期，不 bump 数据集日期）",
+    "expected": ">= dataset-date",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-10",
+    "severity": "high",
+    "holdout": false
+  },
+  {
     "id": "pulse.source-required",
     "dataset": "pulse",
     "statement": "每条 /pulse 更新必须有 date、lastVerified，且至少一个 officialSourceUrl 或 redditRef",
     "expected": "all-entries",
     "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
     "verifiedAt": "2026-11-27",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "pulse.community-reported",
+    "dataset": "pulse",
+    "statement": "至少一条社区报告条目标记 communityReported（未经官方公告不得写成确定事实）",
+    "expected": ">=1",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-10",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "rules.dataset-dates-9",
+    "dataset": "meta",
+    "statement": "9 个规则数据集的复核日期均为合法 ISO 日期",
+    "expected": 9,
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-10",
     "severity": "medium",
     "holdout": false
   }

@@ -306,6 +306,8 @@ function issueDraft(source, report) {
 }
 
 const ISSUE_TITLE_PREFIX = "[Source change]";
+/** Intake label consumed by the triage state machine (plan §6.1). */
+const ISSUE_LABEL = "source-change";
 
 async function githubRequest(path, { method = "GET", token, body } = {}) {
   const response = await fetch(`https://api.github.com${path}`, {
@@ -355,7 +357,7 @@ async function openOrUpdateIssue(report) {
   const created = await githubRequest(`/repos/${owner}/${repo}/issues`, {
     method: "POST",
     token,
-    body: { title, body },
+    body: { title, body, labels: [ISSUE_LABEL] },
   });
   return { action: "created", number: created.number, url: created.html_url };
 }
