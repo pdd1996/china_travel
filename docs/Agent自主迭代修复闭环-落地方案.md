@@ -508,3 +508,17 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 已知问题（评测工作顺带暴露，待确认）：`src/data/compliance.ts` 中 `beijing-drone-ban`、`powerbank-3c` 两条的 `lastVerified` 为 `2026-11-27`，而 `DATASET_LAST_VERIFIED.compliance` 仍是 `2026-10-28`。按《规则复核与踩坑收录流程》SOP，条目更新后数据集日期应同步；确认后可修正数据并补一条一致性断言。
 
 > **2026-12-10 处理结论**：这不是数据错误，而是“数据集日期”语义未写清——`DATASET_LAST_VERIFIED` 表示**全量复核**日期，部分条目复核只更新条目级 `lastVerified` 是预期行为。已按此口径修正 SOP §3/§4，并新增 `compliance.dataset-date-consistency` 不变量（条目级 `lastVerified` ≥ 数据集日期）；`compliance` 的 9 条全量复核定在 2027-01 季度批次，届时统一 bump 数据集日期。
+
+---
+
+## 附录 G：P1/P2 落地记录（2026-12-11）
+
+| 项 | 内容 |
+| --- | --- |
+| `eval/regressions/issue-001-visa-window-extension.test.ts` | **P1 第一条真实回归断言**：窗口延期后不得再出现 2026-12-31 旧口径；`/pulse` 必须带 MFA 官方通知；`WATCH_ITEMS` 与 `DATASET_LAST_VERIFIED.visa` 联动。 |
+| `eval/sources.json` 5 → 8 + 快照刷新 | 新增税务总局离境退税政策库、北京人大无人机规定、民航局充电宝 3C 公告；`--init` 刷新全部快照。 |
+| `.github/workflows/triage.yml` + `scripts/triage-issue.mjs` | 事件驱动**确定性**分诊：类型判定 / 数据集推断 / 官方链接抽取 / 同名 open issue 去重 / 入口标签 / 幂等评论。语义分诊仍需模型，属后续升级项。 |
+| `docs/agent-playbook.md` | 失败案例沉淀：哨兵盲区、标签事件竞态、数据集日期语义、`allow-eval-change` 假开关；附开工检查清单。 |
+| `scripts/triage-issue.test.mjs` | 分诊纯函数单测（6 条），`npm test` 回放。 |
+
+> P1 的"issue → PR → 人 merge"闭环在 2026-12-10 的 #2/#3/#4 已实际跑通（Agent 开 PR、维护者 merge）；本条回归断言是该工单的永久回放资产。
