@@ -55,7 +55,7 @@
     "statement": "英国护照单方面免签 30 天，同时适用 240 小时过境免签",
     "expected": 30,
     "officialSourceUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "severity": "high",
     "holdout": false
   },
@@ -65,7 +65,7 @@
     "statement": "美国护照无单方面免签，但适用 240 小时（10 天）过境免签",
     "expected": 240,
     "officialSourceUrl": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "severity": "high",
     "holdout": false
   },
@@ -75,7 +75,7 @@
     "statement": "每个护照条目的 officialSourceUrl 为 https 官方链接，且 lastVerified 与 visa 数据集复核日期一致",
     "expected": "all-entries",
     "officialSourceUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202511/t20251103_11746081.html",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "severity": "high",
     "holdout": false
   },
