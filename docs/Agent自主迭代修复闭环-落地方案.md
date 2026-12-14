@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | PR 质量门禁 | `.github/workflows/ci.yml` | `typecheck` / `test` / `build` / `verify:pwa` / `e2e:offline` 五连 |
 | 部署门禁 | `.github/workflows/deploy.yml` | push main 再跑一遍验证并部署 Pages |
-| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2026-12-31 等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
+| 规则时效外循环（雏形） | `rule-review.yml` + `scripts/rule-review-reminder.mjs` | 每月 1 日 03:00 UTC；90 天 aging / 180 天 stale；`WATCH_ITEMS` 政策窗口（2028-12-31 免签延期窗口等）提前 30 天提醒；自动建/更新 `[Rule review]` Issue |
 | 用户反馈入口 | `.github/ISSUE_TEMPLATE/rule-report.yml` | 必填范围/类别/问题/官方来源；声明不发布未核实报告 |
 | 复核 SOP | `docs/规则复核与踩坑收录流程.md` | 48h 响应、确认/待官方确认/驳回三分支、发布步骤、按数据集复核周期 |
 | 数据单一事实源 | `src/data/verified.ts` | 9 个数据集复核日期；最旧/最新/已刷新口径 |
@@ -344,7 +344,7 @@ rule-report → triaged → agent:design → agent:review → agent:implement �
 ### P2 外循环（1~2 人日）
 
 - 定时任务扩展：月度 reminder 已有；增加"政策窗口 30 天前"提醒（`WATCH_ITEMS` 已支持）+ 事件触发（新 issue 出现即入队）；
-- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 3 个官方入口（正文 / 内容图 / 附件指纹），变化时自动开 `[Source change]` issue——用于兜住 2026-12-31 免签窗口这类"公告可能月中发布"的期限；
+- 官方来源周检已接线（2026-12-09）：`.github/workflows/watch-sources.yml` 每周一巡检 5 个官方入口（正文 / 内容图 / 附件指纹；2026-12-10 补入 MFA 通知公告列表页与 2026-12-01 延期公告页），变化时自动开 `[Source change]` issue。**教训**：原 3 个入口不含 MFA 列表页，2026-12-01 的首发延期公告直到 12-10 人工复核才被发现——"具体通知页"不等于"公告发布渠道"；
 - 分诊 Agent 接 Issue 列表（GitHub API 或 `gh` CLI），自动贴标签、建子任务；
 - **验收**：模拟 3 类 issue（visa 可修 / 政策待确认 / 越界）走通分诊。
 
@@ -519,3 +519,18 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 - `evaluateComplianceRules(input, i18n?, now?)` 对受影响护照追加“到期临近 / 已过期”的核实提示；`now` 可注入，测试用固定日期（2028-12-10 / 2029-01-05 / 2028-01-01）。
 - 该机制不判断政策，只提示核实；若下一次官方公告再延期，只需更新 `policyWindows.ts` 的 `endsAt` 与 `sources.json` 快照。
 - 2026-12-31 的原始应急链路（到期未延期 → 数据 flip + blocker pulse）因 2026-12-01 延期公告**不再需要**，但同一机制保留给 2028-12-31 及未来的政策窗口。
+
+---
+
+## 附录 G：P1/P2 落地记录（2026-12-11）
+
+| 项 | 内容 |
+| --- | --- |
+| `eval/regressions/issue-001-visa-window-extension.test.ts` | **P1 第一条真实回归断言**：窗口延期后不得再出现 2026-12-31 旧口径；`/pulse` 必须带 MFA 官方通知；`WATCH_ITEMS` 与 `DATASET_LAST_VERIFIED.visa` 联动。 |
+| `eval/sources.json` 5 → 8 + 快照刷新 | 新增税务总局离境退税政策库、北京人大无人机规定、民航局充电宝 3C 公告；`--init` 刷新全部快照。 |
+| `.github/workflows/triage.yml` + `scripts/triage-issue.mjs` | 事件驱动**确定性**分诊：类型判定 / 数据集推断 / 官方链接抽取 / 同名 open issue 去重 / 入口标签 / 幂等评论。语义分诊仍需模型，属后续升级项。 |
+| `docs/agent-playbook.md` | 失败案例沉淀：哨兵盲区、标签事件竞态、数据集日期语义、`allow-eval-change` 假开关；附开工检查清单。 |
+| `scripts/triage-issue.test.mjs` | 分诊纯函数单测（6 条），`npm test` 回放。 |
+
+> P1 的"issue → PR → 人 merge"闭环在 2026-12-10 的 #2/#3/#4 已实际跑通（Agent 开 PR、维护者 merge）；本条回归断言是该工单的永久回放资产。
+

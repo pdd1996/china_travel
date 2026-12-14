@@ -8,7 +8,7 @@
  */
 export const DATASET_LAST_VERIFIED = {
   compliance: "2026-10-28",
-  visa: "2026-11-29",
+  visa: "2026-12-10",
   troubleshoot: "2026-10-28",
   esim: "2026-10-28",
   itinerary: "2026-10-28",

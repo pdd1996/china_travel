@@ -5,9 +5,10 @@ name: Official source watch
 # a [Source change] issue when one of them changes. Deciding whether the change
 # actually alters a rule stays an agent + human job — this workflow only reports.
 #
-# Weekly (not monthly) on purpose: the 2026-12-31 unilateral visa-free window is
-# the next hard policy deadline, and an extension announced mid-December must be
-# noticed before the monthly rule-review run on the 1st.
+# Weekly (not monthly) on purpose: policy notices are published between monthly
+# reviews. The 2026-12-01 extension of the unilateral visa-free window (to
+# 2028-12-31) was published this way. The MFA notice-list source now covers
+# mid-month announcements (added 2026-12-10 after the original 3 pages missed it).
 
 on:
   schedule:
