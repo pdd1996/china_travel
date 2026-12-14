@@ -1,0 +1,43 @@
+name: Issue triage
+
+# Deterministic, event-driven intake for the agent loop (plan §6.1 / P2):
+# classifies the issue by title prefix, infers the dataset from the issue-form
+# Category, flags same-title open duplicates, applies intake labels and posts one
+# idempotent triage comment. It never edits content and never calls an LLM.
+# Semantic judgement stays with the agent/human per docs/规则复核与踩坑收录流程.md.
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to triage (manual run)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: triage-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    name: Classify & label issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # No npm install needed: the script only uses Node builtins + fetch.
+      - name: Triage issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/triage-issue.mjs --issue "${{ github.event.issue.number || inputs.issue_number }}"
