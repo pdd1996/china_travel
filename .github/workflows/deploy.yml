@@ -45,6 +45,12 @@ jobs:
       - name: Verify PWA offline build
         run: npm run verify:pwa
 
+      # Main pushes must clear the same five gates as PRs: the deploy workflow
+      # previously skipped the headless-browser offline E2E, so a regression that
+      # only showed up there could reach production directly.
+      - name: Offline PWA E2E
+        run: npm run e2e:offline
+
       # GitHub Pages serves 404.html for unknown paths; reusing the SPA shell keeps
       # deep links such as /<repo>/rules working on refresh.
       - name: SPA fallback for deep links

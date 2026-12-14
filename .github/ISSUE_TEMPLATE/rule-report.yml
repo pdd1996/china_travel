@@ -1,7 +1,9 @@
 name: Rule report
 description: Report an outdated, wrong or missing China travel rule (visa, packing, payments, transit, medical, tax refund).
 title: "[Rule report] "
-labels: ["rule-report", "triage"]
+# The triage agent adds `triaged` after de-duplicating and scoping the report;
+# the form only applies the intake label (unknown labels would be dropped silently).
+labels: ["rule-report"]
 body:
   - type: markdown
     attributes:
