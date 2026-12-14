@@ -4,6 +4,23 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] — 2026-12-14
+
+Rule-data reliability + agent-loop release: the 2026-12-31 visa-free window was extended to **2028-12-31** (MFA notice 2026-12-01), and the rule-fix loop gained a real grader, a browser-time policy-window guard and deterministic issue triage.
+
+### Changed
+
+- **Visa policy update (MFA 2026-12-01)**: 49 of the 50 unilateral visa-free countries are extended to **2028-12-31 24:00** (Brunei remains open-ended); `visa.ts` notes, Chinese overlays, the `/pulse` entry, `eval/facts.json` and `DATASET_LAST_VERIFIED.visa` (→ 2026-12-10) were refreshed, and `WATCH_ITEMS` moved to 2028-12-31. Issue #1 was closed after live deployment verification.
+- **Policy-window runtime guard**: `src/data/policyWindows.ts` makes the deadline computable in the browser (2028-12-31 16:00 UTC = Beijing 24:00); a bilingual banner on the cockpit and `/rules` warns during the last 30 days and after expiry, and the compliance engine appends a "verify with MFA/NIA" note for affected passports — covering the stale-PWA case without waiting for a deploy.
+- **Rule-fact eval chain (P0)**: `allow-eval-change` now genuinely works (a maintainer-approved PR is graded with its own eval; `labeled` events re-run CI); the diff guard pre-allows new regression assertions, snapshot refreshes and facts metadata; `eval-score.mjs` + `eval-score.json` enforce a best-so-far baseline; `eval/facts.json` (15 ids) is aligned with `[fact:<id>]`-tagged assertions.
+- **Agent loop P1/P2/P3**: first real regression assertion (`eval/regressions/issue-001-visa-window-extension.test.ts`); official-source watch expanded **3 → 8** entries (taxRefund, Beijing drone regulation, CAAC 3C, MFA notice list); deterministic issue-triage workflow (classify / dataset / de-dupe / labels / idempotent comment); `docs/agent-playbook.md` failure-case playbook.
+- **CI / deploy**: main pushes now run the headless offline E2E before deploying; issue/PR templates and the 14 agent-loop labels are wired in.
+
+### Notes
+
+- `npm test` **152 tests / 17 files** (includes 15 visible eval assertions, 3 regressions, 7 triage unit tests and 13 policy-window/engine tests); `eval:rules` 18/18; `verify:pwa` 35 checks; offline E2E 32/32.
+- Live bundle verified after deploy: contains `2028-12-31` and `policyWindow.windows.visa-free-unilateral-2028` in both locale packs.
+
 ## [1.12.0] — 2026-12-01
 
 Performance release: route-level code splitting restores the Lighthouse mobile baseline after the i18n content growth, plus two accessibility fixes on `/rules`.

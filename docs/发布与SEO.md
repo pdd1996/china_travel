@@ -1,6 +1,6 @@
 # 发布、分享与收录指引
 
-> 适用于当前线上版本 **v1.12.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
+> 适用于当前线上版本 **v1.13.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
 
 ---
 
@@ -50,6 +50,6 @@
 ## 6. 发版流程
 
 1. `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run e2e:offline`
-2. 更新 `CHANGELOG.md` 与 `package.json` 版本号；
+2. 更新 `CHANGELOG.md`、`package.json` / `package-lock.json` 版本号，并把 `public/sitemap.xml` 的 8 条 `<lastmod>` 刷成本次发版日期；
 3. push 到 `main` → GitHub Actions 自动 `verify:pwa` 并部署；
 4. 线上抽查：`index.html` 元信息、`og-image.png`、`/faq`、离线 PWA（DevTools → Network → Offline）。
