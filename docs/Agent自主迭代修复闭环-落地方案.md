@@ -511,6 +511,17 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 
 ---
 
+## 附录 F：运行时政策窗口保护（2026-12-10）
+
+- **动机**：零后端静态站 + PWA 缓存，12-31 / 2028-12-31 这类政策截止日不能只写在文案里；发版一旦晚于截止日，旧客户端会继续显示“免签”。
+- `src/data/policyWindows.ts`：把官方公告的截止时间变成可计算字段（`endsAt`，北京时间 24:00 = UTC 16:00），提供 `getPolicyWindowState` / `getActivePolicyWindowWarnings` / `getPassportPolicyWindowWarning`；窗口对象现在指向 **2028-12-31**（MFA 2026-12-01 延期后）。
+- `PolicyWindowBanner` 渲染在首页与 `/rules`：窗口进入 30 天倒计时显示 amber 警告，过期后显示 rose“已结束，请核实”；中英双语并链接官方通知。
+- `evaluateComplianceRules(input, i18n?, now?)` 对受影响护照追加“到期临近 / 已过期”的核实提示；`now` 可注入，测试用固定日期（2028-12-10 / 2029-01-05 / 2028-01-01）。
+- 该机制不判断政策，只提示核实；若下一次官方公告再延期，只需更新 `policyWindows.ts` 的 `endsAt` 与 `sources.json` 快照。
+- 2026-12-31 的原始应急链路（到期未延期 → 数据 flip + blocker pulse）因 2026-12-01 延期公告**不再需要**，但同一机制保留给 2028-12-31 及未来的政策窗口。
+
+---
+
 ## 附录 G：P1/P2 落地记录（2026-12-11）
 
 | 项 | 内容 |
@@ -522,3 +533,4 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 | `scripts/triage-issue.test.mjs` | 分诊纯函数单测（6 条），`npm test` 回放。 |
 
 > P1 的"issue → PR → 人 merge"闭环在 2026-12-10 的 #2/#3/#4 已实际跑通（Agent 开 PR、维护者 merge）；本条回归断言是该工单的永久回放资产。
+

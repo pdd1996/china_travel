@@ -13,6 +13,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import ChoiceChips from "../components/ChoiceChips";
+import PolicyWindowBanner from "../components/PolicyWindowBanner";
 import RuleFreshnessNotice from "../components/RuleFreshnessNotice";
 import { useTrip } from "../context/TripContext";
 import { CITY_LABELS, GROUP_TYPE_LABELS } from "../data/labels";
@@ -167,6 +168,7 @@ export default function HomePage() {
           </Link>
         </div>
         <RuleFreshnessNotice className="mt-3" />
+        <PolicyWindowBanner className="mt-3" />
         <ul className="mt-3 grid gap-2 sm:grid-cols-3">
           {LATEST_UPDATES.map((update) => {
             const item = localized.pulse(update);

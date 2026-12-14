@@ -22,6 +22,8 @@ export const ENGINE_COPY = {
   visaExceedsWindow: "engines.visa.exceedsWindow",
   visaNotOnTwovList: "engines.visa.notOnTwovList",
   visaVerifyManually: "engines.visa.verifyManually",
+  visaPolicyWindowExpiring: "engines.visa.policyWindowExpiring",
+  visaPolicyWindowExpired: "engines.visa.policyWindowExpired",
   itineraryHolidayTitle: "engines.itinerary.holidayTitle",
   itineraryHolidayRecommendation: "engines.itinerary.holidayRecommendation",
   itineraryPaceBlockerTitle: "engines.itinerary.paceBlockerTitle",

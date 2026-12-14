@@ -142,7 +142,7 @@ const taxRefundCases: TaxRefundInput[] = [
 
 describe("engine copy i18n contract", () => {
   it("ships every engine template in both language packs with matching placeholders", () => {
-    expect(ENGINE_COPY_KEYS).toHaveLength(26);
+    expect(ENGINE_COPY_KEYS).toHaveLength(28);
     const flatEn = flatten(en);
     const flatZh = flatten(zhCN);
     for (const key of ENGINE_COPY_KEYS) {
@@ -177,6 +177,25 @@ describe("evaluateComplianceRules (zh-CN)", () => {
     expect(result.transitVisaExplanation).not.toMatch(/visa-free entry for up to/i);
     // Chinese typography: sentences run together without the English space joiner.
     expect(result.transitVisaExplanation).not.toContain("。 ");
+  });
+
+  it("localises the runtime policy-window warning near and after expiry", () => {
+    const expiring = evaluateComplianceRules(
+      { ...complianceBase, passportCountry: "FR", stayDays: 10 },
+      zhI18n,
+      new Date("2028-12-10T00:00:00Z")
+    );
+    expect(expiring.transitVisaExplanation).toMatch(CJK);
+    expect(expiring.transitVisaExplanation).toContain("2028-12-31");
+    expect(expiring.transitVisaExplanation).not.toContain("Heads-up");
+
+    const expired = evaluateComplianceRules(
+      { ...complianceBase, passportCountry: "FR", stayDays: 10 },
+      zhI18n,
+      new Date("2029-01-05T00:00:00Z")
+    );
+    expect(expired.transitVisaExplanation).toContain("已于北京时间");
+    expect(expired.transitVisaExplanation).not.toContain("Heads-up");
   });
 
   it("localises the round-trip and window-exceeded branches", () => {

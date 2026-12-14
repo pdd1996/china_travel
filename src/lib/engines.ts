@@ -10,6 +10,7 @@ import {
   WINTER_MONTHS,
 } from "../data/itinerary";
 import { EXIT_PORTS, SHENZHEN_EXIT_NOTE, TAX_REFUND_POLICY } from "../data/taxRefund";
+import { getPassportPolicyWindowWarning } from "../data/policyWindows";
 import { TROUBLESHOOT_NODES, TROUBLESHOOT_ROOTS } from "../data/troubleshoot";
 import { VISA_ENTRY_RULES } from "../data/visa";
 import { ENGINE_COPY, type EngineI18n } from "./engineI18n";
@@ -92,11 +93,14 @@ function findVisaRule(passportCountry: string): NationalityVisaRule | undefined 
  * baggage and passport rule whose declarative trigger matches the traveller's input.
  *
  * Pass an `EngineI18n` context to localise the generated explanation; without it the
- * output is the canonical English prose.
+ * output is the canonical English prose. The optional `now` clock drives the runtime
+ * policy-window warning (expiring within 30 days / already closed); it is injectable
+ * so tests can pin a date.
  */
 export function evaluateComplianceRules(
   input: ComplianceCheckInput,
-  i18n?: EngineI18n
+  i18n?: EngineI18n,
+  now: Date = new Date()
 ): ComplianceCheckResult {
   const countryCode = input.passportCountry.trim().toUpperCase() || "??";
   const visaRule = findVisaRule(countryCode);
@@ -174,6 +178,33 @@ export function evaluateComplianceRules(
     }
     explanation.push(i18n?.visaNote(countryCode) ?? visaRule.notes);
   }
+  // Runtime guard for hard policy deadlines: the curated data may still say
+  // "30-day visa-free" while the official window is about to close or has just
+  // closed. The guard never decides policy — it tells the traveller to verify.
+  const policyWindow = getPassportPolicyWindowWarning(countryCode, now);
+  if (policyWindow) {
+    const date = policyWindow.window.endsAt.slice(0, 10);
+    if (policyWindow.status === "expired") {
+      explanation.push(
+        copy(
+          i18n,
+          ENGINE_COPY.visaPolicyWindowExpired,
+          { country: countryCode, date },
+          `Heads-up: the 30-day unilateral visa-free window for ${countryCode} passports closed on ${date} 24:00 Beijing time. This guide may not reflect a late extension or a replacement policy — confirm with MFA/NIA before assuming visa-free entry; otherwise you need a visa or a qualifying 240-hour transit.`
+        )
+      );
+    } else {
+      explanation.push(
+        copy(
+          i18n,
+          ENGINE_COPY.visaPolicyWindowExpiring,
+          { country: countryCode, date, days: policyWindow.daysUntilClose },
+          `Heads-up: the 30-day unilateral visa-free window for ${countryCode} passports ends on ${date} 24:00 Beijing time (in ${policyWindow.daysUntilClose} days). Verify an extension with MFA/NIA before booking; if it lapses unextended you will need a visa or a qualifying 240-hour transit.`
+        )
+      );
+    }
+  }
+
   if (!eligible) {
     explanation.push(
       copy(

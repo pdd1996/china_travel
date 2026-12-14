@@ -333,6 +333,16 @@
       "cons": "Cons"
     }
   },
+  "policyWindow": {
+    "windows": {
+      "visa-free-unilateral-2028": "30-day unilateral visa-free window (49 of 50 listed countries)"
+    },
+    "titleExpiring": "Policy window closes {{date}} — {{days}} days left",
+    "bodyExpiring": "{{label}} ends at {{date}} 24:00 Beijing time. Extensions are often announced late: verify with MFA/NIA before booking, or plan for a visa / qualifying 240-hour transit after that date.",
+    "titleExpired": "Policy window closed {{date}} — verify before travel",
+    "bodyExpired": "{{label}} closed on {{date}}. This guide may not reflect a late extension: confirm with MFA/NIA before relying on visa-free entry; otherwise you need a visa or a qualifying 240-hour transit.",
+    "source": "Official MFA notice"
+  },
   "pulse": {
     "eyebrow": "PRD Phase 3 · recent pitfalls",
     "title": "Recent pitfalls & rule updates",
@@ -466,7 +476,9 @@
       "returningToOrigin": "A → China → A round trips do NOT qualify for TWOV. Put a third country/region (Hong Kong and Macau count) on one leg, or apply for a visa.",
       "exceedsWindow": "Your {{days}}-day stay exceeds the {{twovHours}}-hour TWOV window. Shorten the trip to {{twovDays}} days or less, or apply for a visa.",
       "notOnTwovList": "This passport is not on the curated TWOV list, so a 24-hour airside transit is the only no-visa option we can confirm.",
-      "verifyManually": "Treat this as “not verified” rather than “refused”: confirm eligibility with NIA and your airline before paying for flights."
+      "verifyManually": "Treat this as “not verified” rather than “refused”: confirm eligibility with NIA and your airline before paying for flights.",
+      "policyWindowExpiring": "Heads-up: the 30-day unilateral visa-free window for {{country}} passports ends on {{date}} 24:00 Beijing time (in {{days}} days). Verify an extension with MFA/NIA before booking; if it lapses unextended you will need a visa or a qualifying 240-hour transit.",
+      "policyWindowExpired": "Heads-up: the 30-day unilateral visa-free window for {{country}} passports closed on {{date}} 24:00 Beijing time. This guide may not reflect a late extension or a replacement policy — confirm with MFA/NIA before assuming visa-free entry; otherwise you need a visa or a qualifying 240-hour transit."
     },
     "itinerary": {
       "holidayTitle": "Dates overlap {{name}} {{year}}",
