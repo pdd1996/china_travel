@@ -7,7 +7,7 @@
  * both the oldest (conservative) library date and what was re-checked since.
  */
 export const DATASET_LAST_VERIFIED = {
-  compliance: "2026-10-28",
+  compliance: "2026-12-15",
   visa: "2026-12-10",
   troubleshoot: "2026-10-28",
   esim: "2026-10-28",

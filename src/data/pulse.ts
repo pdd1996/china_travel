@@ -13,6 +13,20 @@ import type { PulseCategory, PulseUpdate } from "../types/china-travel";
  */
 export const PULSE_UPDATES: PulseUpdate[] = [
   {
+    id: "compliance-full-review-2026-12",
+    date: "2026-12-15",
+    category: "packing",
+    severity: "tip",
+    title: "All nine compliance & packing rules re-checked; Beijing drone fines split clarified",
+    summary:
+      "Full re-check of every compliance rule against official sources. Beijing's drone regulation (revised 2026-09-11, effective 2026-11-15) again confirms the city-wide ban on flying, holding/storing and transporting drones; penalties are confiscation plus 500–5,000 RMB for holding/storing/transporting, and 1,000–10,000 RMB for flying. CAAC's 2025-06-26 notice (3C-marked power banks on domestic flights from 2025-06-28) is unchanged; the HSR 130cm/20kg limit, Air China 5kg report, nicotine-pouch caution and passport-original advice remain as previously verified.",
+    action:
+      "No packing changes: leave drones out of Beijing, bring only clearly 3C-marked power banks on domestic flights (carry-on, ≤100Wh), and carry your physical passport.",
+    lastVerified: "2026-12-15",
+    officialSourceUrl:
+      "https://www.bjrd.gov.cn/rdzl/dfxfgk/dfxfg/202609/t20260913_4861613.html",
+  },
+  {
     id: "visa-free-window-extension-2028",
     date: "2026-12-10",
     category: "visa",
@@ -165,7 +179,7 @@ export const PULSE_UPDATES: PulseUpdate[] = [
     severity: "blocker",
     title: "Beijing drone rules tightened: possession, storage and transit are now banned",
     summary:
-      "The revised Beijing drone regulation took effect on 2026-11-15: the whole municipality is a controlled area, and holding/storing drones or their core parts — as well as transporting or carrying them into Beijing — is prohibited, not just flying. Police confirmed it also applies to transit passengers passing through Beijing and to all transport modes. Penalty: confiscation plus 500–5,000 RMB for individuals.",
+      "The revised Beijing drone regulation took effect on 2026-11-15: the whole municipality is a controlled area, and holding/storing drones or their core parts — as well as transporting or carrying them into Beijing — is prohibited, not just flying. Police confirmed it also applies to transit passengers passing through Beijing and to all transport modes. Penalty: confiscation plus 500–5,000 RMB for holding/storing/transporting, and 1,000–10,000 RMB for flying.",
     action:
       "Do not bring a drone into or through Beijing. Store it in another city, ship it around Beijing, or leave it at home if Beijing is anywhere on the route.",
     redditRef: "1xf3qf7 / 1xc0xzk",

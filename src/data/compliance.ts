@@ -15,10 +15,10 @@ export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
     severity: "blocker",
     title: "Do NOT bring a drone into Beijing (possession, storage and transit are banned too)",
     summary:
-      "Beijing's revised drone regulation, effective 2026-11-15, makes the whole city a controlled area: flying, holding/storing drones and their core parts, and transporting or carrying them into Beijing are all prohibited. Police confirm it applies to transit passengers passing through Beijing and to every mode (self-driving, rail, coach, courier). Individuals fined 500–5,000 RMB plus confiscation.",
+      "Beijing's revised drone regulation, effective 2026-11-15, makes the whole city a controlled area: flying, holding/storing drones and their core parts, and transporting or carrying them into Beijing are all prohibited. Police confirm it applies to transit passengers passing through Beijing and to every mode (self-driving, rail, coach, courier). Individuals face confiscation plus 500–5,000 RMB for holding, storing or transporting a drone, and 1,000–10,000 RMB for flying one.",
     actionRequired:
       "Leave the drone in storage at a hotel in another city (e.g. Shanghai), or ship it ahead avoiding Beijing entirely. A Beijing transit or layover is not a loophole — do not test your luck at security.",
-    lastVerified: "2026-11-27",
+    lastVerified: "2026-12-15",
     redditRef: "1xf3qf7 / 1xc0xzk",
     officialSourceUrl:
       "https://www.bjrd.gov.cn/rdzl/dfxfgk/dfxfg/202609/t20260913_4861613.html",
@@ -33,7 +33,7 @@ export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
       "Since 2025-06-28, passengers on domestic (境内) flights may not carry power banks without a 3C mark, with an unclear mark, or from a recalled batch. Capacity limits: ≤100Wh no approval, 100–160Wh with airline approval and max 2 units, >160Wh prohibited; carry-on only.",
     actionRequired:
       "Check the printed 3C mark and capacity label before flying, or buy a 3C-certified unit after landing. Keep power banks in your cabin bag, never in checked luggage. The 3C rule is scoped to domestic flights — check your airline for international legs.",
-    lastVerified: "2026-11-27",
+    lastVerified: "2026-12-15",
     redditRef: "1xcamb4",
     officialSourceUrl: "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
     trigger: {
