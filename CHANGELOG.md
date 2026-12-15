@@ -4,6 +4,27 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [1.14.0] — 2026-12-15
+
+Static pre-render (SSG) for the seven deep routes, plus the post-1.13.0 agent-loop increments.
+
+### Added
+
+- **SSG pre-render** (`scripts/prerender.mjs`, run after `npm run build` in CI and deploy): boots the built app in headless Chrome and writes `dist/<route>/index.html` for `/pulse`, `/rules`, `/survival`, `/itinerary`, `/transit`, `/emergency` and `/faq`. Direct deep links now serve a real HTML document with rendered `#root` markup, route-specific `<title>` / meta description / self-canonical / `og:url`, and static `FAQPage` JSON-LD on `/faq`; unknown paths still fall back to the `404.html` SPA shell.
+- **Per-route document metadata** (`Layout.tsx` + `meta.routes.*` in both locale packs): the browser tab title and meta description follow the active route and locale; the same values feed the pre-render, so tabs, static HTML and shared links agree.
+- **P2/P3 loop increments (post-1.13.0)**: P3 fact assertions for the remaining six datasets (itinerary / emergency / stay / esim / transit / troubleshoot — `eval/facts.json` 15 → 23, baseline 23 fact ids / 26 assertions), and the 8-source sentinel baseline refresh after triaging the first scheduled run (#7–#9: all benign list-page / attachment churn).
+
+### Changed
+
+- `public/sitemap.xml`: the seven deep URLs now use their canonical trailing-slash form (`/rules/` … `/faq/`), matching the directory-index URLs produced by the pre-render; `lastmod` → 2026-12-15.
+- CI `verify` and the deploy workflow run `npm run prerender` between `verify:pwa` and the offline E2E; deploy keeps the `404.html` fallback.
+- `docs/发布与SEO.md`, `README.md` and the architecture doc now describe the SSG deep-link behaviour (no longer "404 + SPA shell only").
+
+### Notes
+
+- `npm test` **18 files / 165 tests**; `eval:rules` 26/26; `verify:pwa` 35 checks; pre-render 50 checks over 7 routes; offline E2E 32/32.
+- All eight sitemap URLs are now real HTML documents, so deep links can be submitted to Google Search Console / Bing without tripping the 404 filter.
+
 ## [1.13.0] — 2026-12-14
 
 Rule-data reliability + agent-loop release: the 2026-12-31 visa-free window was extended to **2028-12-31** (MFA notice 2026-12-01), and the rule-fix loop gained a real grader, a browser-time policy-window guard and deterministic issue triage.

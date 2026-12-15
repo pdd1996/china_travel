@@ -1,6 +1,6 @@
 # 发布、分享与收录指引
 
-> 适用于当前线上版本 **v1.13.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
+> 适用于当前线上版本 **v1.14.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
 
 ---
 
@@ -20,16 +20,16 @@
 1. **Google Search Console**：<https://search.google.com/search-console>
    - 添加资源（URL 前缀：`https://pdd1996.github.io/china_travel/`）。
    - 验证推荐用「HTML 文件」：下载 `googlexxxxx.html` 放到 `public/` 根目录，push 部署后回到 GSC 点验证（文件会随站点发布）。
-   - 提交 sitemap：`https://pdd1996.github.io/china_travel/sitemap.xml`。
-   - 对 8 条路由（`/`、`/pulse`、`/rules`、`/survival`、`/itinerary`、`/transit`、`/emergency`、`/faq`）使用「网址检查 → 请求编入索引」。
+   - 提交 sitemap：`https://pdd1996.github.io/china_travel/sitemap.xml`（8 条 URL；7 条深链使用带尾斜杠的 canonical 形式）。
+   - 对 8 条路由（`/`、`/pulse/`、`/rules/`、`/survival/`、`/itinerary/`、`/transit/`、`/emergency/`、`/faq/`）使用「网址检查 → 请求编入索引」。7 条深链已由 `npm run prerender` 输出静态 HTML（真实 200 + 每路由 title/description/canonical），可直接请求收录。
 2. **Bing Webmaster Tools**：<https://www.bing.com/webmasters>，可一键从 GSC 导入，同样提交 sitemap。
 3. **Yandex / 百度**：按需补充；面向外国游客时优先级低于 Google/Bing。
 
 ## 3. 结构化数据说明
 
 - 静态：`index.html` 内嵌 `WebSite` + `WebApplication` JSON-LD。
-- 动态：`/faq` 由 React 在客户端注入 `FAQPage` JSON-LD（Googlebot 会执行 JS；若后续发现 FAQ 富摘要不收录，可改为预渲染 `/faq`）。
-- 深链注意：GitHub Pages 对 `/china_travel/<route>` 直开返回 `404.html`（内容为 SPA 外壳）。Google 通常能渲染，但若对状态码敏感，可后续引入预渲染/SSG 将 8 条路由输出为静态 HTML。同一限制下 Lighthouse 线上审计只对首页（200）有效，逐页审计请用本地 `npm run build && npm run preview`。
+- 静态（SSG）：7 条深链由 `scripts/prerender.mjs` 预渲染为 `dist/<route>/index.html`，含渲染后的 `#root`、每路由 `<title>` / description / self-canonical / `og:url`；`/faq` 的 `FAQPage` JSON-LD 也随之静态化（不再依赖 JS 注入）。
+- 深链：直开 `/china_travel/<route>` 现在返回真实 HTML（GitHub Pages 目录索引；无尾斜杠时由 Pages 重定向到 `<route>/`）；首页仍是手写 `index.html` + SPA 渲染，未知路径仍由 `404.html` 的 SPA 外壳兜底。逐页 Lighthouse 线上审计可直接进行（或本地 `npm run build && npm run prerender && npm run preview`）。
 
 ## 4. 发布/发帖清单（Reddit 等）
 
@@ -49,7 +49,7 @@
 
 ## 6. 发版流程
 
-1. `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run e2e:offline`
-2. 更新 `CHANGELOG.md`、`package.json` / `package-lock.json` 版本号，并把 `public/sitemap.xml` 的 8 条 `<lastmod>` 刷成本次发版日期；
-3. push 到 `main` → GitHub Actions 自动 `verify:pwa` 并部署；
-4. 线上抽查：`index.html` 元信息、`og-image.png`、`/faq`、离线 PWA（DevTools → Network → Offline）。
+1. `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run prerender && npm run e2e:offline`
+2. 更新 `CHANGELOG.md`、`package.json` / `package-lock.json` 版本号，并把 `public/sitemap.xml` 的 8 条 `<lastmod>` 刷成本次发版日期（深链保持尾斜杠 canonical 形式）；
+3. push 到 `main` → GitHub Actions 自动 `verify:pwa` → `prerender` → `e2e:offline` 并部署；
+4. 线上抽查：首页元信息、`og-image.png`、任意深链（如 `/rules/`）直开的状态码 / `<title>` / canonical、`/faq` 源码里的 `FAQPage`、离线 PWA（DevTools → Network → Offline）。

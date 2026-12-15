@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { BILINGUAL_CARDS } from "../data/emergency";
 import { SUPPORTED_LOCALES, normalizeLocale, setAppLocale } from "../i18n";
 import BilingualCard from "./BilingualCard";
@@ -30,18 +30,58 @@ const NAV_ITEMS = [
 ];
 
 /**
+ * Per-route document title + meta description keys (single source of truth for
+ * the browser tab, the SSG pre-render script and social/link previews).
+ * The values live in `src/locales/*.json` under `meta.routes.<key>`.
+ */
+const ROUTE_META = {
+  "/": { title: "meta.routes.home.title", description: "meta.routes.home.description" },
+  "/pulse": { title: "meta.routes.pulse.title", description: "meta.routes.pulse.description" },
+  "/rules": { title: "meta.routes.rules.title", description: "meta.routes.rules.description" },
+  "/survival": {
+    title: "meta.routes.survival.title",
+    description: "meta.routes.survival.description",
+  },
+  "/itinerary": {
+    title: "meta.routes.itinerary.title",
+    description: "meta.routes.itinerary.description",
+  },
+  "/transit": {
+    title: "meta.routes.transit.title",
+    description: "meta.routes.transit.description",
+  },
+  "/emergency": {
+    title: "meta.routes.emergency.title",
+    description: "meta.routes.emergency.description",
+  },
+  "/faq": { title: "meta.routes.faq.title", description: "meta.routes.faq.description" },
+} as const;
+
+type RoutePath = keyof typeof ROUTE_META;
+
+/** Normalise `/rules/` → `/rules` so trailing-slash deep links still match. */
+function resolveRouteMeta(pathname: string): (typeof ROUTE_META)[RoutePath] {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  return ROUTE_META[normalized as RoutePath] ?? ROUTE_META["/"];
+}
+
+/**
  * App shell: sticky header (desktop nav + locale switcher), mobile bottom tab bar
  * (keeps 375px usable), disclaimer footer and the global bilingual emergency drawer.
  */
 export default function Layout() {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const routeMeta = resolveRouteMeta(location.pathname);
   const currentLocale = normalizeLocale(i18n.language);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
 
-  // Sync document.title whenever the locale changes
+  // Per-route title + description, re-applied whenever the locale or route changes.
   useEffect(() => {
-    document.title = t("meta.title");
-  }, [t]);
+    document.title = t(routeMeta.title);
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", t(routeMeta.description));
+  }, [t, routeMeta]);
 
   useEffect(() => {
     if (!emergencyOpen) return;
