@@ -148,5 +148,85 @@
     "verifiedAt": "2026-12-10",
     "severity": "medium",
     "holdout": false
+  },
+  {
+    "id": "itinerary.pace-thresholds",
+    "dataset": "itinerary",
+    "statement": "行程体检的配速阈值：每站至少 2.5 天（硬下限 1.5 天）",
+    "expected": "minDaysPerStop=2.5 / hardFloorDaysPerStop=1.5",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "itinerary.holiday-windows",
+    "dataset": "itinerary",
+    "statement": "6 个节假日窗口（2026 / 2027 各 3 个），每条都有官方来源与拥挤提示；2027 年窗口在国务院安排公布前保持 isApproximate",
+    "expected": "6 windows / 2027 approximate",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "emergency.hospital-directory",
+    "dataset": "emergency",
+    "statement": "国际医院目录 9 家，每条要有中英文院名、所在城市与费用区间",
+    "expected": 9,
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "emergency.bilingual-cards",
+    "dataset": "emergency",
+    "statement": "11 张可出示双语卡，chineseText 必须为简体中文且非空",
+    "expected": 11,
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "stay.neighborhoods",
+    "dataset": "stay",
+    "statement": "11 条住宿片区决策，每条要有片区名、适合人群与外宾登记提示",
+    "expected": 11,
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "esim.plan-matrix",
+    "dataset": "esim",
+    "statement": "5 个 eSIM 方案的矩阵：provider / planName / notes 完整，TikTok 状态为 yes / no / inconsistent",
+    "expected": 5,
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "transit.playbooks",
+    "dataset": "transit",
+    "statement": "4 条枢纽换乘指南 + 4 条景区交通 SOP；换乘建议缓冲 > 0，步骤 / 坑点非空",
+    "expected": "4 guides / 4 SOPs",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
+  },
+  {
+    "id": "troubleshoot.tree-integrity",
+    "dataset": "troubleshoot",
+    "statement": "16 个故障排查节点 / 5 个主题入口；所有跳转目标存在，叶子节点有步骤与兜底建议",
+    "expected": "16 nodes / 5 roots",
+    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
+    "verifiedAt": "2026-12-14",
+    "severity": "medium",
+    "holdout": false
   }
 ]
