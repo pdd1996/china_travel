@@ -157,26 +157,34 @@ function main() {
   } catch {
     problems.push("eval/eval-score.json is missing or unreadable — run with --write");
   }
+  let baselineAdded = [];
   if (baseline) {
-    const removed = (baseline.factIds ?? []).filter((id) => !factIds.includes(id));
+    const baselineIds = baseline.factIds ?? [];
+    const removed = baselineIds.filter((id) => !factIds.includes(id));
+    baselineAdded = factIds.filter((id) => !baselineIds.includes(id));
     if (removed.length > 0) {
       problems.push(`fact ids removed since baseline: ${removed.join(", ")}`);
     }
     if (Number(baseline.total) > score.total) {
       problems.push(`assertion count dropped below baseline (${baseline.total} → ${score.total})`);
     }
-    console.log(
-      `baseline: eval/eval-score.json (${(baseline.factIds ?? []).length} fact id(s)) — ${
-        (baseline.factIds ?? []).length === factIds.length && removed.length === 0
-          ? "registry intact"
-          : "drift detected"
-      }`
-    );
+    const status =
+      removed.length > 0
+        ? "fact ids removed"
+        : baselineAdded.length > 0
+          ? `+${baselineAdded.length} new fact id(s) — run --write to extend the baseline`
+          : "registry intact";
+    console.log(`baseline: eval/eval-score.json (${baselineIds.length} fact id(s)) — ${status}`);
   }
 
   if (problems.length > 0) {
     for (const problem of problems) console.error(`✗ ${problem}`);
     process.exit(1);
+  }
+  if (baselineAdded.length > 0) {
+    console.log(
+      `note: ${baselineAdded.length} new fact id(s) are not in the committed baseline yet; run \`node scripts/eval-score.mjs --write\` to extend it.`
+    );
   }
   console.log("✓ eval score meets the best-so-far baseline");
 }

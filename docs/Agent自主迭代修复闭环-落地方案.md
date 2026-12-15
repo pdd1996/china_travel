@@ -530,7 +530,8 @@ docs/Agent自主迭代修复闭环-落地方案.md（本文）
 | `eval/sources.json` 5 → 8 + 快照刷新 | 新增税务总局离境退税政策库、北京人大无人机规定、民航局充电宝 3C 公告；`--init` 刷新全部快照。 |
 | `.github/workflows/triage.yml` + `scripts/triage-issue.mjs` | 事件驱动**确定性**分诊：类型判定 / 数据集推断 / 官方链接抽取 / 同名 open issue 去重 / 入口标签 / 幂等评论。语义分诊仍需模型，属后续升级项。 |
 | `docs/agent-playbook.md` | 失败案例沉淀：哨兵盲区、标签事件竞态、数据集日期语义、`allow-eval-change` 假开关；附开工检查清单。 |
-| `scripts/triage-issue.test.mjs` | 分诊纯函数单测（6 条），`npm test` 回放。 |
+| `scripts/triage-issue.test.mjs` | 分诊纯函数单测（7 条），`npm test` 回放。 |
+| `eval/visible/facts.test.ts` + `eval/facts.json` 15 → 23 | **P3 扩覆盖**：itinerary（配速阈值 / 6 个节假日窗口）、emergency（9 家医院 / 11 张双语卡）、stay（11 个片区）、esim（5 个方案矩阵）、transit（4 换乘指南 + 4 景区 SOP）、troubleshoot（16 节点 / 5 主题树）共 8 条事实断言 + `eval-score` 基线扩展到 23 ids。 |
 
 > P1 的"issue → PR → 人 merge"闭环在 2026-12-10 的 #2/#3/#4 已实际跑通（Agent 开 PR、维护者 merge）；本条回归断言是该工单的永久回放资产。
 

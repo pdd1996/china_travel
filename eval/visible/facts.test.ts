@@ -22,13 +22,20 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMPLIANCE_ALERTS } from "../../src/data/compliance";
+import { BILINGUAL_CARDS, HOSPITALS } from "../../src/data/emergency";
+import { ESIM_OPTIONS } from "../../src/data/esim";
+import { CHINESE_HOLIDAY_WINDOWS, ITINERARY_PACE_RULE } from "../../src/data/itinerary";
 import { PULSE_UPDATES } from "../../src/data/pulse";
+import { NEIGHBORHOODS } from "../../src/data/stay";
 import { TAX_REFUND_POLICY } from "../../src/data/taxRefund";
+import { ATTRACTION_SOPS, TRANSFER_GUIDES } from "../../src/data/transit";
+import { TROUBLESHOOT_NODES, TROUBLESHOOT_ROOTS } from "../../src/data/troubleshoot";
 import { DATASET_LAST_VERIFIED } from "../../src/data/verified";
 import { VISA_ENTRY_RULES } from "../../src/data/visa";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HTTPS = /^https:\/\//;
+const CJK = /[\u4e00-\u9fff]/;
 const FACT_TAG = /\[fact:([a-z0-9._-]+)\]/g;
 
 interface FactMeta {
@@ -154,6 +161,125 @@ describe("rule-freshness bookkeeping", () => {
     for (const [dataset, date] of datasets) {
       expect(date, `${dataset} has an invalid date`).toMatch(ISO_DATE);
       expect(Number.isNaN(Date.parse(date)), `${dataset} is unparsable`).toBe(false);
+    }
+  });
+});
+
+describe("itinerary facts", () => {
+  it("keeps the pace thresholds [fact:itinerary.pace-thresholds]", () => {
+    expect(ITINERARY_PACE_RULE.minDaysPerStop).toBe(2.5);
+    expect(ITINERARY_PACE_RULE.hardFloorDaysPerStop).toBe(1.5);
+    expect(ITINERARY_PACE_RULE.hardFloorDaysPerStop).toBeLessThan(
+      ITINERARY_PACE_RULE.minDaysPerStop
+    );
+  });
+
+  it("keeps six sourced holiday windows, with 2027 dates still approximate [fact:itinerary.holiday-windows]", () => {
+    expect(CHINESE_HOLIDAY_WINDOWS).toHaveLength(6);
+    for (const window of CHINESE_HOLIDAY_WINDOWS) {
+      expect(window.name.length, `${window.id} has no name`).toBeGreaterThan(0);
+      expect(window.crowdNote.length, `${window.id} has no crowd note`).toBeGreaterThan(0);
+      expect(window.officialSourceUrl, `${window.id} has no official source`).toMatch(HTTPS);
+      expect(window.lastVerified, `${window.id} has no review date`).toMatch(ISO_DATE);
+    }
+    const windows2027 = CHINESE_HOLIDAY_WINDOWS.filter((window) => window.year === 2027);
+    expect(windows2027).toHaveLength(3);
+    for (const window of windows2027) {
+      // The State Council schedule for 2027 is not final yet: estimates must stay flagged.
+      expect(window.isApproximate, `${window.id} must stay approximate`).toBe(true);
+    }
+  });
+});
+
+describe("emergency facts", () => {
+  it("keeps the nine-hospital international directory [fact:emergency.hospital-directory]", () => {
+    expect(HOSPITALS).toHaveLength(9);
+    for (const hospital of HOSPITALS) {
+      expect(hospital.nameEn.length, `${hospital.id} has no English name`).toBeGreaterThan(0);
+      expect(hospital.nameZh.length, `${hospital.id} has no Chinese name`).toBeGreaterThan(0);
+      expect(hospital.city.length, `${hospital.id} has no city`).toBeGreaterThan(0);
+      expect(
+        hospital.estimatedConsultFeeRmb.length,
+        `${hospital.id} has no fee estimate`
+      ).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps eleven bilingual cards with canonical Chinese text [fact:emergency.bilingual-cards]", () => {
+    expect(BILINGUAL_CARDS).toHaveLength(11);
+    for (const card of BILINGUAL_CARDS) {
+      expect(card.englishTitle.length, `${card.id} has no English title`).toBeGreaterThan(0);
+      expect(card.chineseText.length, `${card.id} has no Chinese text`).toBeGreaterThan(0);
+      expect(card.chineseText, `${card.id} Chinese text is not Chinese`).toMatch(CJK);
+    }
+  });
+});
+
+describe("stay facts", () => {
+  it("keeps eleven check-in-aware neighbourhood picks [fact:stay.neighborhoods]", () => {
+    expect(NEIGHBORHOODS).toHaveLength(11);
+    for (const pick of NEIGHBORHOODS) {
+      expect(pick.areaName.length, `${pick.id} has no area name`).toBeGreaterThan(0);
+      expect(pick.bestFor.length, `${pick.id} has no audience`).toBeGreaterThan(0);
+      expect(pick.foreignerCheckInTip.length, `${pick.id} has no check-in tip`).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("esim facts", () => {
+  it("keeps the five-plan matrix with valid TikTok statuses [fact:esim.plan-matrix]", () => {
+    expect(ESIM_OPTIONS).toHaveLength(5);
+    for (const option of ESIM_OPTIONS) {
+      expect(option.provider.length, `${option.id} has no provider`).toBeGreaterThan(0);
+      expect(option.planName.length, `${option.id} has no plan name`).toBeGreaterThan(0);
+      expect(option.notes.length, `${option.id} has no notes`).toBeGreaterThan(0);
+      expect(["yes", "no", "inconsistent"], `${option.id} TikTok status`).toContain(
+        option.tiktokWorks
+      );
+    }
+  });
+});
+
+describe("transit facts", () => {
+  it("keeps four transfer guides and four attraction SOPs [fact:transit.playbooks]", () => {
+    expect(TRANSFER_GUIDES).toHaveLength(4);
+    expect(ATTRACTION_SOPS).toHaveLength(4);
+    for (const guide of TRANSFER_GUIDES) {
+      expect(guide.recommendedBufferMinutes, `${guide.id} has no buffer`).toBeGreaterThan(0);
+      expect(guide.steps.length, `${guide.id} has no steps`).toBeGreaterThan(0);
+      expect(guide.commonPitfalls.length, `${guide.id} has no pitfalls`).toBeGreaterThan(0);
+      expect(guide.lastVerified, `${guide.id} has no review date`).toMatch(ISO_DATE);
+    }
+    for (const sop of ATTRACTION_SOPS) {
+      expect(sop.bookingRule.length, `${sop.id} has no booking rule`).toBeGreaterThan(0);
+      expect(sop.proTips.length, `${sop.id} has no pro tips`).toBeGreaterThan(0);
+      expect(sop.lastVerified, `${sop.id} has no review date`).toMatch(ISO_DATE);
+    }
+  });
+});
+
+describe("troubleshooter facts", () => {
+  it("keeps the 16-node / 5-topic decision tree well-formed [fact:troubleshoot.tree-integrity]", () => {
+    expect(TROUBLESHOOT_NODES).toHaveLength(16);
+    const topics = Object.keys(TROUBLESHOOT_ROOTS) as Array<keyof typeof TROUBLESHOOT_ROOTS>;
+    expect(topics).toHaveLength(5);
+    for (const topic of topics) {
+      expect(
+        TROUBLESHOOT_NODES.some((node) => node.id === TROUBLESHOOT_ROOTS[topic]),
+        `root for ${topic} is missing`
+      ).toBe(true);
+    }
+    for (const node of TROUBLESHOOT_NODES) {
+      for (const option of node.options ?? []) {
+        expect(
+          TROUBLESHOOT_NODES.some((candidate) => candidate.id === option.nextNodeId),
+          `${node.id} points at missing ${option.nextNodeId}`
+        ).toBe(true);
+      }
+      if (!node.options || node.options.length === 0) {
+        expect(node.resolutionSteps?.length ?? 0, `${node.id} leaf has no steps`).toBeGreaterThan(0);
+        expect((node.fallbackTip ?? "").length, `${node.id} leaf has no fallback`).toBeGreaterThan(0);
+      }
     }
   });
 });
