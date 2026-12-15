@@ -4,6 +4,12 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Compliance full review (2026-12-15)**: all nine compliance & packing rules re-checked against official sources. Beijing's drone regulation text confirms a split penalty — confiscation plus 500–5,000 RMB for holding/storing/transporting and 1,000–10,000 RMB for flying — so the rule summary, zh overlay and the historical `/pulse` entry now state both tiers. `compliance` rule dates and `DATASET_LAST_VERIFIED.compliance` are unified at **2026-12-15** (full-dataset review), closing the partial-review date gap. `/pulse` adds `compliance-full-review-2026-12` (EN + zh); the other eight rules are unchanged and CAAC's 3C notice re-confirmed. Oldest dataset date remains 2026-10-28 for the six remaining datasets.
+
 ## [1.14.0] — 2026-12-15
 
 Static pre-render (SSG) for the seven deep routes, plus the post-1.13.0 agent-loop increments.
