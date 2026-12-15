@@ -18,8 +18,7 @@
 - [ ] 每条事实变更都有 `officialSourceUrl` 与 `verifiedAt`；政策类改动已由人确认官方公告
 - [ ] `DATASET_LAST_VERIFIED` 语义正确：**全量复核才 bump** 数据集日期，部分复核只更新条目 `lastVerified`
 - [ ] `pulse.ts` 与 `content-zh.ts` 中英同步（如涉及）
-- [ ] `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run e2e:offline`
-- [ ] `npm run eval:rules && npm run eval:score`
+- [ ] 全量本地验证通过：`npm run verify:all`（含 `typecheck` / `test` / `build` / `verify:pwa` / `prerender` / `e2e:offline` / `eval:rules` / `eval:score`；开发期局部测试规范见 `AGENTS.md`）
 - [ ] `node scripts/check-diff-scope.mjs --worktree` 通过；若修改了既有断言 / 测试 / CI，本 PR 已由维护者添加 `allow-eval-change`
 - [ ] `eval/regressions/` 新增了本工单的回归断言（如适用）
 - [ ] 风险与回滚方式已写明（含是否需要 PWA 版本刷新）

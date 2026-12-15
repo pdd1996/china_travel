@@ -40,22 +40,27 @@
 Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-dom 7 · lucide-react · i18next + react-i18next · React.lazy 路由级代码分割  
 离线：vite-plugin-pwa 2（Workbox `generateSW`）· Web App Manifest · Service Worker · 安装引导 + 离线 E2E  
 发布：OG/Twitter 分享卡 · canonical · JSON-LD（WebSite / WebApplication / FAQPage）· robots.txt + sitemap.xml  
-测试：vitest · jsdom · Testing Library（114 cases）+ puppeteer-core 离线 E2E（32 checks）  
+测试：vitest · jsdom · Testing Library（165 cases / 18 files，含规则事实评测）+ puppeteer-core SSG 与离线 E2E（50 + 32 checks）  
 界面语言：默认英文，支持 EN / 中文切换（localStorage 持久化，`<html lang>` 自动同步）；**全站 UI chrome、分类/城市/月份等标签已双语化**（Phase 1+2），**规则卡 / Pulse / FAQ / 故障树 / eSIM / 护照速查 / 换乘指南 / 景区 SOP / 行程模板 / 住宿片区 / 医院 / 双语卡共 107 条内容记录已有中文覆盖**（Phase 3a–3e），**引擎动态解释文本（签证资格说明 / 行程诊断理由 / 退税步骤）也已双语化**（Phase 3f）——中文模式全站内容级完整，默认英文输出与 v1.9.0 逐字节一致
 
 ## 本地开发
 
 ```bash
 npm install
-npm run dev        # 开发服务器（默认 http://localhost:5173，SW 关闭）
-npm run typecheck  # tsc --noEmit
-npm test           # vitest（引擎/时效单测 + 页面交互 + i18n + PWA + install，114 cases）
-npm run build      # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
-npm run preview    # 预览生产构建；离线/安装行为需在此模式下验证
-npm run verify:pwa # 校验 dist/：manifest、预缓存的 8 条路由与双语语言包、SW 注册
-npm run e2e:offline # headless Chrome 离线 E2E：SW 接管 + 8 条路由断网渲染（约 30s）
+npm run dev          # 开发服务器（默认 http://localhost:5173，SW 关闭）
+npm run typecheck    # tsc --noEmit
+npm test             # vitest（18 文件 165 用例：引擎/时效/页面/i18n/PWA/eval/分诊）
+npm run build        # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
+npm run preview      # 预览生产构建；离线/安装/SSG 行为需在此模式下验证
+npm run verify:pwa   # 校验 dist/：manifest、预缓存的 8 条路由与双语语言包、SW 注册
+npm run prerender    # headless Chrome 预渲染 7 条深链到 dist/<route>/index.html（50 checks）
+npm run e2e:offline  # headless Chrome 离线 E2E：SW 接管 + 8 条路由断网渲染（32 checks）
+npm run eval:rules   # 规则事实与回归断言（eval/visible + eval/regressions）
+npm run eval:score   # 规则事实注册表与基线检查（eval/eval-score.json）
+npm run verify:all   # 提交前全量门禁（串联以上全部检查）
 ```
 
+> 协作与测试规范见 [AGENTS.md](AGENTS.md)：开发期按改动和影响面跑局部测试，提交 / 开 PR 前必须跑通 `npm run verify:all`。  
 > Service Worker 只在生产构建生效（`npm run build && npm run preview`）；`npm run dev` 下自动跳过注册，避免缓存开发模块。
 
 ## 部署

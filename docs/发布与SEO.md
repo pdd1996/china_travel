@@ -49,7 +49,7 @@
 
 ## 6. 发版流程
 
-1. `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run prerender && npm run e2e:offline`
+1. `npm run verify:all`（含 `typecheck`、`test`、`build`、`verify:pwa`、`prerender`、`e2e:offline`、`eval:rules`、`eval:score`）
 2. 更新 `CHANGELOG.md`、`package.json` / `package-lock.json` 版本号，并把 `public/sitemap.xml` 的 8 条 `<lastmod>` 刷成本次发版日期（深链保持尾斜杠 canonical 形式）；
 3. push 到 `main` → GitHub Actions 自动 `verify:pwa` → `prerender` → `e2e:offline` 并部署；
 4. 线上抽查：首页元信息、`og-image.png`、任意深链（如 `/rules/`）直开的状态码 / `<title>` / canonical、`/faq` 源码里的 `FAQPage`、离线 PWA（DevTools → Network → Offline）。
