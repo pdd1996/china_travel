@@ -13,6 +13,7 @@
     "verify:pwa": "node scripts/verify-pwa.mjs",
     "prerender": "node scripts/prerender.mjs",
     "e2e:offline": "node scripts/e2e-offline.mjs",
+    "verify:all": "npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run prerender && npm run e2e:offline && npm run eval:rules && npm run eval:score",
     "eval:rules": "vitest run eval/visible eval/regressions",
     "eval:score": "node scripts/eval-score.mjs",
     "watch:sources": "node scripts/watch-sources.mjs",

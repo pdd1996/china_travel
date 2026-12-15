@@ -48,6 +48,6 @@
 - [ ] 数据变更是否同时覆盖：`src/data/*.ts` + `content-zh.ts` + `pulse.ts` + `verified.ts` + `eval/facts.json`？
 - [ ] 是否新增/更新了回归断言（`eval/regressions/`，新增无需标签）？
 - [ ] 改既有断言/测试/CI 时，PR 是否已由维护者加 `allow-eval-change`，且 CI 因 `labeled` 事件重跑过？
-- [ ] `npm run typecheck && npm test && npm run build && npm run verify:pwa && npm run e2e:offline && npm run eval:rules && node scripts/eval-score.mjs` 是否全过？
+- [ ] 改动已按 [AGENTS.md](../AGENTS.md) 补齐受影响范围的局部测试，且提交前全量门禁 `npm run verify:all`（含 `typecheck` / `test` / `build` / `verify:pwa` / `prerender` / `e2e:offline` / `eval:rules` / `eval:score`）全过？
 - [ ] PWA 旧缓存场景：截止日/过期提示是否已在运行时按浏览器时钟判断，而不是只写在静态文案里？
 - [ ] 是否更新了 `docs/规则复核与踩坑收录流程.md` 的复核记录与 Issue？
