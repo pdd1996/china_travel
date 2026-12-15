@@ -1,6 +1,40 @@
 {
   "meta": {
-    "title": "China Travel Copilot — 来华行前决策与落地生存指南"
+    "title": "China Travel Copilot — 来华行前决策与落地生存指南",
+    "routes": {
+      "home": {
+        "title": "China Travel Copilot — 来华行前决策与落地生存指南",
+        "description": "来华外国游客的确定性行前与落地工具：过境免签自检、禁带红线、支付与 eSIM 救生包、行程体检与换乘 SOP。"
+      },
+      "pulse": {
+        "title": "近期踩坑与规则更新 | China Travel Copilot",
+        "description": "带日期与来源的来华规则更新：免签窗口、机场安检、支付、eSIM 与换乘实况，逐条回对官方公告复核。"
+      },
+      "rules": {
+        "title": "签证、禁带与行李规则自检 | China Travel Copilot",
+        "description": "出发前自检：240 小时过境免签资格、北京无人机禁令、充电宝 3C 规定、高铁行李限制与护照随身要求。"
+      },
+      "survival": {
+        "title": "支付、Alipay/微信与 eSIM 排查 | China Travel Copilot",
+        "description": "支付宝/微信验证、eSIM 路由与 TikTok 可用性、单车/寄存柜 App、高铁餐食的逐步排查指南。"
+      },
+      "itinerary": {
+        "title": "行程体检：配速与节假日 | China Travel Copilot",
+        "description": "用真实换乘耗时、节假日人流与 2027 年假期窗口检验行程是否可行，并给出诚实的模板与取舍建议。"
+      },
+      "transit": {
+        "title": "枢纽换乘与景区交通 SOP | China Travel Copilot",
+        "description": "机场、香港与高铁换乘缓冲时间，以及长城、故宫等景区的预约规则与交通方式。"
+      },
+      "emergency": {
+        "title": "国际医院、离境退税与双语急救卡 | China Travel Copilot",
+        "description": "可英语沟通的国际医院、200 元起离境退税步骤，以及 11 张可出示的中文双语急救/出行卡。"
+      },
+      "faq": {
+        "title": "来华旅行长尾 FAQ：支付、语言与小众目的地 | China Travel Copilot",
+        "description": "长尾问答：eSIM 与 TikTok、小米手环与电子退税、英语普及度、方言礼貌用语、小众目的地与夜生活。"
+      }
+    }
   },
   "brand": {
     "namePrefix": "China Travel",

@@ -1,6 +1,40 @@
 {
   "meta": {
-    "title": "China Travel Copilot — Pre-Flight & On-Ground Survival Guide"
+    "title": "China Travel Copilot — Pre-Flight & On-Ground Survival Guide",
+    "routes": {
+      "home": {
+        "title": "China Travel Copilot — Pre-Flight & On-Ground Survival Guide",
+        "description": "China Travel Copilot — deterministic pre-flight and on-ground planning for foreign travellers to China: transit-visa checks, packing red lines, payments and eSIM survival kit, itinerary reality checks and transit SOPs."
+      },
+      "pulse": {
+        "title": "Recent China travel pitfalls & rule updates | China Travel Copilot",
+        "description": "Dated, source-backed China travel rule updates: visa-free windows, airport security, payments, eSIM and transit reports, re-checked against official notices."
+      },
+      "rules": {
+        "title": "China visa, drone & packing rules check | China Travel Copilot",
+        "description": "Check 240-hour transit visa-free eligibility, Beijing drone bans, power-bank 3C rules, HSR luggage limits and passport requirements before you fly."
+      },
+      "survival": {
+        "title": "China payments, Alipay/WeChat & eSIM troubleshooting | China Travel Copilot",
+        "description": "Step-by-step troubleshooting for Alipay and WeChat Pay verification, eSIM routing and TikTok access, bike and locker apps, and high-speed-rail food."
+      },
+      "itinerary": {
+        "title": "China itinerary reality check: pace & holidays | China Travel Copilot",
+        "description": "Stress-test a China itinerary against realistic transfer times, public-holiday crowds and 2027 holiday windows, with honest template caveats."
+      },
+      "transit": {
+        "title": "China hub transfers & attraction transit SOPs | China Travel Copilot",
+        "description": "Airport, Hong Kong and high-speed-rail transfer playbooks with buffer times, plus booking rules and transport options for the Great Wall, Forbidden City and more."
+      },
+      "emergency": {
+        "title": "China hospitals, tax refund & bilingual help cards | China Travel Copilot",
+        "description": "English-capable international hospitals, 200 RMB departure tax-refund steps and 11 one-tap bilingual Chinese help cards for hospitals, taxis and dietary needs."
+      },
+      "faq": {
+        "title": "China travel FAQ: payments, language & offbeat places | China Travel Copilot",
+        "description": "Long-tail answers for China travellers: eSIM and TikTok, Xiaomi bands and electronics tax refunds, English levels, dialect phrases, offbeat towns and nightlife."
+      }
+    }
   },
   "brand": {
     "namePrefix": "China Travel",

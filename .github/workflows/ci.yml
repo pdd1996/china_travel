@@ -45,6 +45,11 @@ jobs:
       - name: Verify PWA offline build
         run: npm run verify:pwa
 
+      # Writes dist/<route>/index.html for the seven deep routes so direct URLs
+      # (and crawlers) get a real 200 page with route-specific metadata.
+      - name: Prerender static route HTML
+        run: npm run prerender
+
       # Headless Chrome (preinstalled on ubuntu-latest) drives the built site:
       # SW takeover + all eight routes render with the network disabled.
       - name: Offline PWA E2E

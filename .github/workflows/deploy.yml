@@ -45,6 +45,11 @@ jobs:
       - name: Verify PWA offline build
         run: npm run verify:pwa
 
+      # Static HTML for the seven deep routes (200 + route-specific title/canonical
+      # instead of the 404 SPA shell) — run before the 404.html copy below.
+      - name: Prerender static route HTML
+        run: npm run prerender
+
       # Main pushes must clear the same five gates as PRs: the deploy workflow
       # previously skipped the headless-browser offline E2E, so a regression that
       # only showed up there could reach production directly.
