@@ -4,6 +4,16 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **January 2027 review checklist** (`docs/2027-01-复核清单.md`): source-reachability probe results for the five 2026-10-28 datasets (`transit` / `emergency` / `stay`, plus the `troubleshoot` / `esim` blockers), per-entry verification points, and the ordered execution plan for the January batch.
+
+### Fixed
+
+- **Transit corrections from the January-batch prep (2026-12-16)**: the Guangzhou Baiyun → Guangzhou North guide now uses the real metro path — Line 3 one stop to Gaozeng, then Line 9 eight stops to Guangzhou North (~35–45 min) — instead of the impossible "Line 2 from Jiahewanggang"; the Mutianyu SOP now cites the Mutianyu official site (it pointed at Badaling) and states the official real-name rule (book up to 30 days ahead, one ticket per document per day, physical passport required); the Forbidden City SOP now cites `ticket.dpm.org.cn` with the official "no same-day tickets, on sale 7 days ahead at 20:00" rule and the Monday-closure exception. Entry-level `lastVerified` → 2026-12-16; `DATASET_LAST_VERIFIED.transit` stays 2026-10-28 pending the full January review.
+
 ## [1.15.0] — 2026-12-16
 
 Two rule-library review rounds (compliance full review + official 2027 holiday schedule for itinerary), the repository collaboration & verification gate, and the 2027 holiday itinerary updates.

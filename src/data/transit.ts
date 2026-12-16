@@ -12,15 +12,15 @@ export const TRANSFER_GUIDES: TransitTransferGuide[] = [
     recommendedBufferMinutes: 210,
     steps: [
       "Land, clear immigration and collect bags — budget 60–90 minutes at CAN on an international arrival.",
-      "Take Metro Line 3 from Airport South to Jiahewanggang, then Line 2 to Guangzhou North Station (about 60–70 minutes door to platform).",
+      "Take Metro Line 3 from Airport South one stop to Gaozeng (高增), transfer to Line 9 (towards Fei'eling) and ride 8 stops to Guangzhou North Station (广州北站) — about 35–45 minutes door to platform including the transfer.",
       "Allow 30 minutes for station security and finding the platform; HSR gates close 5 minutes before departure.",
     ],
     commonPitfalls: [
       "A 3.5-hour connection (flight arrival to train departure) is tight if your flight is late: immigration alone can take an hour.",
-      "Guangzhou North Station is NOT Guangzhou South Station — most long-distance HSR to Wuhan/Changsha leaves from South.",
+      "Guangzhou North Station is NOT Guangzhou South Station — most long-distance HSR to Wuhan/Changsha leaves from South. Line 2 at Jiahewanggang heads to Guangzhou South, not Guangzhou North.",
       "DiDi from the airport can be 40–70 minutes in traffic; the metro is often faster and far more predictable.",
     ],
-    lastVerified: VERIFIED,
+    lastVerified: "2026-12-16",
     redditRef: "1xepiwp",
     officialSourceUrl: "https://www.12306.cn/",
   },
@@ -90,7 +90,7 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
     attractionName: "Mutianyu Great Wall",
     city: "beijing",
     bookingRule:
-      "Reserve entry plus cable-car/toboggan tickets online using your passport number ahead of time, and bring the physical passport to scan at the gate.",
+      "Tickets are real-name and can be booked up to 30 days ahead (one ticket per document per day): use your passport number, add the cable-car/toboggan ticket at the same time, and bring the physical passport used for the booking to scan at the gate.",
     transportOptions: [
       {
         mode: "Early-morning DiDi (5:30–6:30 AM from central Beijing)",
@@ -116,9 +116,9 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
       "The cable car sells out later in the day — book it together with the entrance ticket.",
       "Bring water and snacks; prices at the top are steep.",
     ],
-    lastVerified: VERIFIED,
+    lastVerified: "2026-12-16",
     redditRef: "1xfpokq / 1xbadp8 / 1xfjhfp",
-    officialSourceUrl: "https://www.badaling.cn/",
+    officialSourceUrl: "https://www.mutianyugreatwall.com/",
   },
   {
     id: "zhangjiajie-sop",
@@ -189,7 +189,7 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
     attractionName: "The Forbidden City (Palace Museum)",
     city: "beijing",
     bookingRule:
-      "Timed-entry tickets are released 7 days ahead on the official Palace Museum WeChat mini-program and sell out quickly; bring the physical passport used for the booking.",
+      "No same-day tickets: timed-entry tickets (plus Treasure Gallery / Clock Gallery) go on sale 7 days ahead at 20:00 via the official Palace Museum WeChat mini-program or ticket.dpm.org.cn, sell out quickly, and require the physical passport used for the booking.",
     transportOptions: [
       {
         mode: "Metro Line 1 to Tian'anmen East + walk",
@@ -205,12 +205,12 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
       },
     ],
     proTips: [
-      "Closed on Mondays; the ticket is for a specific date and entry window.",
+      "Closed on Mondays (except public holidays); the ticket is for a specific date and entry window.",
       "Enter from the south (Meridian Gate) and exit north into Jingshan Park for the classic palace-roof view.",
       "Book the first slot (08:30) to see the main halls before the tour groups arrive.",
     ],
-    lastVerified: VERIFIED,
+    lastVerified: "2026-12-16",
     redditRef: "1xf1m7o",
-    officialSourceUrl: "https://www.dpm.org.cn/",
+    officialSourceUrl: "https://ticket.dpm.org.cn/",
   },
 ];

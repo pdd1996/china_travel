@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -98,5 +99,11 @@ export default defineConfig({
         manualChunks,
       },
     },
+  },
+  test: {
+    // Vitest 5's default exclude is only node_modules/.git. Agent worktrees live
+    // under the gitignored `.cache/` directory; never collect their test copies,
+    // otherwise local `npm test` / `eval:rules` run every test twice.
+    exclude: ["**/node_modules/**", "**/.git/**", "**/.cache/**", "**/dist/**"],
   },
 });
