@@ -557,12 +557,12 @@ export const TRANSFER_GUIDE_ZH: Record<string, LocalizedTransferGuide> = {
     toHub: "广州北站（高铁）",
     steps: [
       "落地、过边检、取行李——国际到达在白云机场预留 60–90 分钟。",
-      "从机场南坐地铁 3 号线到嘉禾望岗，换 2 号线到广州北站（门到站台约 60–70 分钟）。",
+      "从机场南坐地铁 3 号线 1 站到高增，换 9 号线（往飞鹅岭方向）坐 8 站到广州北站——含换乘门到站台约 35–45 分钟。",
       "预留 30 分钟过车站安检并找站台；高铁闸机开车前 5 分钟关闭。",
     ],
     commonPitfalls: [
       "若航班延误，3.5 小时衔接（落地到发车）会很紧：仅边检就可能花一小时。",
-      "广州北站不是广州南站——去武汉/长沙的大部分长途高铁从南站发车。",
+      "广州北站不是广州南站——去武汉/长沙的大部分长途高铁从南站发车；嘉禾望岗的 2 号线开往广州南站，不到广州北站。",
       "机场打车遇堵可能 40–70 分钟；地铁往往更快、更可预测。",
     ],
   },
@@ -614,7 +614,8 @@ export const TRANSFER_GUIDE_ZH: Record<string, LocalizedTransferGuide> = {
 export const ATTRACTION_SOP_ZH: Record<string, LocalizedAttractionSop> = {
   "mutianyu-sop": {
     attractionName: "慕田峪长城",
-    bookingRule: "提前用护照号在线预订门票+缆车/滑道票，并携带实体护照在闸机扫描。",
+    bookingRule:
+      "门票实行实名制预约，可提前 30 天购票（每证件每日限购 1 张）：用护照号订票，同时加订缆车/滑道票，并携带订票时使用的实体护照在闸机验证入园。",
     transportOptions: [
       {
         mode: "清晨滴滴（北京市区 5:30–6:30 出发）",
@@ -696,7 +697,7 @@ export const ATTRACTION_SOP_ZH: Record<string, LocalizedAttractionSop> = {
   "forbidden-city-sop": {
     attractionName: "故宫（故宫博物院）",
     bookingRule:
-      "分时门票提前 7 天在故宫官方微信小程序放票，很快售罄；携带订票时使用的实体护照。",
+      "不售当日票：门票（含珍宝馆/钟表馆）于参观 7 日前 20:00 在“故宫博物院”微信小程序或 ticket.dpm.org.cn 开售，售完即止；须携带订票时使用的实体护照入园。",
     transportOptions: [
       {
         mode: "地铁 1 号线到天安门东 + 步行",
@@ -712,7 +713,7 @@ export const ATTRACTION_SOP_ZH: Record<string, LocalizedAttractionSop> = {
       },
     ],
     proTips: [
-      "周一闭馆；门票对应具体日期和入场时段。",
+      "周一闭馆（法定节假日除外）；门票对应具体日期和入场时段。",
       "从南边午门进，北边出到景山公园看经典宫殿屋顶视角。",
       "订 08:30 第一场，在旅行团到达前看完主要大殿。",
     ],

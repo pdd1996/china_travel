@@ -133,8 +133,11 @@ describe("TransitPage", () => {
     fireEvent.change(windows[0], { target: { value: "60" } });
     expect(screen.getAllByText("Risky").length).toBeGreaterThan(0);
 
+    // Guangzhou Baiyun → Guangzhou North uses Line 3 to Gaozeng, then Line 9.
+    expect(screen.getByText(/transfer to Line 9/)).toBeTruthy();
+
     fireEvent.click(screen.getByRole("tab", { name: "Attraction SOPs" }));
-    expect(screen.getByText(/Reserve entry plus cable-car/)).toBeTruthy();
+    expect(screen.getByText(/Tickets are real-name and can be booked up to 30 days ahead/)).toBeTruthy();
   });
 });
 
