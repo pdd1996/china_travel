@@ -13,6 +13,19 @@ import type { PulseCategory, PulseUpdate } from "../types/china-travel";
  */
 export const PULSE_UPDATES: PulseUpdate[] = [
   {
+    id: "itinerary-2027-holidays-official",
+    date: "2026-12-16",
+    category: "itinerary",
+    severity: "tip",
+    title: "2027 holiday schedule is official: CNY 5–13 Feb, Labour Day 1–5 May, National Day 1–7 Oct",
+    summary:
+      "The State Council published the 2027 holiday schedule on 2026-11-05: Spring Festival runs 5–13 February (9 days; make-up workdays 31 January and 14 February; CNY day is 6 February), Labour Day 1–5 May (8 May make-up workday) and National Day 1–7 October (make-up workdays 26 September and 9 October). All six holiday windows in the itinerary checker — including the 2026 ones — now use official dates and are no longer marked approximate; the 2026 Spring Festival window was corrected to 15–23 February.",
+    action:
+      "Before booking early-February, early-May or early-October 2027 trips, plan around the official windows — CNY 5–13 Feb, Labour Day 1–5 May, National Day 1–7 Oct — or secure trains and hotels early.",
+    lastVerified: "2026-12-16",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+  },
+  {
     id: "compliance-full-review-2026-12",
     date: "2026-12-15",
     category: "packing",
@@ -223,6 +236,7 @@ export const PULSE_CATEGORY_LABELS: Record<PulseCategory, string> = {
   transit: "Transit",
   medical: "Medical",
   tax_refund: "Tax refund",
+  itinerary: "Itinerary & holidays",
   apps: "Apps & eSIM",
 };
 

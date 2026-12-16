@@ -11,7 +11,7 @@ export const DATASET_LAST_VERIFIED = {
   visa: "2026-12-10",
   troubleshoot: "2026-10-28",
   esim: "2026-10-28",
-  itinerary: "2026-10-28",
+  itinerary: "2026-12-16",
   transit: "2026-10-28",
   emergency: "2026-10-28",
   stay: "2026-10-28",

@@ -174,20 +174,46 @@ describe("itinerary facts", () => {
     );
   });
 
-  it("keeps six sourced holiday windows, with 2027 dates still approximate [fact:itinerary.holiday-windows]", () => {
+  it("keeps six holiday windows pinned to the official State Council schedules [fact:itinerary.holiday-windows]", () => {
     expect(CHINESE_HOLIDAY_WINDOWS).toHaveLength(6);
     for (const window of CHINESE_HOLIDAY_WINDOWS) {
       expect(window.name.length, `${window.id} has no name`).toBeGreaterThan(0);
       expect(window.crowdNote.length, `${window.id} has no crowd note`).toBeGreaterThan(0);
-      expect(window.officialSourceUrl, `${window.id} has no official source`).toMatch(HTTPS);
+      // Source must be the specific State Council notice, not the gov.cn homepage.
+      expect(window.officialSourceUrl, `${window.id} source`).toMatch(
+        /^https:\/\/www\.gov\.cn\/zhengce\/content\/\d{6}\/content_\d+\.htm$/
+      );
       expect(window.lastVerified, `${window.id} has no review date`).toMatch(ISO_DATE);
+      // Both the 2026 and 2027 schedules are published, so no window may stay approximate.
+      expect(window.isApproximate, `${window.id} must be official`).toBe(false);
     }
-    const windows2027 = CHINESE_HOLIDAY_WINDOWS.filter((window) => window.year === 2027);
-    expect(windows2027).toHaveLength(3);
-    for (const window of windows2027) {
-      // The State Council schedule for 2027 is not final yet: estimates must stay flagged.
-      expect(window.isApproximate, `${window.id} must stay approximate`).toBe(true);
-    }
+    const byId = new Map(CHINESE_HOLIDAY_WINDOWS.map((window) => [window.id, window]));
+    // State Council 2027 notice (2026-11-05): CNY 5–13 Feb (9 days), Labour 1–5 May, National 1–7 Oct.
+    expect(byId.get("spring-festival-2027")).toMatchObject({
+      startMonth: 2,
+      startDay: 5,
+      endMonth: 2,
+      endDay: 13,
+    });
+    expect(byId.get("labour-day-2027")).toMatchObject({
+      startMonth: 5,
+      startDay: 1,
+      endMonth: 5,
+      endDay: 5,
+    });
+    expect(byId.get("national-day-2027")).toMatchObject({
+      startMonth: 10,
+      startDay: 1,
+      endMonth: 10,
+      endDay: 7,
+    });
+    // State Council 2026 notice (2025-11-04): CNY ran 15–23 Feb (9 days), not the earlier 15–21 estimate.
+    expect(byId.get("spring-festival-2026")).toMatchObject({
+      startMonth: 2,
+      startDay: 15,
+      endMonth: 2,
+      endDay: 23,
+    });
   });
 });
 
