@@ -155,17 +155,17 @@
     "statement": "行程体检的配速阈值：每站至少 2.5 天（硬下限 1.5 天）",
     "expected": "minDaysPerStop=2.5 / hardFloorDaysPerStop=1.5",
     "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
-    "verifiedAt": "2026-12-14",
+    "verifiedAt": "2026-12-16",
     "severity": "medium",
     "holdout": false
   },
   {
     "id": "itinerary.holiday-windows",
     "dataset": "itinerary",
-    "statement": "6 个节假日窗口（2026 / 2027 各 3 个），每条都有官方来源与拥挤提示；2027 年窗口在国务院安排公布前保持 isApproximate",
-    "expected": "6 windows / 2027 approximate",
-    "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
-    "verifiedAt": "2026-12-14",
+    "statement": "6 个节假日窗口（2026 / 2027 各 3 个）均采用国务院办公厅正式安排（isApproximate=false），来源为各自通知原文；2027 春节 2/5–13、劳动节 5/1–5、国庆 10/1–7；2026 春节 2/15–23",
+    "expected": "6 windows / official dates",
+    "officialSourceUrl": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+    "verifiedAt": "2026-12-16",
     "severity": "medium",
     "holdout": false
   },

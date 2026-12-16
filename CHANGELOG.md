@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Changed
 
+- **Itinerary holiday windows moved to official State Council schedules (2026-12-16)**: the 2027 holiday schedule (published 2026-11-05) runs Spring Festival **5–13 Feb** (9 days; make-up workdays 31 Jan & 14 Feb), Labour Day 1–5 May (8 May make-up) and National Day 1–7 Oct (make-up 26 Sep & 9 Oct); all six windows now point at the specific notice URLs and set `isApproximate: false`, and the 2026 Spring Festival window is corrected to **15–23 Feb**. `DATASET_LAST_VERIFIED.itinerary` and the itinerary facts move to 2026-12-16, `/pulse` gains an `itinerary` category plus the `itinerary-2027-holidays-official` entry, and sitemap `lastmod` for `/pulse/` and `/itinerary/` is 2026-12-16.
 - **Compliance full review (2026-12-15)**: all nine compliance & packing rules re-checked against official sources. Beijing's drone regulation text confirms a split penalty — confiscation plus 500–5,000 RMB for holding/storing/transporting and 1,000–10,000 RMB for flying — so the rule summary, zh overlay and the historical `/pulse` entry now state both tiers. `compliance` rule dates and `DATASET_LAST_VERIFIED.compliance` are unified at **2026-12-15** (full-dataset review), closing the partial-review date gap. `/pulse` adds `compliance-full-review-2026-12` (EN + zh); the other eight rules are unchanged and CAAC's 3C notice re-confirmed. Oldest dataset date remains 2026-10-28 for the six remaining datasets.
 
 ## [1.14.0] — 2026-12-15

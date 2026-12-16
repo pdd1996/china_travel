@@ -21,12 +21,12 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     startMonth: 2,
     startDay: 15,
     endMonth: 2,
-    endDay: 21,
-    isApproximate: true,
+    endDay: 23,
+    isApproximate: false,
     crowdNote:
-      "The single worst window for a first trip: HSR tickets for popular routes sell out in minutes, many family restaurants and small shops close for 1–2 weeks, and scenic areas hit daily capacity caps.",
+      "Official 9-day window: 15–23 February 2026 (make-up workdays on 14 and 28 February). The single worst window for a first trip: HSR tickets for popular routes sell out in minutes, many family restaurants and small shops close for 1–2 weeks, and scenic areas hit daily capacity caps.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202511/content_7047090.htm",
   },
   {
     id: "labour-day-2026",
@@ -38,9 +38,9 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     endDay: 5,
     isApproximate: false,
     crowdNote:
-      "Five consecutive days of domestic travel: book HSR and flights 14 days ahead (12306 release window) and expect hotel prices to jump 30–100% in tourist cities.",
+      "Official five-day window: 1–5 May 2026 (9 May is a make-up workday). Five consecutive days of domestic travel: book HSR and flights 14 days ahead (12306 release window) and expect hotel prices to jump 30–100% in tourist cities.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202511/content_7047090.htm",
   },
   {
     id: "national-day-2026",
@@ -52,9 +52,9 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     endDay: 7,
     isApproximate: false,
     crowdNote:
-      "The busiest travel week of the year. Forbidden City / Great Wall / Zhangjiajie reservations and HSR tickets are extremely tight, and airports run at peak capacity.",
+      "Official seven-day Golden Week: 1–7 October 2026 (make-up workdays on 20 September and 10 October). The busiest travel week of the year: Forbidden City / Great Wall / Zhangjiajie reservations and HSR tickets are extremely tight, and airports run at peak capacity.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202511/content_7047090.htm",
   },
   {
     id: "spring-festival-2027",
@@ -63,12 +63,12 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     startMonth: 2,
     startDay: 5,
     endMonth: 2,
-    endDay: 11,
-    isApproximate: true,
+    endDay: 13,
+    isApproximate: false,
     crowdNote:
-      "Chinese New Year 2027 falls on 6 February. Expect the same ticket scarcity and closures as every CNY window. If your dates overlap, shift the trip by a week or book everything early.",
+      "Official 9-day window: 5–13 February 2027 (Chinese New Year falls on 6 February; make-up workdays on 31 January and 14 February). Expect the same ticket scarcity and closures as every CNY window — shift the trip by a week or book everything early.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
   },
   {
     id: "labour-day-2027",
@@ -78,11 +78,11 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     startDay: 1,
     endMonth: 5,
     endDay: 5,
-    isApproximate: true,
+    isApproximate: false,
     crowdNote:
-      "Early May is peak domestic travel. Confirm the final State Council schedule before locking in transport.",
+      "Official five-day window: 1–5 May 2027 (8 May is a make-up workday). Early May is peak domestic travel — lock in transport and hotels early.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
   },
   {
     id: "national-day-2027",
@@ -92,11 +92,11 @@ export const CHINESE_HOLIDAY_WINDOWS: ChineseHolidayWindow[] = [
     startDay: 1,
     endMonth: 10,
     endDay: 7,
-    isApproximate: true,
+    isApproximate: false,
     crowdNote:
-      "Same Golden Week pressure as every year: reserve attractions and trains the moment the window opens.",
+      "Official Golden Week window: 1–7 October 2027 (make-up workdays on 26 September and 9 October). Same Golden Week pressure as every year: reserve attractions and trains the moment the window opens.",
     lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.gov.cn/",
+    officialSourceUrl: "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
   },
 ];
 

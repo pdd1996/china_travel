@@ -291,6 +291,7 @@ export type PulseCategory =
   | "transit"
   | "medical"
   | "tax_refund"
+  | "itinerary"
   | "apps";
 
 /**

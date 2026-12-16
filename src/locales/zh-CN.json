@@ -392,6 +392,7 @@
       "transit": "交通",
       "medical": "医疗",
       "tax_refund": "退税",
+      "itinerary": "行程与节假日",
       "apps": "应用与 eSIM"
     },
     "empty": "该分类暂无更新——下次复核后再来看看。",
