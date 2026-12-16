@@ -1,6 +1,6 @@
 # 发布、分享与收录指引
 
-> 适用于当前线上版本 **v1.14.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
+> 适用于当前线上版本 **v1.15.0**（https://pdd1996.github.io/china_travel/）。仓库内已包含分享卡片、canonical、JSON-LD、robots 与 sitemap；本文只记录需要人工在外部平台完成的一次性/周期性动作。
 
 ---
 

@@ -4,12 +4,20 @@ All notable changes to **China Travel Copilot** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.15.0] — 2026-12-16
+
+Two rule-library review rounds (compliance full review + official 2027 holiday schedule for itinerary), the repository collaboration & verification gate, and the 2027 holiday itinerary updates.
+
+### Added
+
+- **Collaboration & verification gate** (`AGENTS.md`, `npm run verify:all`, `npm run check:diff:worktree`): targeted local tests by impact area during development, then the full gate (`typecheck` → `test` → `build` → `verify:pwa` → `prerender` → `e2e:offline` → `eval:rules` → `eval:score`) plus the diff-scope guard before every commit/PR; README, PR template, playbook, review SOP and release guide now reference the same commands.
+- **New `/pulse` category** `itinerary` ("Itinerary & holidays" / "行程与节假日") with the `itinerary-2027-holidays-official` entry, alongside the `compliance-full-review-2026-12` review entry (EN + zh).
 
 ### Changed
 
 - **Itinerary holiday windows moved to official State Council schedules (2026-12-16)**: the 2027 holiday schedule (published 2026-11-05) runs Spring Festival **5–13 Feb** (9 days; make-up workdays 31 Jan & 14 Feb), Labour Day 1–5 May (8 May make-up) and National Day 1–7 Oct (make-up 26 Sep & 9 Oct); all six windows now point at the specific notice URLs and set `isApproximate: false`, and the 2026 Spring Festival window is corrected to **15–23 Feb**. `DATASET_LAST_VERIFIED.itinerary` and the itinerary facts move to 2026-12-16, `/pulse` gains an `itinerary` category plus the `itinerary-2027-holidays-official` entry, and sitemap `lastmod` for `/pulse/` and `/itinerary/` is 2026-12-16.
-- **Compliance full review (2026-12-15)**: all nine compliance & packing rules re-checked against official sources. Beijing's drone regulation text confirms a split penalty — confiscation plus 500–5,000 RMB for holding/storing/transporting and 1,000–10,000 RMB for flying — so the rule summary, zh overlay and the historical `/pulse` entry now state both tiers. `compliance` rule dates and `DATASET_LAST_VERIFIED.compliance` are unified at **2026-12-15** (full-dataset review), closing the partial-review date gap. `/pulse` adds `compliance-full-review-2026-12` (EN + zh); the other eight rules are unchanged and CAAC's 3C notice re-confirmed. Oldest dataset date remains 2026-10-28 for the six remaining datasets.
+- **Compliance full review (2026-12-15)**: all nine compliance & packing rules re-checked against official sources. Beijing's drone regulation text confirms a split penalty — confiscation plus 500–5,000 RMB for holding/storing/transporting and 1,000–10,000 RMB for flying — so the rule summary, zh overlay and the historical `/pulse` entry now state both tiers. `compliance` rule dates and `DATASET_LAST_VERIFIED.compliance` are unified at **2026-12-15** (full-dataset review), closing the partial-review date gap. `/pulse` adds `compliance-full-review-2026-12` (EN + zh); the other eight rules are unchanged and CAAC's 3C notice re-confirmed. Oldest dataset date remains 2026-10-28 for the five remaining datasets (troubleshoot / esim / transit / emergency / stay), with the January 2027 batch and its known source-access blockers recorded in SOP §7.4.
+- **Review records & sitemap**: SOP §7.3 (compliance full review), §7.4 (itinerary official 2026/2027 holiday schedules + the troubleshoot/esim probe blockers) and the plan appendix D update are recorded; `public/sitemap.xml` `lastmod` is refreshed to **2026-12-16** for all eight URLs.
 
 ## [1.14.0] — 2026-12-15
 
