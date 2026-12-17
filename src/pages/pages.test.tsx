@@ -118,7 +118,8 @@ describe("SurvivalPage", () => {
     renderWithContext(<SurvivalPage />);
 
     fireEvent.click(screen.getByRole("button", { name: "Top-up inside China" }));
-    expect(screen.getAllByText("Nomad").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Trip.com").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Nomad")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "TikTok works" }));
     expect(screen.getByText(/No curated plan reliably delivers TikTok/)).toBeTruthy();

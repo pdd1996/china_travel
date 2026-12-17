@@ -508,21 +508,22 @@ export const ESIM_ZH: Record<string, { planName: string; notes: string }> = {
   "trip-china-travel": {
     planName: "“China travel”漫游 eSIM",
     notes:
-      "走香港/新加坡出口的漫游配置：Gmail、地图、Instagram 与 YouTube 通常无需 VPN 即可使用。TikTok 因自身区域限制而不稳定。",
+      "走香港/新加坡出口的漫游配置：Gmail、地图、Instagram 与 YouTube 通常无需 VPN 即可使用。TikTok 因自身区域限制而不稳定。可通过 Trip.com App/网站续费或加购套餐。",
   },
   "trip-mainland-5g": {
-    planName: "“中国大陆 5G”本地套餐",
+    planName: "“Mainland China 5G”旅行 eSIM（漫游型）",
     notes:
-      "本地网络套餐：在中国境内更便宜更快，但流量仍在防火墙内。需要 Gmail/Google/Instagram 就准备 VPN。通常可在境内加购日票。",
+      "名字虽叫“Mainland China 5G”，实际是漫游型旅行 eSIM 而非本地 SIM：Trip.com 将数据路由到境外出口，Google 地图与 ChatGPT 无需另装 VPN 即可使用。连接中国移动/联通/电信；高日流量（如 100GB/天）可能限速到约 10 Mbps，TikTok 视具体套餐而定。可在 Trip.com 续费。",
   },
   "nomad-china": {
-    planName: "中国/亚太 eSIM",
+    planName: "中国 eSIM（联通 / 电信）",
     notes:
-      "Instagram/YouTube/Gmail 可经漫游出口使用，但 TikTok 即使开 VPN 也常提示“无网络连接”。保留第二张 eSIM 或酒店 Wi-Fi 作为备选。",
+      "数据经境外出口（Instagram/YouTube/Gmail 无需 VPN），走中国联通/中国电信网络。起飞前购买并安装：Nomad 官方说明入境中国大陆后无法购买或续费。TikTok 即使开 VPN 也常提示“无网络连接”——保留第二张 eSIM 或酒店 Wi-Fi 备选。",
   },
   "airalo-china": {
     planName: "中国 eSIM",
-    notes: "漫游配置；多数 Google 服务无需 VPN 即可加载。各省速度不同。可在境内通过 App 续费。",
+    notes:
+      "漫游配置（Chinacom 走中国联通；数据经香港/新加坡出口）：多数 Google 服务无需 VPN 即可加载。各省速度不同，高日流量可能限速。可在 Airalo App 内续费。",
   },
   "revolut-esim": {
     planName: "Revolut eSIM（中国包）",
