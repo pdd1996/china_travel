@@ -84,8 +84,8 @@ export const HOSPITALS: InternationalHospital[] = [
     estimatedConsultFeeRmb: "200–500 RMB (out of pocket)",
     bringYourOwnNote:
       "HK-managed public hospital with strong English support; bring your passport and any previous prescriptions.",
-    lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.hku-szh.org/",
+    lastVerified: "2026-12-17",
+    officialSourceUrl: "https://www.hku-szh.org/xgdxszyy/gjylzx/index.html",
   },
   {
     id: "chengdu-westchina-imc",

@@ -172,7 +172,7 @@
   {
     "id": "emergency.hospital-directory",
     "dataset": "emergency",
-    "statement": "国际医院目录 9 家，每条要有中英文院名、所在城市与费用区间；2026-12-17 升级协和/和睦家京沪/华山的官方国疗或医院专页",
+    "statement": "国际医院目录 9 家，每条要有中英文院名、所在城市与费用区间；2026-12-17 升级协和/和睦家京沪/华山/港大深圳的官方国疗或医院专页",
     "expected": 9,
     "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
     "verifiedAt": "2026-12-17",
