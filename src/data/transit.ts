@@ -30,18 +30,19 @@ export const TRANSFER_GUIDES: TransitTransferGuide[] = [
     toHub: "Shenzhen Shekou Cruise Center",
     recommendedBufferMinutes: 180,
     steps: [
-      "Check the SkyPier ferry counter on arrival before immigration — the ferry is a separate transit channel.",
-      "Book the ferry ticket online or at the SkyPier counter; show your passport and onward booking.",
-      "The ferry takes ~30 minutes to Shekou; immigration at Shekou is quick but the last sailings are early evening.",
+      "SkyPier is for transfer passengers only (not for trips starting in Hong Kong): go to the ferry ticketing counter at Transfer Area E2 before immigration — do not pass through immigration or reclaim checked bags, or you cannot return to the ferry desk.",
+      "Reach the E2 counter at least 60 minutes before sailing with checked bags (30 minutes is enough with carry-on only); have your same-day arrival boarding pass, passport and mainland visa (if required), a valid ferry ticket and the airline baggage-tag receipt for customs and baggage transfer.",
+      "CKS operates the Shekou route; the ferry takes ~30 minutes to Shekou and immigration there is usually quick, but sailings are sparse and the last boats leave in the early evening — check the operator timetable before relying on it.",
     ],
     commonPitfalls: [
-      "Some ferry schedules are hard to find because the route is sold as a 'transit' product, not a normal ferry — search for 'HKIA SkyPier to Shekou'.",
-      "Ferry departure times are sparse; do not plan to catch the last sailing after a delayed long-haul flight.",
-      "Checked bags: confirm at airline check-in whether your luggage is through-checked to the ferry, or you must collect it in HK.",
+      "Passengers who go through immigration or collect checked bags cannot return to the Transfer Area E2 ferry counter — follow the transit signs, not the arrivals exit.",
+      "The route is sold as an airport 'transit' product, so schedules are hard to find: check the CKS timetable linked from HKIA's ferry-transfer page, and never plan to catch the last sailing after a delayed long-haul flight.",
+      "SkyPier is not an option if you start your trip in Hong Kong (transfer-only); Macao Taipa and Zhuhai Jiuzhou were marked temporarily unavailable, while Shekou is served by CKS.",
     ],
-    lastVerified: VERIFIED,
+    lastVerified: "2026-12-17",
     redditRef: "1xf2d42",
-    officialSourceUrl: "https://www.hongkongairport.com/",
+    officialSourceUrl:
+      "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
   },
   {
     id: "pudong-line2-peak",
@@ -129,7 +130,8 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
     transportOptions: [
       {
         mode: "Stay in Wulingyuan + park shuttle buses",
-        estimatedCostRmb: "park ticket ~230 RMB + elevator ~75 RMB",
+        estimatedCostRmb:
+          "park ticket 236 RMB (3 RMB optional insurance) + Bailong Elevator 65 RMB one way (130 RMB return)",
         pros: "Walk to the gate before tour groups; the park shuttles are included in the ticket.",
         cons: "Wulingyuan hotels are less comfortable than Zhangjiajie city.",
       },
@@ -145,9 +147,9 @@ export const ATTRACTION_SOPS: AttractionSop[] = [
       "The Bailong Elevator queue can hit 1–2 hours; start at the first shuttle bus.",
       "Check the glass bridge and Tianmen Mountain separately — they are different tickets and different locations.",
     ],
-    lastVerified: VERIFIED,
+    lastVerified: "2026-12-17",
     redditRef: "1xcrjs5",
-    officialSourceUrl: "https://www.zjj.gov.cn/",
+    officialSourceUrl: "http://www.hnzjj.com/",
   },
   {
     id: "yangshuo-sop",
