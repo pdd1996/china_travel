@@ -19,8 +19,8 @@ export const HOSPITALS: InternationalHospital[] = [
     estimatedConsultFeeRmb: "300–800 RMB (out of pocket)",
     bringYourOwnNote:
       "Bring your passport, a payment card and pocket tissues/hand sanitizer — public-hospital restrooms rarely stock soap.",
-    lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.pumch.cn/",
+    lastVerified: "2026-12-17",
+    officialSourceUrl: "https://ims.pumch.cn/index.html",
   },
   {
     id: "beijing-united-family",
@@ -32,8 +32,8 @@ export const HOSPITALS: InternationalHospital[] = [
     estimatedConsultFeeRmb: "800–1,500 RMB (insurance-friendly)",
     bringYourOwnNote:
       "Private international hospital: book ahead by phone/WeChat, bring your passport and insurance card for direct billing.",
-    lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.ufh.com.cn/",
+    lastVerified: "2026-12-17",
+    officialSourceUrl: "https://beijing.ufh.com.cn/",
   },
   {
     id: "shanghai-huashan-imc",
@@ -45,8 +45,8 @@ export const HOSPITALS: InternationalHospital[] = [
     estimatedConsultFeeRmb: "300–800 RMB (out of pocket)",
     bringYourOwnNote:
       "English-speaking staff at the international centre; bring your passport and previous medical records or medication boxes.",
-    lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.huashan.org.cn/",
+    lastVerified: "2026-12-17",
+    officialSourceUrl: "https://www.huashan.org.cn/jlm/nkxt/gjylzx.htm",
   },
   {
     id: "shanghai-united-family",
@@ -58,8 +58,8 @@ export const HOSPITALS: InternationalHospital[] = [
     estimatedConsultFeeRmb: "800–1,500 RMB (insurance-friendly)",
     bringYourOwnNote:
       "24/7 international-standard emergency room; bring your passport and insurance details.",
-    lastVerified: VERIFIED,
-    officialSourceUrl: "https://www.ufh.com.cn/",
+    lastVerified: "2026-12-17",
+    officialSourceUrl: "https://shanghai.ufh.com.cn/",
   },
   {
     id: "guangzhou-sysu-first",

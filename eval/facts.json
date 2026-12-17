@@ -172,10 +172,10 @@
   {
     "id": "emergency.hospital-directory",
     "dataset": "emergency",
-    "statement": "国际医院目录 9 家，每条要有中英文院名、所在城市与费用区间",
+    "statement": "国际医院目录 9 家，每条要有中英文院名、所在城市与费用区间；2026-12-17 升级协和/和睦家京沪/华山的官方国疗或医院专页",
     "expected": 9,
     "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
-    "verifiedAt": "2026-12-14",
+    "verifiedAt": "2026-12-17",
     "severity": "medium",
     "holdout": false
   },
@@ -202,10 +202,10 @@
   {
     "id": "esim.plan-matrix",
     "dataset": "esim",
-    "statement": "5 个 eSIM 方案的矩阵：provider / planName / notes 完整，TikTok 状态为 yes / no / inconsistent",
+    "statement": "5 个 eSIM 方案矩阵：provider / planName / notes 完整，TikTok 状态为 yes / no / inconsistent；已核验的 Trip.com ×2 / Nomad / Airalo 均走国际漫游出口；Nomad 官方说明入境后无法购买/续费；Revolut 页面被 bot 校验拦截待 1 月复核",
     "expected": 5,
     "officialSourceUrl": "https://github.com/pdd1996/china_travel/blob/main/docs/规则复核与踩坑收录流程.md",
-    "verifiedAt": "2026-12-14",
+    "verifiedAt": "2026-12-17",
     "severity": "medium",
     "holdout": false
   },
