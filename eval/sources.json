@@ -39,7 +39,8 @@
     "dataset": "taxRefund",
     "label": "国家税务总局 · 离境退税管理办法（2025 年第 11 号公告）",
     "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
-    "claim": "src/data/taxRefund.ts：起退点 200 元、退税率 11%、90 天出境窗口；即买即退 28 天（2025 年第 9 号公告）"
+    "attachmentHash": false,
+    "claim": "src/data/taxRefund.ts：起退点 200 元、退税率 11%、90 天出境窗口；即买即退 28 天（2025 年第 9 号公告）。附件端点对 GitHub Runner 返回的 .doc 字节与本地不同（2026-12-24 连续两次 CI 复现、正文哈希一致、本地与快照一致）→ 忽略附件哈希抖动，仅监控正文与附件 URL 增删"
   },
   {
     "id": "bjrd.drone-regulation",

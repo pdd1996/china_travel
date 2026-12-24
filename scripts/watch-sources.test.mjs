@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFailureIssue } from "./watch-sources.mjs";
+import { buildFailureIssue, diffAssets } from "./watch-sources.mjs";
 
 describe("watch-sources failure issue", () => {
   it("opens one source-change issue listing every failed source and the Actions run", () => {
@@ -36,5 +36,22 @@ describe("watch-sources failure issue", () => {
     expect(draft.body).toContain("eval/facts.json");
     expect(draft.body).toContain("未生效的草案不得写成现行规则");
     expect(draft.body).toContain("关闭本 Issue");
+  });
+});
+
+describe("watch-sources attachment hashing", () => {
+  it("ignores byte-hash jitter only for sources with attachmentHash: false, while still flagging added/removed URLs", () => {
+    const before = [
+      { url: "https://example.test/a.doc", hash: "aaa" },
+      { url: "https://example.test/b.doc", hash: "bbb" },
+    ];
+    const after = [
+      { url: "https://example.test/a.doc", hash: "DIFFERENT-RUNNER-BYTES" },
+      { url: "https://example.test/c.doc", hash: "ccc" },
+    ];
+    const ignored = diffAssets(before, after, { ignoreHashChanges: true });
+    expect(ignored).toEqual({ added: ["https://example.test/c.doc"], removed: ["https://example.test/b.doc"], changed: [] });
+    const strict = diffAssets(before, after);
+    expect(strict.changed).toEqual(["https://example.test/a.doc"]);
   });
 });

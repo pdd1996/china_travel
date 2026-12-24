@@ -27,7 +27,7 @@ npm run verify:all
 
 等价链路：
 
-`typecheck` → `test`（Vitest 全量 19 文件 168 用例）→ `build` → `verify:pwa` → `prerender` → `e2e:offline` → `eval:rules` → `eval:score`
+`typecheck` → `test`（Vitest 全量 19 文件 169 用例）→ `build` → `verify:pwa` → `prerender` → `e2e:offline` → `eval:rules` → `eval:score`
 
 同时运行改动范围守卫：
 
