@@ -54,6 +54,20 @@ export const PULSE_UPDATES: PulseUpdate[] = [
       "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   },
   {
+    id: "powerbank-rule-draft-2026",
+    date: "2026-12-11",
+    category: "packing",
+    severity: "tip",
+    title: "CAAC proposes tighter powerbank rules: 3C + new GB standard, 2-unit cap, no in-flight use",
+    summary:
+      "CAAC opened a consultation on a draft rule (2026-12-11, comments close 2026-12-24) that would replace the 2025 notice: no power banks without CCC marking, with unclear marking, recalled batches, or brands whose CCC certificates were all revoked — on domestic flights AND international/regional flights departing mainland China; max 2 per passenger; no in-flight use (units with a switch must stay switched off); no leaking, swollen or damaged units; and, from a date in 2027, all mainland-purchased power banks must meet the new standard GB 47372-2026. The effective date is not yet fixed and CAAC says a reasonable transition period will be allowed. The current 3C rule (domestic flights, since 2025-06-28) still applies until the final rule is published.",
+    action:
+      "For trips now, carry only a clearly 3C-marked power bank ≤100Wh in your cabin bag and never use it in flight. For 2027 trips, check the final CAAC rule before flying and prefer a power bank certified to GB 47372-2026 once available.",
+    lastVerified: "2026-12-24",
+    officialSourceUrl:
+      "https://www.caac.gov.cn/hdjl/yjzj/art/2026/art_04d42ebbfd6f4764bc4488deee9f4921.html",
+  },
+  {
     id: "drone-rail-security",
     date: "2026-11-25",
     city: "beijing",

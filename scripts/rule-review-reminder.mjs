@@ -40,6 +40,14 @@ export const WATCH_ITEMS = [
       "Russia's earlier unilateral visa-free window (2027-12-31) — confirm against the 2026-12-01 extension's 49-country list whether it was superseded (the list is authoritative)",
     source: "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   },
+  {
+    date: "2027-01-15",
+    daysBefore: 60,
+    label:
+      "CAAC powerbank rule: the 2026-12-11 draft consultation closed 2026-12-24 — check whether the final 《旅客携带充电宝乘机的规定》 and the GB 47372-2026 transition date have been published; if so update compliance.ts + pulse and replace this watch item with the real effective date",
+    source:
+      "https://www.caac.gov.cn/hdjl/yjzj/art/2026/art_04d42ebbfd6f4764bc4488deee9f4921.html",
+  },
 ];
 
 export function parseDatasetDates(source) {

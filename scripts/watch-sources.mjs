@@ -33,8 +33,8 @@
  */
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES_PATH = join(ROOT, "eval", "sources.json");
@@ -362,6 +362,58 @@ async function openOrUpdateIssue(report) {
   return { action: "created", number: created.number, url: created.html_url };
 }
 
+const FAILURE_ISSUE_TITLE = `${ISSUE_TITLE_PREFIX} 官方来源巡检抓取失败 — 需修复来源或重跑`;
+
+/**
+ * A red Actions run is easy to miss (2026-12-21: CAAC link-rot 404 + a transient
+ * tax-bureau timeout failed the run with no issue opened). Turn fetch failures
+ * into a single deduplicated issue so the blind spot is visible in the Issues tab.
+ */
+export function buildFailureIssue(errors, reports, { generatedAt = new Date().toISOString(), runUrl = "" } = {}) {
+  const cell = (value) => String(value).replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  const body = [
+    "本周 `watch-sources.yml` 巡检**不完整**：以下来源抓取失败，未与快照比对（其余来源已正常比对）。",
+    "",
+    "| 失败来源 | 错误 |",
+    "| --- | --- |",
+    ...errors.map((error) => `| \`${cell(error.id)}\` | ${cell(error.message)} |`),
+    "",
+    `- 时间：${generatedAt}`,
+    `- 成功比对：${reports.length} / ${reports.length + errors.length} 个来源`,
+    ...(runUrl ? [`- Actions run：${runUrl}`] : []),
+    "",
+    "失败来源的快照仍停留在上次基线；若本周有政策更新，可能未被发现。",
+    "",
+    "### 处理清单（交给 Agent）",
+    "",
+    "- [ ] 先跑 `node scripts/watch-sources.mjs` 或重跑 `watch-sources.yml`：区分暂时性网络错误（5xx/超时）与页面 404/改版",
+    "- [ ] 404/改版：找到官方新地址，更新 `eval/sources.json`、对应 `src/data/*.ts` 与 `eval/facts.json` 的 `officialSourceUrl`，并在同一 PR 运行 `node scripts/watch-sources.mjs --init` 刷新快照",
+    "- [ ] 若涉及规则/事实变化：按 `docs/agent-playbook.md` 的「来源链接失效」案例处理，在 `/pulse` 或 SOP 记录；**未生效的草案不得写成现行规则**",
+    "- [ ] 修复合并后关闭本 Issue；若只是暂时性网络错误，重跑通过后也请关闭并说明",
+  ].join("\n");
+  return { title: FAILURE_ISSUE_TITLE, body, labels: [ISSUE_LABEL] };
+}
+
+async function openOrUpdateFailureIssue(payload) {
+  const token = process.env.GITHUB_TOKEN;
+  const repository = process.env.GITHUB_REPOSITORY;
+  if (!token || !repository) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY are required");
+
+  const [owner, repo] = repository.split("/");
+  const openIssues = await githubRequest(`/repos/${owner}/${repo}/issues?state=open&per_page=100`, {
+    token,
+  });
+  const existing = openIssues.find((issue) => issue.title === payload.title);
+  if (existing) return { action: "already-open", number: existing.number, url: existing.html_url };
+
+  const created = await githubRequest(`/repos/${owner}/${repo}/issues`, {
+    method: "POST",
+    token,
+    body: { title: payload.title, body: payload.body, labels: payload.labels },
+  });
+  return { action: "created", number: created.number, url: created.html_url };
+}
+
 function formatReport(reports, errors, { changed, simulatedId, simulatedImageId }) {
   const demo = simulatedId
     ? ` · 【演示：模拟 ${simulatedId} 正文变化】`
@@ -552,11 +604,36 @@ async function main() {
     }
   }
 
+  if (errors.length > 0 && !args.has("--init")) {
+    const runUrl =
+      process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
+        ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+        : "";
+    if (dryRun) {
+      const draft = buildFailureIssue(errors, reports, { runUrl });
+      console.log(`\n[dry-run] 将开/更新抓取失败 Issue：${draft.title}`);
+    } else if (openIssue) {
+      try {
+        const result = await openOrUpdateFailureIssue(buildFailureIssue(errors, reports, { runUrl }));
+        console.log(
+          `[Source change] 抓取失败 Issue: ${result.action}${result.url ? ` ${result.url}` : ""}`
+        );
+      } catch (error) {
+        console.error(`抓取失败 Issue 创建失败: ${errorMessage(error)}`);
+      }
+    }
+  }
+
   if (errors.length > 0) process.exitCode = 1;
   else if (changed.length > 0 && !args.has("--init") && !openIssue) process.exitCode = 2;
 }
 
-main().catch((error) => {
-  console.error(errorMessage(error));
-  process.exit(1);
-});
+const isDirectRun =
+  Boolean(process.argv[1]) && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  main().catch((error) => {
+    console.error(errorMessage(error));
+    process.exit(1);
+  });
+}
