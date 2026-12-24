@@ -112,17 +112,27 @@ export function diffLines(oldText, newText) {
   };
 }
 
-/** Added/removed/changed assets, identified by URL; `contentOnly` ignores page chrome (logos). */
-export function diffAssets(previous = [], current = [], { contentOnly = false } = {}) {
+/**
+ * Added/removed/changed assets, identified by URL; `contentOnly` ignores page chrome (logos).
+ * `ignoreHashChanges` keeps added/removed detection but skips byte-hash changes — used when
+ * an attachment endpoint serves environment-dependent bytes (GitHub runner vs local).
+ */
+export function diffAssets(
+  previous = [],
+  current = [],
+  { contentOnly = false, ignoreHashChanges = false } = {}
+) {
   const pick = (list) => list.filter((item) => !contentOnly || item.content);
   const before = new Map(pick(previous).map((item) => [item.url, item]));
   const after = new Map(pick(current).map((item) => [item.url, item]));
   return {
     added: [...after.keys()].filter((url) => !before.has(url)),
     removed: [...before.keys()].filter((url) => !after.has(url)),
-    changed: [...after.keys()].filter(
-      (url) => before.has(url) && before.get(url).hash !== after.get(url).hash
-    ),
+    changed: ignoreHashChanges
+      ? []
+      : [...after.keys()].filter(
+          (url) => before.has(url) && before.get(url).hash !== after.get(url).hash
+        ),
   };
 }
 
@@ -519,7 +529,9 @@ async function main() {
         ? diffAssets(previousImages, assets.images, { contentOnly: true })
         : { added: [], removed: [], changed: [] };
       const attachmentDiff = hasAssetBaseline
-        ? diffAssets(previous.attachments, assets.attachments)
+        ? diffAssets(previous.attachments, assets.attachments, {
+            ignoreHashChanges: source.attachmentHash === false,
+          })
         : { added: [], removed: [], changed: [] };
       const assetsChanged = assetCount(imageDiff) > 0 || assetCount(attachmentDiff) > 0;
       const status =
