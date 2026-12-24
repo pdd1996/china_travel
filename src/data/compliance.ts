@@ -30,12 +30,15 @@ export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
     severity: "warning",
     title: "Domestic flights require a clear 3C mark on power banks (since 2025-06-28)",
     summary:
-      "Since 2025-06-28, passengers on domestic (境内) flights may not carry power banks without a 3C mark, with an unclear mark, or from a recalled batch. Capacity limits: ≤100Wh no approval, 100–160Wh with airline approval and max 2 units, >160Wh prohibited; carry-on only.",
+      "Since 2025-06-28, passengers on domestic (境内) flights may not carry power banks without a 3C mark, with an unclear mark, or from a recalled batch. Capacity limits: ≤100Wh no approval, 100–160Wh with airline approval and max 2 units, >160Wh prohibited; carry-on only. Pending update: CAAC's 2026-12-11 draft (not yet in force; comments close 2026-12-24) would also cover international/regional flights departing the mainland, ban in-flight use, and require mainland-purchased power banks to meet the new standard GB 47372-2026 from a date in 2027.",
     actionRequired:
-      "Check the printed 3C mark and capacity label before flying, or buy a 3C-certified unit after landing. Keep power banks in your cabin bag, never in checked luggage. The 3C rule is scoped to domestic flights — check your airline for international legs.",
-    lastVerified: "2026-12-15",
+      "Check the printed 3C mark and capacity label before flying, or buy a 3C-certified unit after landing. Keep power banks in your cabin bag, never in checked luggage. Under today's rule the 3C requirement is scoped to domestic flights — check your airline for international legs. For 2027 travel, watch for the final CAAC rule and prefer a power bank certified to GB 47372-2026 once available.",
+    lastVerified: "2026-12-24",
     redditRef: "1xcamb4",
-    officialSourceUrl: "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
+    // CAAC redesigned caac.gov.cn in Dec 2026 and retired the 2025-06-26 article URL
+    // (verified 404 on 2026-12-24); the regulator homepage is the durable entry point,
+    // while the 2026-12-11 draft page and a CAAC-newspaper reprint are tracked in eval/sources.json.
+    officialSourceUrl: "https://www.caac.gov.cn/",
     trigger: {
       transportsAny: ["domestic_flight"],
       gearAny: ["powerbank_no_3c"],

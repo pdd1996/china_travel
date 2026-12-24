@@ -92,10 +92,10 @@
   {
     "id": "compliance.powerbank-3c",
     "dataset": "compliance",
-    "statement": "境内航班充电宝需清晰 3C 标识；100/160Wh 容量上限（2025-06-28 起）",
+    "statement": "境内航班充电宝需清晰 3C 标识；100/160Wh 容量上限与最多 2 个（2025-06-28 起）；2026-12-11 征求意见稿拟扩至境内始发国际/地区航班、机上禁用、2027 年起须符合 GB 47372-2026（未生效）；原 caac.gov.cn 公告页改版后 404，来源改为民航局官网入口",
     "expected": "warning",
-    "officialSourceUrl": "https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html",
-    "verifiedAt": "2026-12-15",
+    "officialSourceUrl": "https://www.caac.gov.cn/",
+    "verifiedAt": "2026-12-24",
     "severity": "high",
     "holdout": false
   },

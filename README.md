@@ -50,7 +50,7 @@ Vite 6 · React 19 · TypeScript（strict）· Tailwind CSS 4 · react-router-do
 npm install
 npm run dev          # 开发服务器（默认 http://localhost:5173，SW 关闭）
 npm run typecheck    # tsc --noEmit
-npm test             # vitest（18 文件 165 用例：引擎/时效/页面/i18n/PWA/eval/分诊）
+npm test             # vitest（19 文件 168 用例：引擎/时效/页面/i18n/PWA/eval/分诊/哨兵失败告警）
 npm run build        # 生产构建到 dist/（生成 sw.js 与 manifest.webmanifest）
 npm run preview      # 预览生产构建；离线/安装/SSG 行为需在此模式下验证
 npm run verify:pwa   # 校验 dist/：manifest、预缓存的 8 条路由与双语语言包、SW 注册
